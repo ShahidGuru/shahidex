@@ -67,17 +67,17 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded focus:bg-electric focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="container-x flex items-center justify-between gap-6">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:px-8">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex" onMouseLeave={() => setOpen(null)}>
+        <nav aria-label="Main" className="hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1" onMouseLeave={() => setOpen(null)}>
           {nav.map((n) => (
             <div key={n.label} className="relative" onMouseEnter={() => setOpen(n.items ? n.label : null)}>
               <Link
                 href={n.href}
                 aria-expanded={n.items ? open === n.label : undefined}
                 onFocus={() => setOpen(n.items ? n.label : null)}
-                className={`relative flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${isActive(n.href) ? "text-white" : "text-muted hover:text-ink"}`}
+                className={`relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium 2xl:px-3.5 2xl:text-sm transition-colors ${isActive(n.href) ? "text-white" : "text-muted hover:text-ink"}`}
               >
                 {isActive(n.href) && (
                   <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-electric/90 shadow-[0_0_20px_-4px_rgba(40,123,255,0.9)]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
@@ -122,7 +122,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <SearchDialog />
           <span className="hidden sm:block">
             <ButtonLink href="/book-a-call" arrow className="whitespace-nowrap">

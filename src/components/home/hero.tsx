@@ -46,10 +46,15 @@ export function Hero({ heroImage }: { heroImage?: string }) {
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
         {/* Glowing horizon */}
-        <div className="absolute -bottom-[62%] left-1/2 aspect-square w-[180%] -translate-x-1/2 rounded-full border-t border-sky/50 bg-[radial-gradient(closest-side,rgba(7,20,38,0)_92%,rgba(40,123,255,0.25))] shadow-[0_-30px_120px_-20px_rgba(40,123,255,0.6)] md:w-[140%]" />
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          className="earth absolute -right-[40%] top-[86%] aspect-square w-[160%] rounded-full lg:-right-[12%] lg:top-[74%] lg:w-[72%]"
+        />
       </div>
 
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -64,9 +69,9 @@ export function Hero({ heroImage }: { heroImage?: string }) {
             AI Automation &amp; CRM Solutions
           </motion.p>
 
-          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[3.6rem] xl:text-[3.9rem]">
-            <Words text="Automate Your Business." className="block text-ink" delay={0.1} />
-            <Words text="Unlock Your Growth." className="text-gradient block" delay={0.45} />
+          <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.08] sm:text-[3.4rem] lg:text-[clamp(2.4rem,3.05vw,3.5rem)]">
+            <Words text="Automate Your Business." className="block text-ink lg:whitespace-nowrap" delay={0.1} />
+            <Words text="Unlock Your Growth." className="text-gradient block lg:whitespace-nowrap" delay={0.45} />
           </h1>
 
           <motion.p

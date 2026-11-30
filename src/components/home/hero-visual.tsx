@@ -4,14 +4,15 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { MessageSquareText, ChartNoAxesCombined, CalendarCheck, Settings, ClipboardCheck, Mail } from "lucide-react";
 import type { MouseEvent } from "react";
+import { AiCube } from "./ai-cube";
 
 const tiles = [
-  { Icon: MessageSquareText, x: 22, y: 8, d: 0, label: "Chat" },
+  { Icon: MessageSquareText, x: 24, y: 6, d: 0, label: "Chat" },
   { Icon: ChartNoAxesCombined, x: 4, y: 30, d: 1.2, label: "Pipeline" },
   { Icon: ClipboardCheck, x: 8, y: 62, d: 2.1, label: "Tasks" },
-  { Icon: CalendarCheck, x: 76, y: 6, d: 0.6, label: "Bookings" },
-  { Icon: Settings, x: 86, y: 30, d: 1.6, label: "Workflows" },
-  { Icon: Mail, x: 70, y: 0, d: 2.6, label: "Follow-ups" },
+  { Icon: CalendarCheck, x: 80, y: 10, d: 0.6, label: "Bookings" },
+  { Icon: Settings, x: 88, y: 40, d: 1.6, label: "Workflows" },
+  { Icon: Mail, x: 56, y: -6, d: 2.6, label: "Follow-ups" },
 ];
 
 /** Deterministic star field for the twinkle layer. */
@@ -21,17 +22,6 @@ const stars = Array.from({ length: 26 }, (_, i) => ({
   s: 1 + (i % 3),
   d: (i % 7) * 0.6,
 }));
-
-function Face({ t, children }: { t: string; children?: React.ReactNode }) {
-  return (
-    <div
-      className="absolute inset-0 grid place-items-center rounded-2xl border border-sky/60 bg-gradient-to-br from-[#1f5fe0] via-[#0f2a55] to-[#1a4fa8] shadow-[inset_0_0_40px_rgba(69,163,255,0.6),0_0_30px_rgba(40,123,255,0.45)] [backface-visibility:hidden]"
-      style={{ transform: t }}
-    >
-      {children}
-    </div>
-  );
-}
 
 /**
  * Hero art. With `image` (the robot-hand render) the rotating cube floats
@@ -50,7 +40,7 @@ export function HeroVisual({ image, cubeX = 50, cubeY = 50 }: { image?: string; 
   const midY = useTransform(sy, (v) => v * 22);
   const frontX = useTransform(sx, (v) => v * 40);
   const frontY = useTransform(sy, (v) => v * 40);
-  const tiltX = useTransform(sy, (v) => -14 + v * -16);
+  const tiltX = useTransform(sy, (v) => v * -14);
   const tiltY = useTransform(sx, (v) => v * 24);
 
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
@@ -154,23 +144,8 @@ export function HeroVisual({ image, cubeX = 50, cubeY = 50 }: { image?: string; 
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           className="animate-float"
         >
-          <motion.div style={{ rotateX: tiltX, rotateY: tiltY }} className="[transform-style:preserve-3d]">
-            <div className="cube3d relative size-32 [transform-style:preserve-3d] md:size-40">
-              <Face t="translateZ(var(--h))">
-                <span className="font-display text-5xl font-extrabold text-white drop-shadow-[0_0_18px_rgba(69,163,255,1)] md:text-6xl">AI</span>
-              </Face>
-              <Face t="rotateY(180deg) translateZ(var(--h))">
-                <span className="font-display text-5xl font-extrabold text-white/90 drop-shadow-[0_0_18px_rgba(69,163,255,1)] md:text-6xl">AI</span>
-              </Face>
-              <Face t="rotateY(90deg) translateZ(var(--h))">
-                <ChartNoAxesCombined className="size-12 text-sky" />
-              </Face>
-              <Face t="rotateY(-90deg) translateZ(var(--h))">
-                <MessageSquareText className="size-12 text-sky" />
-              </Face>
-              <Face t="rotateX(90deg) translateZ(var(--h))" />
-              <Face t="rotateX(-90deg) translateZ(var(--h))" />
-            </div>
+          <motion.div style={{ rotateX: tiltX, rotateY: tiltY }}>
+            <AiCube className="size-44 drop-shadow-[0_0_40px_rgba(40,123,255,0.7)] md:size-56" />
           </motion.div>
         </motion.div>
       </motion.div>

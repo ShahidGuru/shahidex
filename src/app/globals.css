@@ -162,11 +162,33 @@ h1, h2, h3, .font-display {
 @keyframes sheen { 0%, 60% { left: -35%; } 100% { left: 135%; } }
 
 /* Rotating 3D cube in the hero */
-.cube3d { --h: 4rem; animation: cube 18s linear infinite; }
+/* Keeps the "AI" face toward the viewer with a gentle sway (as in the design) */
+.cube3d { --h: 4rem; animation: cube 9s ease-in-out infinite; }
 @media (width >= 768px) { .cube3d { --h: 5rem; } }
 @keyframes cube {
-  from { transform: rotateX(-12deg) rotateY(0deg); }
-  to { transform: rotateX(-12deg) rotateY(360deg); }
+  0%, 100% { transform: rotateX(-14deg) rotateY(-28deg); }
+  50% { transform: rotateX(-8deg) rotateY(28deg); }
+}
+
+/* Earth horizon with city lights (hero) */
+.earth {
+  background:
+    radial-gradient(circle at 50% 0%, rgb(69 163 255 / 0.18), transparent 45%),
+    radial-gradient(closest-side, #04101f 92%, transparent 100%);
+  box-shadow: 0 -40px 120px -30px rgb(40 123 255 / 0.9), inset 0 30px 60px -20px rgb(56 214 255 / 0.55);
+  border-top: 2px solid rgb(120 200 255 / 0.85);
+}
+.earth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(rgb(160 210 255 / 0.9) 0.8px, transparent 1.4px), radial-gradient(rgb(69 163 255 / 0.7) 0.6px, transparent 1.2px);
+  background-size: 13px 11px, 21px 17px;
+  background-position: 0 0, 7px 5px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 22%);
+  opacity: 0.6;
+  animation: twinkle 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

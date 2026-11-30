@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="group flex items-center gap-2.5" aria-label={`${site.name} home`}>
+    <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={`${site.name} home`}>
       <Image
         src={site.logo.mark}
         alt=""
