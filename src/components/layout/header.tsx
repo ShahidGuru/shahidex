@@ -19,10 +19,11 @@ type NavEntry = { label: string; href: string; items?: MenuItem[] };
 
 const nav: NavEntry[] = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services", items: services.map((s) => ({ href: `/services/${s.slug}`, label: s.title, icon: s.icon, text: s.short })) },
+  { label: "Services", href: "/services", items: [...services.map((s) => ({ href: `/services/${s.slug}`, label: s.title, icon: s.icon as IconKey, text: s.short })), { href: "/integrations", label: "Platforms & Integrations", icon: "plug" as IconKey, text: "n8n, Zapier, Make, OpenAI, HubSpot, GoHighLevel and more." }] },
   { label: "Industries", href: "/industries", items: industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })) },
   { label: "Solutions", href: "/solutions", items: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name, icon: s.icon, text: s.short })) },
   { label: "Case Studies", href: "/case-studies" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   {
     label: "About",

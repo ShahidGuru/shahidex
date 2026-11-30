@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/industries/[slug]">): Promise<Metadata> {
   const i = getIndustry((await params).slug);
   if (!i) return {};
-  return pageMetadata({ title: `AI Automation for ${i.name}`, description: `${i.short} AI receptionists, instant lead response and automated follow-ups for ${i.name.toLowerCase()} in the US, UK, Canada and Australia.`, path: `/industries/${i.slug}` });
+  return pageMetadata({ title: `AI Automation for ${i.name}`, description: `${i.short} AI automation, chatbots and CRM workflows for ${i.name.toLowerCase()}.`, path: `/industries/${i.slug}` });
 }
 
 export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {

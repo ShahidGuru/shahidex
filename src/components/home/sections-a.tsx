@@ -61,12 +61,12 @@ export function Problems() {
 
 /* ───────── Services grid ───────── */
 const homeServices: { title: string; text: string; href: string; icon: IconKey }[] = [
-  { title: "AI Business Automation", text: "Streamline operations and eliminate repetitive tasks.", href: "/services/ai-business-automation", icon: "bot" },
+  { title: "AI Business Automation", text: "Streamline operations and eliminate repetitive tasks.", href: "/services/ai-automation", icon: "bot" },
   { title: "AI Chatbots & AI Agents", text: "Engage visitors and answer approved questions instantly.", href: "/services/ai-chatbot-development", icon: "chat" },
   { title: "CRM & Sales Automation", text: "Capture every lead and turn enquiries into revenue.", href: "/services/crm-automation", icon: "crm" },
-  { title: "Custom AI Integrations", text: "Connect AI to your tools securely and scale with confidence.", href: "/services/ai-integration-services", icon: "plug" },
-  { title: "AI Receptionist", text: "Never let an enquiry end at voicemail again.", href: "/solutions/ai-receptionist", icon: "phone" },
-  { title: "Appointment Assistants", text: "Let customers book real available slots automatically.", href: "/solutions/ai-appointment-booking", icon: "calendar" },
+  { title: "Custom AI Integrations", text: "Connect AI to your tools securely and scale with confidence.", href: "/services/api-integration", icon: "plug" },
+  { title: "AI Receptionist", text: "Never let an enquiry end at voicemail again.", href: "/services/ai-receptionist", icon: "phone" },
+  { title: "Appointment Assistants", text: "Let customers book real available slots automatically.", href: "/solutions/appointment-booking-automation", icon: "calendar" },
 ];
 
 export function ServicesGrid() {

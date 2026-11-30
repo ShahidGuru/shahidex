@@ -4,7 +4,8 @@ import {
   ShieldCheck, Sparkles, Unlock, UserCheck, Workflow,
 } from "lucide-react";
 import { industries } from "@/content/industries";
-import { blogPosts, caseStudies, homeFaqs, process } from "@/content/site-content";
+import { caseStudies, homeFaqs, process } from "@/content/site-content";
+import { publishedArticles } from "@/content/articles";
 import { Icon } from "@/components/ui/icon";
 import { Photo, hasImage } from "@/components/ui/photo";
 import { Reveal, SectionHeading, SpotlightCard, Stagger, StaggerItem } from "@/components/ui/motion";
@@ -67,12 +68,12 @@ export function PlatformsStrip() {
 
 /* ───────── Services row (6 cards) ───────── */
 const homeServices: { title: string; text: string; href: string; icon: IconKey }[] = [
-  { title: "AI Business Automation", text: "Streamline operations and eliminate repetitive tasks.", href: "/services/ai-business-automation", icon: "bot" },
+  { title: "AI Business Automation", text: "Streamline operations and eliminate repetitive tasks.", href: "/services/ai-automation", icon: "bot" },
   { title: "AI Chatbots & AI Agents", text: "Engage customers and answer questions instantly.", href: "/services/ai-chatbot-development", icon: "chat" },
   { title: "CRM & Sales Automation", text: "Capture more leads and turn enquiries into revenue.", href: "/services/crm-automation", icon: "crm" },
-  { title: "Custom Integrations", text: "Connect your tools and scale your business.", href: "/services/ai-integration-services", icon: "plug" },
-  { title: "AI Receptionist", text: "Never miss a call or customer enquiry again.", href: "/solutions/ai-receptionist", icon: "phone" },
-  { title: "Appointment Assistants", text: "Book appointments automatically.", href: "/solutions/ai-appointment-booking", icon: "calendar" },
+  { title: "Custom Integrations", text: "Connect your tools and scale your business.", href: "/services/api-integration", icon: "plug" },
+  { title: "AI Receptionist", text: "Never miss a call or customer enquiry again.", href: "/services/ai-receptionist", icon: "phone" },
+  { title: "Appointment Assistants", text: "Book appointments automatically.", href: "/solutions/appointment-booking-automation", icon: "calendar" },
 ];
 
 export function ServicesRow() {
@@ -291,7 +292,7 @@ export function TrustCards() {
 
 /* ───────── Insights: big row + small row with CTA ───────── */
 function PostCard({ slug, small = false }: { slug: string; small?: boolean }) {
-  const p = blogPosts.find((x) => x.slug === slug)!;
+  const p = publishedArticles().find((x) => x.slug === slug)!;
   return (
     <Link href={`/blog/${p.slug}`} className="group block h-full">
       <SpotlightCard tilt={false} className="flex h-full flex-col overflow-hidden">
@@ -314,7 +315,7 @@ function PostCard({ slug, small = false }: { slug: string; small?: boolean }) {
 }
 
 export function InsightsRows() {
-  const sorted = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = publishedArticles().sort((a, b) => b.date.localeCompare(a.date));
   const first = sorted.slice(0, 3);
   const second = sorted.slice(3, 6);
   return (

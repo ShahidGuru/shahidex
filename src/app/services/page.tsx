@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { services } from "@/content/services";
+import { integrations } from "@/content/integrations";
 import { LinkCards, PageHero, Section } from "@/components/inner/page-parts";
 import { FinalCta } from "@/components/home/sections-b";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Automation, Chatbot & CRM Services",
-  description: "Explore our AI business automation, chatbot, AI agent, CRM, GoHighLevel, HubSpot, process automation and AI integration services.",
+  description: "AI automation, workflow automation, AI chatbots, AI receptionists, AI agents, CRM automation and integration services for small and medium businesses.",
   path: "/services",
 });
 
@@ -24,13 +25,16 @@ export default function ServicesPage() {
         eyebrow="Services"
         icon="bot"
         title={<>Services built around <span className="text-gradient">how you actually work</span></>}
-        text="Three core disciplines, eight focused services. Every engagement starts with understanding your process — not selling you a tool."
+        text="Three core disciplines, nine focused services. Every engagement starts with understanding your process — not selling you a tool."
       />
       {pillars.map((p) => (
         <Section key={p.id} eyebrow="Pillar" title={p.title}>
           <LinkCards items={services.filter((s) => s.pillar === p.id).map((s) => ({ href: `/services/${s.slug}`, title: s.title, text: s.short, icon: s.icon }))} />
         </Section>
       ))}
+      <Section eyebrow="Platforms" title="Platforms we implement">
+        <LinkCards items={integrations.map((x) => ({ href: `/integrations/${x.slug}`, title: x.name, text: x.short, icon: x.icon }))} />
+      </Section>
       <FinalCta />
     </>
   );

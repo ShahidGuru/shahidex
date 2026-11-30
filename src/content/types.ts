@@ -25,6 +25,8 @@ export type Service = {
   industries: string[]; // industry slugs
   solutions: string[]; // solution slugs
   faqs: FAQ[];
+  /** Direct 40–80 word answer shown near the top (AEO). */
+  answer?: FAQ;
   pillar: "automation" | "chatbots" | "crm";
 };
 
@@ -48,6 +50,8 @@ export type Industry = {
 
 export type Solution = {
   slug: string;
+  answer?: FAQ;
+  faqs?: FAQ[];
   name: string;
   short: string;
   icon: IconKey;

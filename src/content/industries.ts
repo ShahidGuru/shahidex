@@ -27,8 +27,8 @@ export const industries: Industry[] = [
       { title: "Recall & reminder sequence", steps: ["Patient becomes due for a hygiene visit", "Consented reminder sent by text and email", "Patient picks a time from a booking link", "Unbooked patients get a second, polite nudge"] },
     ],
     integrations: ["Practice-management software (via API or partners)", "Google Business Profile", "Twilio SMS", "GoHighLevel", "Google Calendar"],
-    services: ["ai-chatbot-development", "gohighlevel-automation", "ai-integration-services"],
-    solutions: ["ai-receptionist", "ai-appointment-booking", "ai-customer-support"],
+    services: ["ai-receptionist", "ai-chatbot-development", "crm-automation", "api-integration"],
+    solutions: ["appointment-booking-automation", "customer-support-automation"],
     faqs: [
       { q: "Can the AI handle patient health information?", a: "We design flows to collect only what's needed to book, avoid detailed clinical information in chat or voice, and use providers that support the compliance requirements in your country (for example HIPAA in the US). Your compliance advisor should confirm the setup." },
       { q: "Will it work with our practice-management system?", a: "Many dental systems offer APIs or certified partners for scheduling. We confirm what your system supports before proposing a workflow; if direct booking isn't possible, the assistant collects preferred times for your team." },
@@ -56,8 +56,8 @@ export const industries: Industry[] = [
       { title: "Consultation follow-up", steps: ["Consultation completed", "Engagement letter and next steps sent automatically", "Reminder if the agreement isn't signed", "Sequence stops when the client signs or declines"] },
     ],
     integrations: ["Clio / MyCase / Lawmatics (where API access allows)", "E-signature tools", "Calendly", "HubSpot", "n8n"],
-    services: ["ai-chatbot-development", "business-process-automation", "hubspot-automation"],
-    solutions: ["ai-receptionist", "ai-lead-qualification", "client-onboarding"],
+    services: ["ai-receptionist", "ai-chatbot-development", "business-process-automation", "crm-integration"],
+    solutions: ["lead-qualification", "customer-onboarding"],
     faqs: [
       { q: "Does the AI give legal advice?", a: "No. It explains your services and collects intake details using questions you approve, and it tells prospects that an attorney will review their matter. It never provides legal advice." },
       { q: "How is confidentiality handled?", a: "We minimise what's collected before engagement, restrict access to intake data, and use providers whose data terms meet your professional obligations. Your firm reviews the configuration before launch." },
@@ -85,8 +85,8 @@ export const industries: Industry[] = [
       { title: "Long-term nurture", steps: ["Lead not ready to move yet", "Approved check-ins on a sensible schedule", "New matching listings shared where consented", "Agent alerted when the lead re-engages"] },
     ],
     integrations: ["Follow Up Boss / kvCORE / Lofty (where API access allows)", "HubSpot", "GoHighLevel", "Calendly", "Twilio SMS"],
-    services: ["crm-automation", "ai-agent-development", "gohighlevel-automation"],
-    solutions: ["ai-lead-qualification", "automated-follow-ups", "ai-appointment-booking"],
+    services: ["crm-automation", "ai-agent-development"],
+    solutions: ["lead-qualification", "automated-lead-follow-up", "appointment-booking-automation"],
     faqs: [
       { q: "Can it respond to Zillow, Rightmove or Domain leads?", a: "Usually yes, through email parsing or your CRM's lead routing. We confirm the exact setup for the portals you use in your market." },
       { q: "Will texts comply with messaging rules?", a: "We only message contacts with appropriate consent, include opt-out handling, and follow the rules in your market (for example TCPA in the US)." },
@@ -114,8 +114,8 @@ export const industries: Industry[] = [
       { title: "Estimate follow-up", steps: ["Estimate sent from your job software", "Follow-up task on day 2", "Approved reminder message on day 5", "Stops automatically when the customer accepts or declines"] },
     ],
     integrations: ["ServiceTitan / Jobber / Housecall Pro (via API or Zapier)", "GoHighLevel", "Google Calendar", "Twilio SMS", "n8n"],
-    services: ["ai-business-automation", "crm-automation", "gohighlevel-automation"],
-    solutions: ["ai-receptionist", "automated-follow-ups", "ai-appointment-booking"],
+    services: ["ai-receptionist", "ai-automation", "crm-automation"],
+    solutions: ["automated-lead-follow-up", "appointment-booking-automation"],
     faqs: [
       { q: "Will the AI give technical advice?", a: "Only approved safety guidance you provide — for example, how to shut off the water main. It won't diagnose problems or quote prices you haven't approved." },
       { q: "Can it book directly into our dispatch board?", a: "Where your field-service software supports it, yes. Otherwise it creates a request your dispatcher confirms." },
@@ -143,8 +143,8 @@ export const industries: Industry[] = [
       { title: "Rebooking & retention", steps: ["Treatment completed", "Aftercare information sent", "Rebooking reminder at the right interval", "Consented offer for complementary treatments"] },
     ],
     integrations: ["Boulevard / Zenoti / Vagaro (where supported)", "Meta lead forms", "Instagram messaging (where available)", "GoHighLevel", "Twilio SMS"],
-    services: ["ai-chatbot-development", "gohighlevel-automation", "crm-automation"],
-    solutions: ["ai-appointment-booking", "automated-follow-ups", "ai-customer-support"],
+    services: ["ai-chatbot-development", "crm-automation"],
+    solutions: ["appointment-booking-automation", "automated-lead-follow-up", "customer-support-automation"],
     faqs: [
       { q: "Can the assistant recommend treatments?", a: "It shares approved, general information about your treatments and books consultations. Clinical suitability is always decided by your practitioners." },
       { q: "Do you support Instagram and Facebook enquiries?", a: "Where the platform's messaging and lead-form integrations allow, yes. We confirm what's available for your accounts first." },
@@ -172,8 +172,8 @@ export const industries: Industry[] = [
       { title: "Status updates & declined work", steps: ["Repair order status changes", "Customer receives an automatic update", "Declined recommendations logged", "Follow-up reminder sent weeks later"] },
     ],
     integrations: ["Shop-management software (via API where available)", "Twilio SMS", "Google Business Profile", "n8n", "Zapier"],
-    services: ["ai-integration-services", "business-process-automation", "ai-chatbot-development"],
-    solutions: ["ai-receptionist", "ai-appointment-booking", "ai-customer-support"],
+    services: ["ai-receptionist", "api-integration", "business-process-automation", "ai-chatbot-development"],
+    solutions: ["appointment-booking-automation", "customer-support-automation"],
     faqs: [
       { q: "Can it quote repair prices?", a: "Only prices or ranges you've approved, such as standard services. Diagnostic-dependent work is passed to an advisor." },
       { q: "Does it work for dealership service departments?", a: "Yes — the same call capture, booking and status-update workflows apply, integrated with your dealer systems where access allows." },
@@ -201,11 +201,98 @@ export const industries: Industry[] = [
       { title: "Renewal & cross-sell", steps: ["Policy approaches renewal", "Review reminder sent to the client", "Booking link for a policy review", "Consented cross-sell message for relevant coverage"] },
     ],
     integrations: ["AgencyZoom / HawkSoft / EZLynx (where API access allows)", "HubSpot", "GoHighLevel", "Twilio SMS", "n8n"],
-    services: ["crm-automation", "hubspot-automation", "ai-agent-development"],
-    solutions: ["ai-lead-qualification", "automated-follow-ups", "client-onboarding"],
+    services: ["crm-automation", "crm-integration", "ai-agent-development"],
+    solutions: ["lead-qualification", "automated-lead-follow-up", "customer-onboarding"],
     faqs: [
       { q: "Can the AI give coverage advice?", a: "No. It collects quote information and answers approved general questions. Licensed producers handle advice and binding coverage." },
       { q: "Is it compliant with insurance marketing rules?", a: "We build consent capture and opt-outs into every sequence and keep message templates under your approval. Your compliance team should review templates for your state or country." },
+    ],
+  },
+  {
+    slug: "accounting-firms",
+    name: "Accounting Firms",
+    short: "Chase documents, onboard clients and remove re-keying so staff can focus on advisory work.",
+    icon: "clipboard",
+    insight: {
+      stat: "Only 54% of tax and accounting firms say their staff do very little unnecessary manual data entry (Wolters Kluwer survey of 2,768 professionals).",
+      source: "CPA Practice Advisor / Wolters Kluwer",
+      url: "https://www.cpapracticeadvisor.com/2025/10/09/accounting-firms-are-choosing-transformation-over-tactics-wolters-kluwer-report-says/170677/",
+    },
+    intro:
+      "Tax season compresses months of work into weeks. Staff chase missing documents, re-key figures between systems and answer the same status questions — time that could go to review and advisory work.",
+    problems: [
+      { title: "Document chasing", text: "Clients send documents late, incomplete or by the wrong channel, and staff follow up by hand." },
+      { title: "Re-keying between systems", text: "Data moves from email and PDFs into practice-management and tax software manually." },
+      { title: "Status enquiries", text: "\"Have you received my documents?\" emails interrupt focused work during peak season." },
+    ],
+    workflows: [
+      { title: "Client document collection", steps: ["Engagement is confirmed in your practice system", "Client receives a personalised checklist and secure upload link", "Uploads are checked against the checklist", "Reminders go out automatically for missing items", "Staff are notified when the file is complete"] },
+      { title: "New client onboarding", steps: ["Proposal is signed", "Client record is created in CRM and practice software", "Engagement letter and ID checks are requested", "Kick-off meeting is booked automatically"] },
+    ],
+    integrations: ["Practice-management software (via API where available)", "QuickBooks", "Xero", "Microsoft 365", "Secure client portals", "n8n", "Make"],
+    services: ["workflow-automation", "business-process-automation", "crm-integration"],
+    solutions: ["document-processing", "customer-onboarding", "invoice-processing"],
+    faqs: [
+      { q: "Is client financial data safe in these workflows?", a: "We use providers with appropriate security controls, keep data in systems you already trust where possible, minimise what is sent to AI models and document every data flow for your compliance review." },
+      { q: "Will this replace our practice-management software?", a: "No. We connect and automate around the software you already use; we don't replace your system of record." },
+    ],
+  },
+  {
+    slug: "marketing-agencies",
+    name: "Marketing Agencies",
+    short: "Automate client reporting, onboarding and lead handling so account managers get billable hours back.",
+    icon: "briefcase",
+    insight: {
+      stat: "Manual reporting takes agencies 1.5–4 hours per client each cycle — about 30 hours a month for an agency with 20 clients.",
+      source: "AgencyAnalytics (Apr 2026)",
+      url: "https://agencyanalytics.com/blog/how-to-make-a-marketing-report",
+    },
+    intro:
+      "Agencies sell time, yet account managers lose hours each month assembling reports, onboarding clients and copying data between ad platforms, CRMs and project tools.",
+    problems: [
+      { title: "Manual client reporting", text: "Exporting data from several platforms and rebuilding the same report every month." },
+      { title: "Inconsistent onboarding", text: "Access requests, briefs and kick-offs depend on whoever handles the new client." },
+      { title: "Leads lost between tools", text: "Enquiries for the agency itself sit in inboxes without an owner or follow-up." },
+    ],
+    workflows: [
+      { title: "Automated monthly report", steps: ["Data is pulled from ad, analytics and CRM platforms", "Metrics are compared with targets and last month", "AI drafts a plain-English summary for the account manager to review", "Approved report is sent to the client"] },
+      { title: "Client onboarding", steps: ["Contract signed in the CRM", "Access-request checklist is sent to the client", "Project, channels and folders are created", "Kick-off call is scheduled"] },
+    ],
+    integrations: ["HubSpot", "GoHighLevel", "Google Analytics 4", "Google Ads", "Meta Ads", "Looker Studio", "ClickUp", "Slack", "n8n"],
+    services: ["crm-automation", "workflow-automation", "crm-integration"],
+    solutions: ["customer-onboarding", "crm-data-synchronisation", "sales-pipeline-automation"],
+    faqs: [
+      { q: "Can AI write our client reports?", a: "AI can draft a summary from the numbers, but an account manager should review it before it goes to a client. We build that approval step in." },
+      { q: "Do you offer white-label builds?", a: "We can build automations inside your agency's accounts so you own and operate them for your clients. Discuss your requirements on a call." },
+    ],
+  },
+  {
+    slug: "ecommerce",
+    name: "E-commerce",
+    short: "Answer order-status questions instantly and automate returns, reviews and back-office tasks.",
+    icon: "headset",
+    insight: {
+      stat: "'Where is my order?' accounts for about 18% of support tickets across 12,000+ brands, according to Gorgias data cited by AfterShip.",
+      source: "AfterShip (citing Gorgias), Jun 2026",
+      url: "https://www.aftership.com/blog/aftership-vs-narvar-malomo-wismo-reduction",
+    },
+    intro:
+      "Online stores field the same questions all day — where is my order, how do I return this, do you ship to me — while back-office tasks like order tagging and stock alerts eat into growth work.",
+    problems: [
+      { title: "Repetitive order-status tickets", text: "Low-complexity questions crowd out issues that need a person." },
+      { title: "Manual returns handling", text: "Return requests are approved, labelled and tracked by hand." },
+      { title: "Disconnected back office", text: "Orders, inventory, accounting and email marketing are updated separately." },
+    ],
+    workflows: [
+      { title: "Order-status assistant", steps: ["Customer asks about an order in chat or email", "Assistant verifies the order number and email", "It looks up live status and tracking", "Lost or damaged parcels are escalated to the support team"] },
+      { title: "Returns workflow", steps: ["Customer submits a return request", "Eligibility is checked against your policy", "Label and instructions are sent", "Refund is queued for staff approval on receipt"] },
+    ],
+    integrations: ["Shopify", "WooCommerce", "Gorgias", "Zendesk", "Klaviyo", "QuickBooks", "Xero", "OpenAI API", "n8n"],
+    services: ["ai-chatbot-development", "workflow-automation", "api-integration"],
+    solutions: ["customer-support-automation", "email-automation", "invoice-processing"],
+    faqs: [
+      { q: "Can the chatbot issue refunds?", a: "We recommend the assistant prepares refunds for staff approval rather than issuing them itself. Sensitive actions should always have a human check." },
+      { q: "Does it work with Shopify?", a: "Yes. Shopify provides APIs for orders and fulfilment that an assistant can read with the right permissions. We confirm your plan and apps before building." },
     ],
   },
 ];

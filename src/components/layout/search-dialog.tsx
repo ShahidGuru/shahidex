@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { solutions } from "@/content/solutions";
-import { blogPosts } from "@/content/site-content";
+import { publishedArticles } from "@/content/articles";
 
 type Item = { title: string; href: string; group: string; text?: string };
 
@@ -16,7 +16,7 @@ const index: Item[] = [
   ...services.map((s) => ({ title: s.title, href: `/services/${s.slug}`, group: "Services", text: s.short })),
   ...solutions.map((s) => ({ title: s.name, href: `/solutions/${s.slug}`, group: "Solutions", text: s.short })),
   ...industries.map((s) => ({ title: s.name, href: `/industries/${s.slug}`, group: "Industries", text: s.short })),
-  ...blogPosts.map((p) => ({ title: p.title, href: `/blog/${p.slug}`, group: "Articles", text: p.excerpt })),
+  ...publishedArticles().map((p) => ({ title: p.title, href: `/blog/${p.slug}`, group: "Articles", text: p.excerpt })),
   ...[
     ["Pricing", "/pricing"], ["About", "/about"], ["Case Studies", "/case-studies"], ["FAQ", "/faq"],
     ["Contact", "/contact"], ["Book a Discovery Call", "/book-a-call"],

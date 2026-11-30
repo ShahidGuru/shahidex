@@ -1,54 +1,20 @@
 {
  "base": "http://localhost:3100",
- "crawled": 42,
- "sitemapUrls": 42,
- "ok": 42,
+ "crawled": 61,
+ "sitemapUrls": 61,
+ "ok": 61,
  "broken": [],
- "orphans": [
-  "/portfolio"
- ],
+ "orphans": [],
  "duplicateTitles": {},
  "duplicateDescriptions": {},
  "issues": [
   [
-   "/industries",
-   "description 177 chars"
+   "/integrations/make",
+   "title 66 chars"
   ],
   [
-   "/solutions",
-   "title 77 chars"
-  ],
-  [
-   "/industries/dental-practices",
-   "description 193 chars"
-  ],
-  [
-   "/industries/law-firms",
-   "description 189 chars"
-  ],
-  [
-   "/industries/real-estate",
-   "description 201 chars"
-  ],
-  [
-   "/industries/home-services",
-   "description 209 chars"
-  ],
-  [
-   "/industries/med-spas",
-   "description 201 chars"
-  ],
-  [
-   "/industries/auto-repair",
-   "description 211 chars"
-  ],
-  [
-   "/industries/insurance-agencies",
-   "description 206 chars"
-  ],
-  [
-   "/blog/ai-chatbot-vs-ai-receptionist",
-   "title 72 chars"
+   "/integrations/salesforce",
+   "title 67 chars"
   ]
  ],
  "pages": {
@@ -64,13 +30,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1270
+   "words": 1315
   },
   "/services": {
    "status": 200,
    "loc": null,
    "title": "AI Automation, Chatbot &amp; CRM Services | Shahidex",
-   "desc": "Explore our AI business automation, chatbot, AI agent, CRM, GoHighLevel, HubSpot, process automation and AI integration services.",
+   "desc": "AI automation, workflow automation, AI chatbots, AI receptionists, AI agents, CRM automation and integration services for small and medium businesses.",
    "canonical": "http://localhost:3000/services",
    "h1": 1,
    "ld": [
@@ -78,13 +44,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 307
+   "words": 472
   },
   "/industries": {
    "status": 200,
    "loc": null,
    "title": "Industries We Serve | Shahidex",
-   "desc": "AI automation for dental practices, law firms, real estate agencies, home services &amp; trades, med spas &amp; aesthetic clinics, auto repair &amp; service, insurance agencies.",
+   "desc": "AI automation, chatbots and CRM workflows for dental, law, real estate, home services, med spas, auto repair, insurance, accounting, agencies and e-commerce.",
    "canonical": "http://localhost:3000/industries",
    "h1": 1,
    "ld": [
@@ -92,13 +58,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 487
+   "words": 532
   },
   "/solutions": {
    "status": 200,
    "loc": null,
-   "title": "AI Solutions: Receptionist, Booking, Lead Qualification &amp; More | Shahidex",
-   "desc": "Ready-to-tailor AI solutions: AI receptionist, appointment booking, lead qualification, automated follow-ups, customer support and client onboarding.",
+   "title": "Automation Solutions for Small Businesses | Shahidex",
+   "desc": "Automation solutions for lead follow-up, qualification, booking, support, onboarding, sales pipelines, documents, email, CRM sync and invoices.",
    "canonical": "http://localhost:3000/solutions",
    "h1": 1,
    "ld": [
@@ -106,7 +72,21 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 257
+   "words": 322
+  },
+  "/integrations": {
+   "status": 200,
+   "loc": null,
+   "title": "Automation &amp; CRM Platforms We Implement | Shahidex",
+   "desc": "n8n, Zapier, Make, Power Automate, OpenAI, HubSpot, GoHighLevel, Zoho CRM, Salesforce and Pipedrive — implemented independently by Shahidex.",
+   "canonical": "http://localhost:3000/integrations",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 317
   },
   "/pricing": {
    "status": 200,
@@ -120,7 +100,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 313
+   "words": 309
   },
   "/about": {
    "status": 200,
@@ -134,7 +114,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 455
+   "words": 458
   },
   "/case-studies": {
    "status": 200,
@@ -148,7 +128,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 387
+   "words": 390
   },
   "/portfolio": {
    "status": 200,
@@ -162,7 +142,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 243
+   "words": 246
   },
   "/blog": {
    "status": 200,
@@ -176,7 +156,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 324
+   "words": 327
   },
   "/faq": {
    "status": 200,
@@ -191,7 +171,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 521
+   "words": 706
   },
   "/contact": {
    "status": 200,
@@ -205,7 +185,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 264
+   "words": 270
   },
   "/book-a-call": {
    "status": 200,
@@ -219,7 +199,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 290
+   "words": 296
   },
   "/privacy-policy": {
    "status": 200,
@@ -233,7 +213,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 444
+   "words": 447
   },
   "/terms": {
    "status": 200,
@@ -247,7 +227,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 293
+   "words": 296
   },
   "/cookie-policy": {
    "status": 200,
@@ -261,14 +241,14 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 240
+   "words": 243
   },
-  "/services/ai-business-automation": {
+  "/services/ai-automation": {
    "status": 200,
    "loc": null,
-   "title": "AI Business Automation Services | Shahidex",
-   "desc": "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving the US, UK, Canada and Australia.",
-   "canonical": "http://localhost:3000/services/ai-business-automation",
+   "title": "AI Automation Services &amp; Agency | Shahidex",
+   "desc": "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving the US, UK, Canada and…",
+   "canonical": "http://localhost:3000/services/ai-automation",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
@@ -276,7 +256,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 766
+   "words": 896
   },
   "/services/ai-chatbot-development": {
    "status": 200,
@@ -291,7 +271,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 736
+   "words": 844
   },
   "/services/ai-agent-development": {
    "status": 200,
@@ -306,7 +286,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 693
+   "words": 758
   },
   "/services/crm-automation": {
    "status": 200,
@@ -321,37 +301,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 679
-  },
-  "/services/gohighlevel-automation": {
-   "status": 200,
-   "loc": null,
-   "title": "GoHighLevel Automation &amp; Setup | Shahidex",
-   "desc": "GoHighLevel setup, pipelines, workflows, calendars and follow-up automation for service businesses and agencies.",
-   "canonical": "http://localhost:3000/services/gohighlevel-automation",
-   "h1": 1,
-   "ld": [
-    "BreadcrumbList",
-    "Service,FAQPage",
-    "Organization,WebSite"
-   ],
-   "inSitemap": true,
-   "words": 637
-  },
-  "/services/hubspot-automation": {
-   "status": 200,
-   "loc": null,
-   "title": "HubSpot Automation Services | Shahidex",
-   "desc": "HubSpot CRM setup, workflow automation, lead routing, sequences and reporting for growing B2B and service businesses.",
-   "canonical": "http://localhost:3000/services/hubspot-automation",
-   "h1": 1,
-   "ld": [
-    "BreadcrumbList",
-    "Service,FAQPage",
-    "Organization,WebSite"
-   ],
-   "inSitemap": true,
-   "words": 598
+   "words": 816
   },
   "/services/business-process-automation": {
    "status": 200,
@@ -366,14 +316,14 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 605
+   "words": 658
   },
-  "/services/ai-integration-services": {
+  "/services/api-integration": {
    "status": 200,
    "loc": null,
-   "title": "AI Integration &amp; OpenAI API Services | Shahidex",
+   "title": "API Integration &amp; Webhook Services | Shahidex",
    "desc": "Secure OpenAI API and AI provider integrations for websites, apps and internal tools — with cost controls, logging and provider flexibility.",
-   "canonical": "http://localhost:3000/services/ai-integration-services",
+   "canonical": "http://localhost:3000/services/api-integration",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
@@ -381,13 +331,58 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 637
+   "words": 658
+  },
+  "/services/workflow-automation": {
+   "status": 200,
+   "loc": null,
+   "title": "Workflow Automation Services | Shahidex",
+   "desc": "Workflow automation services that connect your apps with n8n, Make, Zapier or Power Automate — with error handling, logging and documentation.",
+   "canonical": "http://localhost:3000/services/workflow-automation",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 869
+  },
+  "/services/ai-receptionist": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Receptionist for Small Businesses | Shahidex",
+   "desc": "A custom AI receptionist that answers calls and chats 24/7, books appointments, captures enquiries in your CRM and hands urgent calls to your team.",
+   "canonical": "http://localhost:3000/services/ai-receptionist",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 922
+  },
+  "/services/crm-integration": {
+   "status": 200,
+   "loc": null,
+   "title": "CRM Integration Services | Shahidex",
+   "desc": "CRM integration services that sync your website forms, booking tools, accounting software and AI assistants with HubSpot, GoHighLevel, Zoho, Salesforce or…",
+   "canonical": "http://localhost:3000/services/crm-integration",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 876
   },
   "/industries/dental-practices": {
    "status": 200,
    "loc": null,
    "title": "AI Automation for Dental Practices | Shahidex",
-   "desc": "Answer every new-patient call, fill the schedule and automate recalls. AI receptionists, instant lead response and automated follow-ups for dental practices in the US, UK, Canada and Australia.",
+   "desc": "Answer every new-patient call, fill the schedule and automate recalls. AI automation, chatbots and CRM workflows for dental practices.",
    "canonical": "http://localhost:3000/industries/dental-practices",
    "h1": 1,
    "ld": [
@@ -396,13 +391,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 549
+   "words": 558
   },
   "/industries/law-firms": {
    "status": 200,
    "loc": null,
    "title": "AI Automation for Law Firms | Shahidex",
-   "desc": "Never miss a potential client — 24/7 intake, qualification and follow-up. AI receptionists, instant lead response and automated follow-ups for law firms in the US, UK, Canada and Australia.",
+   "desc": "Never miss a potential client — 24/7 intake, qualification and follow-up. AI automation, chatbots and CRM workflows for law firms.",
    "canonical": "http://localhost:3000/industries/law-firms",
    "h1": 1,
    "ld": [
@@ -411,13 +406,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 523
+   "words": 535
   },
   "/industries/real-estate": {
    "status": 200,
    "loc": null,
    "title": "AI Automation for Real Estate Agencies | Shahidex",
-   "desc": "Respond to every buyer and seller lead in minutes — and keep following up. AI receptionists, instant lead response and automated follow-ups for real estate agencies in the US, UK, Canada and Australia.",
+   "desc": "Respond to every buyer and seller lead in minutes — and keep following up. AI automation, chatbots and CRM workflows for real estate agencies.",
    "canonical": "http://localhost:3000/industries/real-estate",
    "h1": 1,
    "ld": [
@@ -426,13 +421,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 523
+   "words": 511
   },
   "/industries/home-services": {
    "status": 200,
    "loc": null,
    "title": "AI Automation for Home Services &amp; Trades | Shahidex",
-   "desc": "HVAC, plumbing, roofing and electrical: capture every call, even on the job. AI receptionists, instant lead response and automated follow-ups for home services &amp; trades in the US, UK, Canada and Australia.",
+   "desc": "HVAC, plumbing, roofing and electrical: capture every call, even on the job. AI automation, chatbots and CRM workflows for home services &amp; trades.",
    "canonical": "http://localhost:3000/industries/home-services",
    "h1": 1,
    "ld": [
@@ -441,13 +436,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 536
+   "words": 529
   },
   "/industries/med-spas": {
    "status": 200,
    "loc": null,
    "title": "AI Automation for Med Spas &amp; Aesthetic Clinics | Shahidex",
-   "desc": "Turn paid leads into booked consultations before they go cold. AI receptionists, instant lead response and automated follow-ups for med spas &amp; aesthetic clinics in the US, UK, Canada and Australia.",
+   "desc": "Turn paid leads into booked consultations before they go cold. AI automation, chatbots and CRM workflows for med spas &amp; aesthetic clinics.",
    "canonical": "http://localhost:3000/industries/med-spas",
    "h1": 1,
    "ld": [
@@ -456,13 +451,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 516
+   "words": 505
   },
   "/industries/auto-repair": {
    "status": 200,
    "loc": null,
    "title": "AI Automation for Auto Repair &amp; Service | Shahidex",
-   "desc": "Answer service calls, book repair orders and send status updates automatically. AI receptionists, instant lead response and automated follow-ups for auto repair &amp; service in the US, UK, Canada and Australia.",
+   "desc": "Answer service calls, book repair orders and send status updates automatically. AI automation, chatbots and CRM workflows for auto repair &amp; service.",
    "canonical": "http://localhost:3000/industries/auto-repair",
    "h1": 1,
    "ld": [
@@ -471,13 +466,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 490
+   "words": 498
   },
   "/industries/insurance-agencies": {
    "status": 200,
    "loc": null,
    "title": "AI Automation for Insurance Agencies | Shahidex",
-   "desc": "Contact quote requests in minutes, nurture renewals and cross-sell automatically. AI receptionists, instant lead response and automated follow-ups for insurance agencies in the US, UK, Canada and Australia.",
+   "desc": "Contact quote requests in minutes, nurture renewals and cross-sell automatically. AI automation, chatbots and CRM workflows for insurance agencies.",
    "canonical": "http://localhost:3000/industries/insurance-agencies",
    "h1": 1,
    "ld": [
@@ -486,29 +481,59 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 500
+   "words": 508
   },
-  "/solutions/ai-receptionist": {
+  "/industries/accounting-firms": {
    "status": 200,
    "loc": null,
-   "title": "AI Receptionist | Shahidex",
-   "desc": "Answer enquiries 24/7, collect details and route urgent requests to your team. How it works, its limitations and when a human takes over.",
-   "canonical": "http://localhost:3000/solutions/ai-receptionist",
+   "title": "AI Automation for Accounting Firms | Shahidex",
+   "desc": "Chase documents, onboard clients and remove re-keying so staff can focus on advisory work. AI automation, chatbots and CRM workflows for accounting firms.",
+   "canonical": "http://localhost:3000/industries/accounting-firms",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
-    "Service",
+    "FAQPage",
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 434
+   "words": 556
   },
-  "/solutions/ai-appointment-booking": {
+  "/industries/marketing-agencies": {
    "status": 200,
    "loc": null,
-   "title": "AI Appointment Booking | Shahidex",
+   "title": "AI Automation for Marketing Agencies | Shahidex",
+   "desc": "Automate client reporting, onboarding and lead handling so account managers get billable hours back. AI automation, chatbots and CRM workflows for marketing…",
+   "canonical": "http://localhost:3000/industries/marketing-agencies",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 529
+  },
+  "/industries/ecommerce": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Automation for E-commerce | Shahidex",
+   "desc": "Answer order-status questions instantly and automate returns, reviews and back-office tasks. AI automation, chatbots and CRM workflows for e-commerce.",
+   "canonical": "http://localhost:3000/industries/ecommerce",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 512
+  },
+  "/solutions/appointment-booking-automation": {
+   "status": 200,
+   "loc": null,
+   "title": "Appointment Booking Automation | Shahidex",
    "desc": "Let customers find and book real available slots through chat or your website. How it works, its limitations and when a human takes over.",
-   "canonical": "http://localhost:3000/solutions/ai-appointment-booking",
+   "canonical": "http://localhost:3000/solutions/appointment-booking-automation",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
@@ -516,14 +541,14 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 390
+   "words": 441
   },
-  "/solutions/ai-lead-qualification": {
+  "/solutions/lead-qualification": {
    "status": 200,
    "loc": null,
-   "title": "AI Lead Qualification | Shahidex",
+   "title": "Lead Qualification | Shahidex",
    "desc": "Ask the right questions, score leads on transparent rules and prioritise follow-up. How it works, its limitations and when a human takes over.",
-   "canonical": "http://localhost:3000/solutions/ai-lead-qualification",
+   "canonical": "http://localhost:3000/solutions/lead-qualification",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
@@ -531,14 +556,14 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 393
+   "words": 450
   },
-  "/solutions/automated-follow-ups": {
+  "/solutions/automated-lead-follow-up": {
    "status": 200,
    "loc": null,
    "title": "Automated Customer Follow-Ups | Shahidex",
    "desc": "Consistent, consent-aware follow-ups that stop the moment a customer responds. How it works, its limitations and when a human takes over.",
-   "canonical": "http://localhost:3000/solutions/automated-follow-ups",
+   "canonical": "http://localhost:3000/solutions/automated-lead-follow-up",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
@@ -546,14 +571,14 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 412
+   "words": 464
   },
-  "/solutions/ai-customer-support": {
+  "/solutions/customer-support-automation": {
    "status": 200,
    "loc": null,
-   "title": "AI Customer Support | Shahidex",
+   "title": "Customer Support Automation | Shahidex",
    "desc": "Resolve common questions instantly and give agents summaries for the rest. How it works, its limitations and when a human takes over.",
-   "canonical": "http://localhost:3000/solutions/ai-customer-support",
+   "canonical": "http://localhost:3000/solutions/customer-support-automation",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
@@ -561,14 +586,14 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 390
+   "words": 445
   },
-  "/solutions/client-onboarding": {
+  "/solutions/customer-onboarding": {
    "status": 200,
    "loc": null,
    "title": "Automated Client Onboarding | Shahidex",
    "desc": "Contracts, intake forms, kickoff scheduling and workspace setup — automatically. How it works, its limitations and when a human takes over.",
-   "canonical": "http://localhost:3000/solutions/client-onboarding",
+   "canonical": "http://localhost:3000/solutions/customer-onboarding",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
@@ -576,52 +601,232 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 337
+   "words": 386
   },
-  "/blog/what-to-automate-first": {
+  "/solutions/sales-pipeline-automation": {
    "status": 200,
    "loc": null,
-   "title": "What to Automate First in a Small Service Business | Shahidex",
-   "desc": "A practical way to pick your first automation: frequent, rule-based, painful — and easy to check.",
-   "canonical": "http://localhost:3000/blog/what-to-automate-first",
+   "title": "Sales Pipeline Automation | Shahidex",
+   "desc": "Move deals through your pipeline automatically, with tasks, reminders and clean stage data. How it works, its limitations and when a human takes over.",
+   "canonical": "http://localhost:3000/solutions/sales-pipeline-automation",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
-    "BlogPosting",
+    "Service",
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 482
+   "words": 444
   },
-  "/blog/ai-chatbot-vs-ai-receptionist": {
+  "/solutions/document-processing": {
    "status": 200,
    "loc": null,
-   "title": "AI Chatbot vs AI Receptionist: Which Does Your Business Need? | Shahidex",
-   "desc": "They overlap, but they solve different problems. Here&#x27;s how to decide — and where both fall short.",
-   "canonical": "http://localhost:3000/blog/ai-chatbot-vs-ai-receptionist",
+   "title": "Document Processing Automation | Shahidex",
+   "desc": "Extract data from PDFs, forms and emails into your systems — with human review where it matters. How it works, its limitations and when a human takes over.",
+   "canonical": "http://localhost:3000/solutions/document-processing",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
-    "BlogPosting",
+    "Service",
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 435
+   "words": 426
   },
-  "/blog/crm-pipeline-stages-service-business": {
+  "/solutions/email-automation": {
    "status": 200,
    "loc": null,
-   "title": "Designing CRM Pipeline Stages for a Service Business | Shahidex",
-   "desc": "Fewer, clearer stages beat a complicated pipeline nobody updates. A simple template to start from.",
-   "canonical": "http://localhost:3000/blog/crm-pipeline-stages-service-business",
+   "title": "Email Automation | Shahidex",
+   "desc": "Triage, route and answer routine business emails, and send timely follow-ups automatically. How it works, its limitations and when a human takes over.",
+   "canonical": "http://localhost:3000/solutions/email-automation",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
-    "BlogPosting",
+    "Service",
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 449
+   "words": 431
+  },
+  "/solutions/crm-data-synchronisation": {
+   "status": 200,
+   "loc": null,
+   "title": "CRM Data Synchronisation | Shahidex",
+   "desc": "Keep contacts, deals and invoices consistent between your CRM and every other system. How it works, its limitations and when a human takes over.",
+   "canonical": "http://localhost:3000/solutions/crm-data-synchronisation",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 430
+  },
+  "/solutions/invoice-processing": {
+   "status": 200,
+   "loc": null,
+   "title": "Invoice Processing Automation | Shahidex",
+   "desc": "Capture supplier invoices, route approvals and chase overdue customer payments automatically. How it works, its limitations and when a human takes over.",
+   "canonical": "http://localhost:3000/solutions/invoice-processing",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 432
+  },
+  "/integrations/n8n": {
+   "status": 200,
+   "loc": null,
+   "title": "n8n Automation Services &amp; Workflow Development | Shahidex",
+   "desc": "n8n automation services: we design, build, host and maintain n8n workflows and AI agents with error handling, logging and documentation.",
+   "canonical": "http://localhost:3000/integrations/n8n",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 529
+  },
+  "/integrations/zapier": {
+   "status": 200,
+   "loc": null,
+   "title": "Zapier Automation Services &amp; Expert Setup | Shahidex",
+   "desc": "Zapier automation services: clean Zap design, multi-step workflows, error handling and cost control for small businesses.",
+   "canonical": "http://localhost:3000/integrations/zapier",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 466
+  },
+  "/integrations/make": {
+   "status": 200,
+   "loc": null,
+   "title": "Make.com Automation Services &amp; Scenario Development | Shahidex",
+   "desc": "Make.com automation services: visual scenario design, routers, error handlers and cost-efficient multi-step automations.",
+   "canonical": "http://localhost:3000/integrations/make",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 442
+  },
+  "/integrations/power-automate": {
+   "status": 200,
+   "loc": null,
+   "title": "Microsoft Power Automate Consulting &amp; Flows | Shahidex",
+   "desc": "Power Automate consulting for businesses on Microsoft 365: cloud flows, approvals, SharePoint and Teams automation with governance.",
+   "canonical": "http://localhost:3000/integrations/power-automate",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 504
+  },
+  "/integrations/openai": {
+   "status": 200,
+   "loc": null,
+   "title": "OpenAI Integration &amp; ChatGPT API Development | Shahidex",
+   "desc": "OpenAI API integration services: custom chatbots, AI agents and document processing with server-side keys, cost limits and guardrails.",
+   "canonical": "http://localhost:3000/integrations/openai",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 491
+  },
+  "/integrations/hubspot": {
+   "status": 200,
+   "loc": null,
+   "title": "HubSpot Automation &amp; Integration Services | Shahidex",
+   "desc": "HubSpot automation services: workflows, lead routing, pipelines, integrations and reporting for small and medium businesses.",
+   "canonical": "http://localhost:3000/integrations/hubspot",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 467
+  },
+  "/integrations/gohighlevel": {
+   "status": 200,
+   "loc": null,
+   "title": "GoHighLevel Automation &amp; CRM Setup Services | Shahidex",
+   "desc": "GoHighLevel automation services: pipelines, calendars, workflows, missed-call text-back and follow-up sequences for service businesses and agencies.",
+   "canonical": "http://localhost:3000/integrations/gohighlevel",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 446
+  },
+  "/integrations/zoho-crm": {
+   "status": 200,
+   "loc": null,
+   "title": "Zoho CRM Automation &amp; Integration Services | Shahidex",
+   "desc": "Zoho CRM automation services: workflow rules, blueprints, assignment rules and integrations with your website, email and accounting tools.",
+   "canonical": "http://localhost:3000/integrations/zoho-crm",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 492
+  },
+  "/integrations/salesforce": {
+   "status": 200,
+   "loc": null,
+   "title": "Salesforce Automation Services (Flow &amp; Integrations) | Shahidex",
+   "desc": "Salesforce automation services for small and mid-sized teams: Flow automation, lead routing, integrations and clean data.",
+   "canonical": "http://localhost:3000/integrations/salesforce",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 442
+  },
+  "/integrations/pipedrive": {
+   "status": 200,
+   "loc": null,
+   "title": "Pipedrive Automation &amp; Integration Services | Shahidex",
+   "desc": "Pipedrive automation services: deal automations, activity reminders, lead routing and integrations with forms, email and accounting.",
+   "canonical": "http://localhost:3000/integrations/pipedrive",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 444
   },
   "/blog/top-crm-integrations-small-business": {
    "status": 200,
@@ -636,7 +841,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 503
+   "words": 563
   },
   "/blog/improve-customer-engagement-with-ai": {
    "status": 200,
@@ -651,7 +856,22 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 458
+   "words": 539
+  },
+  "/blog/what-to-automate-first": {
+   "status": 200,
+   "loc": null,
+   "title": "What to Automate First in a Small Service Business | Shahidex",
+   "desc": "A practical way to pick your first automation: frequent, rule-based, painful — and easy to check.",
+   "canonical": "http://localhost:3000/blog/what-to-automate-first",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 518
   },
   "/blog/future-of-business-automation": {
    "status": 200,
@@ -666,7 +886,37 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 446
+   "words": 504
+  },
+  "/blog/ai-chatbot-vs-ai-receptionist": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Chatbot vs AI Receptionist: Which Do You Need? | Shahidex",
+   "desc": "They overlap, but they solve different problems. Here&#x27;s how to decide — and where both fall short.",
+   "canonical": "http://localhost:3000/blog/ai-chatbot-vs-ai-receptionist",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 483
+  },
+  "/blog/crm-pipeline-stages-service-business": {
+   "status": 200,
+   "loc": null,
+   "title": "Designing CRM Pipeline Stages for a Service Business | Shahidex",
+   "desc": "Fewer, clearer stages beat a complicated pipeline nobody updates. A simple template to start from.",
+   "canonical": "http://localhost:3000/blog/crm-pipeline-stages-service-business",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 486
   }
  }
 }

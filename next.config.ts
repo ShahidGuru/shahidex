@@ -17,11 +17,23 @@ const nextConfig: NextConfig = {
     // Industries consolidated after research (Dec 2026).
     const toHome = ["plumbing", "hvac", "roofing", "electrical-contractors"];
     return [
-      ...toHome.map((slug) => ({ source: `/industries/${slug}`, destination: "/industries/home-services", permanent: true })),
-      { source: "/industries/beauty-salons", destination: "/industries/med-spas", permanent: true },
-      { source: "/industries/spas-wellness", destination: "/industries/med-spas", permanent: true },
-      { source: "/industries/consulting-professional-services", destination: "/industries", permanent: true },
+      ...toHome.map((slug) => ({ source: `/industries/${slug}`, destination: "/industries/home-services", statusCode: 301 })),
+      { source: "/industries/beauty-salons", destination: "/industries/med-spas", statusCode: 301 },
+      { source: "/industries/spas-wellness", destination: "/industries/med-spas", statusCode: 301 },
+      { source: "/industries/consulting-professional-services", destination: "/industries", statusCode: 301 },
       { source: "/case-studies/:slug", destination: "/case-studies", permanent: false },
+      // SEO URL architecture (Dec 2026) — see seo/strategy/seo-strategy.md
+      { source: "/services/ai-business-automation", destination: "/services/ai-automation", statusCode: 301 },
+      { source: "/services/ai-integration-services", destination: "/services/api-integration", statusCode: 301 },
+      { source: "/services/gohighlevel-automation", destination: "/integrations/gohighlevel", statusCode: 301 },
+      { source: "/services/hubspot-automation", destination: "/integrations/hubspot", statusCode: 301 },
+      { source: "/solutions/ai-receptionist", destination: "/services/ai-receptionist", statusCode: 301 },
+      { source: "/solutions/ai-appointment-booking", destination: "/solutions/appointment-booking-automation", statusCode: 301 },
+      { source: "/solutions/ai-lead-qualification", destination: "/solutions/lead-qualification", statusCode: 301 },
+      { source: "/solutions/automated-follow-ups", destination: "/solutions/automated-lead-follow-up", statusCode: 301 },
+      { source: "/solutions/ai-customer-support", destination: "/solutions/customer-support-automation", statusCode: 301 },
+      { source: "/solutions/client-onboarding", destination: "/solutions/customer-onboarding", statusCode: 301 },
+      { source: "/industries/healthcare", destination: "/industries/dental-practices", permanent: false },
     ];
   },
   async headers() {

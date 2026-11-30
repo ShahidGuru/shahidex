@@ -2,15 +2,19 @@ import type { Service } from "./types";
 
 export const services: Service[] = [
   {
-    slug: "ai-business-automation",
-    title: "AI Business Automation",
+    slug: "ai-automation",
+    title: "AI Automation Services",
     short: "Remove repetitive admin by connecting your tools and letting AI handle the routine steps.",
     icon: "bot",
     pillar: "automation",
-    headline: "AI Business Automation for Growing Service Companies",
-    seoTitle: "AI Business Automation Services",
+    headline: "AI Automation Services for Growing Businesses",
+    seoTitle: "AI Automation Services & Agency",
     metaDescription:
       "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving the US, UK, Canada and Australia.",
+    answer: {
+      q: "What is AI automation?",
+      a: "AI automation combines workflow automation with AI models so software can handle routine business tasks that involve unstructured information \u2014 reading emails, classifying requests, extracting data from documents or drafting replies \u2014 and then act on it in your existing tools, with rules and human approval steps keeping the results predictable.",
+    },
     problem:
       "Most growing businesses run on copy-and-paste. Enquiries arrive by email, form and phone; someone re-types them into a spreadsheet or CRM; quotes are chased manually; and nobody is quite sure which customer was followed up. The work is simple, but it eats hours every week and mistakes slip through.",
     explanation:
@@ -52,7 +56,7 @@ export const services: Service[] = [
     ],
     integrations: ["n8n", "Make", "Zapier", "OpenAI API", "Google Workspace", "Microsoft 365", "Slack", "Airtable"],
     industries: ["home-services", "law-firms", "insurance-agencies"],
-    solutions: ["automated-follow-ups", "client-onboarding"],
+    solutions: ["automated-lead-follow-up", "customer-onboarding"],
     faqs: [
       { q: "Do I need to replace my current software?", a: "Usually not. We start by connecting the tools you already use and only recommend changes where a tool genuinely can't support the process." },
       { q: "Which automation platform do you use?", a: "It depends on your needs and budget. n8n is flexible and can be self-hosted; Make and Zapier are quicker to hand over to non-technical teams. We explain the trade-offs before building." },
@@ -69,6 +73,10 @@ export const services: Service[] = [
     seoTitle: "AI Chatbot Development Services",
     metaDescription:
       "Custom AI chatbots grounded in your own content. Answer approved questions, qualify visitors and send enquiries to your CRM — with clear hand-off to humans.",
+    answer: {
+      q: "What is a custom AI chatbot?",
+      a: "A custom AI chatbot is a chat assistant built around your own business content, rules and systems. Unlike a generic widget, it answers from your approved knowledge, follows your escalation rules and connects to your CRM, calendar or help desk, so it can capture leads, book appointments and resolve common questions on your website or messaging channels.",
+    },
     problem:
       "Visitors arrive outside business hours, ask the same questions repeatedly and leave when they can't find an answer quickly. Generic chat widgets either do nothing useful or confidently make things up.",
     explanation:
@@ -101,7 +109,7 @@ export const services: Service[] = [
     ],
     integrations: ["OpenAI API", "Website widget", "WhatsApp Business (optional)", "HubSpot", "GoHighLevel", "Supabase"],
     industries: ["dental-practices", "med-spas", "real-estate", "law-firms"],
-    solutions: ["ai-customer-support", "ai-lead-qualification"],
+    solutions: ["customer-support-automation", "lead-qualification"],
     faqs: [
       { q: "Will the chatbot make things up?", a: "We ground it in your approved content and instruct it to say when information is missing. No AI system is perfect, so we also add human hand-off and review conversation samples during launch." },
       { q: "Can it book appointments?", a: "Yes, when connected to a supported calendar or booking tool. Without that connection it collects preferred times and passes them to your team." },
@@ -118,6 +126,10 @@ export const services: Service[] = [
     seoTitle: "AI Agent Development Services",
     metaDescription:
       "Task-focused AI agents that research, draft and update records across your systems — limited to approved actions, with logging and human approval.",
+    answer: {
+      q: "What is an AI agent?",
+      a: "An AI agent is software that uses a language model to work towards a goal by deciding which steps to take and which tools to use \u2014 for example looking up a record, drafting a reply and updating your CRM. Business agents should operate with limited permissions, logging and human approval for any action with real consequences.",
+    },
     problem:
       "Some work is too varied for a fixed workflow: researching a new lead, triaging a support inbox, preparing a proposal draft. These tasks need judgement, so they pile up on your most experienced people.",
     explanation:
@@ -149,7 +161,7 @@ export const services: Service[] = [
     ],
     integrations: ["OpenAI API", "n8n", "HubSpot", "GoHighLevel", "Google Workspace", "Slack"],
     industries: ["real-estate", "insurance-agencies", "law-firms"],
-    solutions: ["ai-lead-qualification", "ai-customer-support"],
+    solutions: ["lead-qualification", "customer-support-automation"],
     faqs: [
       { q: "How is an agent different from a chatbot?", a: "A chatbot mainly answers questions. An agent can also take specific actions — like updating a record or drafting a document — within the permissions you define." },
       { q: "Can an agent act without approval?", a: "Only for low-risk actions you explicitly allow. Sending messages to customers, changing financial data or deleting anything should always involve human approval." },
@@ -165,6 +177,10 @@ export const services: Service[] = [
     seoTitle: "CRM Automation Services",
     metaDescription:
       "CRM setup and sales automation: lead capture, assignment, pipeline stages, reminders and follow-ups. HubSpot, GoHighLevel, Zoho and more.",
+    answer: {
+      q: "What is CRM automation?",
+      a: "CRM automation is the use of software and workflows to handle repetitive customer relationship tasks, such as capturing leads, assigning owners, sending follow-up messages, updating pipeline stages and reminding customers about appointments. It helps businesses respond faster and manage every customer interaction consistently with less manual work.",
+    },
     problem:
       "Leads arrive from many channels and end up in inboxes, notebooks and spreadsheets. Follow-ups depend on someone remembering, pipeline value is a guess, and good opportunities go cold.",
     explanation:
@@ -196,103 +212,10 @@ export const services: Service[] = [
     ],
     integrations: ["HubSpot", "GoHighLevel", "Zoho CRM", "Pipedrive", "n8n", "Zapier"],
     industries: ["real-estate", "insurance-agencies", "home-services", "med-spas"],
-    solutions: ["automated-follow-ups", "ai-lead-qualification"],
+    solutions: ["automated-lead-follow-up", "lead-qualification"],
     faqs: [
       { q: "Which CRM should I use?", a: "It depends on team size, budget and how you sell. We'll compare a few options honestly — including staying with what you have." },
       { q: "Can you migrate data from spreadsheets?", a: "Yes. We clean, de-duplicate and map your existing data before importing it." },
-    ],
-  },
-  {
-    slug: "gohighlevel-automation",
-    title: "GoHighLevel Automation",
-    short: "GoHighLevel pipelines, funnels, workflows and messaging set up properly from day one.",
-    icon: "ghl",
-    pillar: "crm",
-    headline: "GoHighLevel Implementation & Workflow Automation",
-    seoTitle: "GoHighLevel Automation & Setup",
-    metaDescription:
-      "GoHighLevel setup, pipelines, workflows, calendars and follow-up automation for service businesses and agencies.",
-    problem:
-      "GoHighLevel can run your whole front office, but many accounts end up with half-built funnels, conflicting workflows and messages that go out at the wrong time.",
-    explanation:
-      "We configure GoHighLevel around your customer journey: pipelines, calendars, forms, workflows, messaging templates and reporting. We document every workflow so you know what it does and when it fires, and we respect messaging consent rules in each of your markets.",
-    features: [
-      "Account and sub-account configuration",
-      "Pipelines and opportunity stages",
-      "Calendar and booking setup",
-      "Workflow automation with clear naming",
-      "Missed-call text-back and review requests where consented",
-      "Workflow documentation and handover",
-    ],
-    benefits: [
-      { title: "One system", text: "Leads, conversations and bookings in one place." },
-      { title: "Clean workflows", text: "No overlapping triggers or duplicate messages." },
-      { title: "Compliant messaging", text: "Consent captured and respected per channel." },
-      { title: "Documented", text: "Your team can maintain what we build." },
-    ],
-    workflows: [
-      {
-        title: "Missed call recovery",
-        steps: [
-          "Call goes unanswered",
-          "Consented caller receives a text offering help",
-          "Reply creates an opportunity",
-          "Team member is assigned to call back",
-        ],
-      },
-    ],
-    integrations: ["GoHighLevel", "Twilio (via GHL)", "Google Calendar", "Stripe", "Zapier", "n8n"],
-    industries: ["med-spas", "home-services", "dental-practices", "real-estate"],
-    solutions: ["ai-receptionist", "ai-appointment-booking"],
-    faqs: [
-      { q: "Can you fix an existing GoHighLevel account?", a: "Yes. We audit existing workflows, remove conflicts and rebuild where needed." },
-      { q: "Is the GoHighLevel subscription included?", a: "No. Your GoHighLevel subscription and any messaging fees are paid directly to GoHighLevel." },
-    ],
-  },
-  {
-    slug: "hubspot-automation",
-    title: "HubSpot Automation",
-    short: "HubSpot CRM, workflows and reporting configured for a clean, measurable sales process.",
-    icon: "hubspot",
-    pillar: "crm",
-    headline: "HubSpot CRM Setup & Workflow Automation",
-    seoTitle: "HubSpot Automation Services",
-    metaDescription:
-      "HubSpot CRM setup, workflow automation, lead routing, sequences and reporting for growing B2B and service businesses.",
-    problem:
-      "HubSpot is powerful, but without structure it fills with duplicate contacts, unused properties and workflows nobody remembers creating.",
-    explanation:
-      "We set up HubSpot properties, pipelines, lead routing, sequences and dashboards that match your sales motion, and connect it to your website, chatbot and other tools. Workflows are named, documented and tested.",
-    features: [
-      "Property and pipeline design",
-      "Lead routing and rotation",
-      "Workflows and sequences",
-      "Website, form and chatbot integration",
-      "Lifecycle stage automation",
-      "Sales and marketing dashboards",
-    ],
-    benefits: [
-      { title: "Reliable data", text: "Consistent properties make reports trustworthy." },
-      { title: "Faster routing", text: "Leads reach the right person immediately." },
-      { title: "Repeatable selling", text: "Sequences keep outreach consistent." },
-      { title: "Clear reporting", text: "Dashboards show what's actually working." },
-    ],
-    workflows: [
-      {
-        title: "Lifecycle progression",
-        steps: [
-          "Form submission creates a contact as 'Lead'",
-          "Qualifying answers update the lifecycle stage",
-          "Qualified contacts are assigned to a rep",
-          "A deal and first task are created automatically",
-        ],
-      },
-    ],
-    integrations: ["HubSpot", "OpenAI API", "n8n", "Make", "Google Workspace", "Slack"],
-    industries: ["insurance-agencies", "law-firms", "real-estate"],
-    solutions: ["ai-lead-qualification", "automated-follow-ups"],
-    faqs: [
-      { q: "Do I need a paid HubSpot plan?", a: "Some automation features require paid HubSpot tiers. We'll tell you which features need which plan before you commit." },
     ],
   },
   {
@@ -305,6 +228,10 @@ export const services: Service[] = [
     seoTitle: "Business Process Automation Services",
     metaDescription:
       "Map, simplify and automate operational processes: onboarding, approvals, reporting and data entry — with logging and human checkpoints.",
+    answer: {
+      q: "What is business process automation?",
+      a: "Business process automation (BPA) is the redesign and automation of an end-to-end business process \u2014 such as client onboarding, order handling or invoice approval \u2014 across the people, systems and documents involved. It goes beyond automating single tasks: it removes unnecessary steps first, then automates what remains, with clear ownership and monitoring.",
+    },
     problem:
       "Operational processes often live in people's heads. When someone is away, onboarding stalls, reports are late and approvals sit in inboxes.",
     explanation:
@@ -336,21 +263,25 @@ export const services: Service[] = [
     ],
     integrations: ["n8n", "Make", "Google Sheets", "Airtable", "Microsoft 365", "Slack"],
     industries: ["law-firms", "insurance-agencies", "auto-repair"],
-    solutions: ["client-onboarding", "automated-follow-ups"],
+    solutions: ["customer-onboarding", "automated-lead-follow-up"],
     faqs: [
       { q: "Where do we start?", a: "With one painful, frequent process. A small win builds confidence and shows where the next opportunity is." },
     ],
   },
   {
-    slug: "ai-integration-services",
-    title: "AI Integration Services",
+    slug: "api-integration",
+    title: "API & AI Integration",
     short: "Connect OpenAI and other AI providers to your website, apps and internal tools securely.",
     icon: "plug",
     pillar: "automation",
-    headline: "AI Integration Services: OpenAI and Beyond",
-    seoTitle: "AI Integration & OpenAI API Services",
+    headline: "API, Webhook & AI Integration Services",
+    seoTitle: "API Integration & Webhook Services",
     metaDescription:
       "Secure OpenAI API and AI provider integrations for websites, apps and internal tools — with cost controls, logging and provider flexibility.",
+    answer: {
+      q: "What is API integration?",
+      a: "API integration connects two or more software applications through their application programming interfaces, so they can exchange data and trigger actions automatically. Webhooks are a common companion: one app sends an instant message to another when an event happens, such as a new order or a completed booking.",
+    },
     problem:
       "You can see where AI would help inside your product or internal tools, but wiring it in safely — with cost controls, data protection and a fallback when the provider is down — takes specialist work.",
     explanation:
@@ -382,9 +313,164 @@ export const services: Service[] = [
     ],
     integrations: ["OpenAI API", "Next.js", "Node.js", "Supabase", "REST APIs", "Webhooks"],
     industries: ["law-firms", "auto-repair", "dental-practices"],
-    solutions: ["ai-customer-support"],
+    solutions: ["customer-support-automation"],
     faqs: [
       { q: "Is my data used to train AI models?", a: "That depends on the provider and your account settings. We review the provider's current data-usage terms with you and configure accordingly." },
+    ],
+  },
+  {
+    slug: "workflow-automation",
+    title: "Workflow Automation",
+    short: "Connect your apps so data, tasks and notifications move on their own — built in n8n, Make, Zapier or Power Automate.",
+    icon: "process",
+    pillar: "automation",
+    headline: "Workflow Automation Services for Small and Medium Businesses",
+    seoTitle: "Workflow Automation Services",
+    metaDescription:
+      "Workflow automation services that connect your apps with n8n, Make, Zapier or Power Automate — with error handling, logging and documentation.",
+    answer: {
+      q: "What is workflow automation?",
+      a: "Workflow automation uses software to move information and tasks between your business apps automatically. When something happens — a form is submitted, an invoice arrives, a deal changes stage — the workflow runs the next steps for you, such as updating your CRM, notifying a person and sending a confirmation, without anyone copying data by hand.",
+    },
+    problem:
+      "Your team spends hours moving the same information between the same tools: form to spreadsheet, spreadsheet to CRM, CRM to email. Each hand-off is a chance for delay or error, and nobody can see where a request is stuck.",
+    explanation:
+      "We document how the work flows today, simplify it, and then automate the repeatable steps on the platform that suits your volume, budget and team. Every workflow has error handling, a named owner and written documentation, so it keeps working after we hand it over.",
+    features: [
+      "Process mapping and simplification before automation",
+      "Builds in n8n, Make, Zapier or Microsoft Power Automate",
+      "Webhooks and API calls for apps without native connectors",
+      "Error workflows, retries and alerting",
+      "Execution logging and run history",
+      "Handover documentation and training",
+    ],
+    benefits: [
+      { title: "Hours back each week", text: "Routine copy-and-paste work disappears from your team's day." },
+      { title: "Fewer errors", text: "Data is moved exactly the same way every time." },
+      { title: "Right platform, right cost", text: "We pick the tool on volume and skills, not habit — and explain why." },
+      { title: "No silent failures", text: "Failed runs alert a named person instead of disappearing." },
+    ],
+    workflows: [
+      {
+        title: "New customer set-up",
+        steps: ["Deal marked as won in the CRM", "Client folder and project are created", "Welcome email and intake form are sent", "Team channel is notified with the client summary"],
+      },
+      {
+        title: "Weekly owner report",
+        steps: ["Every Monday at 7am the workflow runs", "Leads, bookings and revenue are pulled from your tools", "Figures are compared with last week", "A short summary lands in your inbox"],
+      },
+    ],
+    integrations: ["n8n", "Make", "Zapier", "Microsoft Power Automate", "Google Workspace", "Microsoft 365", "Slack", "Airtable", "Webhooks"],
+    industries: ["accounting-firms", "marketing-agencies", "ecommerce"],
+    solutions: ["email-automation", "customer-onboarding", "crm-data-synchronisation"],
+    faqs: [
+      { q: "Which workflow automation tool is best?", a: "There is no single best tool. Zapier is quickest for non-technical teams, Make is usually cheaper at higher volumes, n8n suits complex or AI-heavy workflows and can be self-hosted, and Power Automate fits businesses already on Microsoft 365. We recommend one after looking at your volume and team." },
+      { q: "Do I own the workflows you build?", a: "Yes. Workflows are built in accounts you own, and we hand over documentation and access." },
+      { q: "How long does a workflow take to build?", a: "A single focused workflow typically takes days rather than weeks; multi-system projects take longer. We give a timeline after scoping." },
+      { q: "Is workflow automation the same as business process automation?", a: "Workflow automation handles a sequence of tasks; business process automation looks at the whole end-to-end process, often across several workflows and teams." },
+    ],
+  },
+  {
+    slug: "ai-receptionist",
+    title: "AI Receptionist",
+    short: "Answer calls and chats 24/7, collect details, book appointments and escalate urgent requests to your team.",
+    icon: "phone",
+    pillar: "chatbots",
+    headline: "AI Receptionist Services for Small Businesses",
+    seoTitle: "AI Receptionist for Small Businesses",
+    metaDescription:
+      "A custom AI receptionist that answers calls and chats 24/7, books appointments, captures enquiries in your CRM and hands urgent calls to your team.",
+    answer: {
+      q: "What is an AI receptionist?",
+      a: "An AI receptionist is software that answers your business phone line or website chat using conversational AI. It greets callers, answers questions you have approved, collects their details, books appointments into your calendar and passes urgent or complex calls to a person — so enquiries are handled even when your team is busy or closed.",
+    },
+    problem:
+      "Calls arrive while your team is with customers, on a job or closed for the day. Many callers won't leave a voicemail — they simply try the next business. Hiring extra front-desk cover for evenings and lunch peaks is expensive.",
+    explanation:
+      "We configure an AI receptionist around your approved script and knowledge, connect it to your calendar and CRM, and design clear escalation rules. It can run on your existing number via call forwarding or on a new number, and every call is logged with a summary for your team.",
+    features: [
+      "Natural voice and chat answering on your number or website",
+      "Approved-answer knowledge base for your services, hours and policies",
+      "Appointment booking into Google, Outlook or your booking tool",
+      "Urgency detection with live transfer or instant alerts",
+      "Call summaries and enquiry records in your CRM",
+      "After-hours, overflow and lunch-time modes",
+    ],
+    benefits: [
+      { title: "Fewer missed enquiries", text: "Every call and chat gets an answer, day or night." },
+      { title: "Lower cost than extra cover", text: "Handle overflow and after-hours without hiring." },
+      { title: "Consistent answers", text: "It only says what you have approved." },
+      { title: "Your team stays in control", text: "Urgent and sensitive calls go straight to a person." },
+    ],
+    workflows: [
+      {
+        title: "After-hours new enquiry",
+        steps: ["Caller rings after closing time", "AI receptionist greets them and answers approved questions", "It collects name, number, need and urgency", "It books a slot or schedules a callback", "The enquiry and call summary appear in your CRM"],
+      },
+      {
+        title: "Urgent call escalation",
+        steps: ["Caller mentions an emergency keyword", "The assistant confirms the urgency", "The call is transferred or the on-call person is texted", "The incident is logged for follow-up"],
+      },
+    ],
+    integrations: ["Twilio", "OpenAI API", "Google Calendar", "Microsoft Outlook", "Calendly", "HubSpot", "GoHighLevel", "Slack"],
+    industries: ["dental-practices", "law-firms", "home-services", "auto-repair", "med-spas"],
+    solutions: ["appointment-booking-automation", "lead-qualification", "customer-support-automation"],
+    faqs: [
+      { q: "How much does an AI receptionist cost?", a: "There are two parts: our one-off setup and the monthly running cost of telephony and AI usage, which depends on call volume. Off-the-shelf AI receptionist subscriptions commonly advertise plans from tens to a few hundred US dollars a month; a custom build costs more upfront but is tailored to your workflow and integrations. See our pricing page for current starting points." },
+      { q: "Will callers know they're speaking to AI?", a: "We recommend telling callers they are speaking with an AI assistant. In some places disclosure and call-recording consent are legal requirements, so we configure this for your location." },
+      { q: "Can it use my existing phone number?", a: "Usually yes — through call forwarding (for example, unanswered or after-hours calls) or by porting the number to a telephony provider." },
+      { q: "What is the difference between an AI receptionist and a virtual receptionist?", a: "A virtual receptionist is traditionally a remote human answering service. An AI receptionist is software that answers instantly and can handle many calls at once, with humans available for escalation. Many businesses combine both." },
+    ],
+  },
+  {
+    slug: "crm-integration",
+    title: "CRM Integration",
+    short: "Connect your CRM to your website, booking, accounting, phone and AI tools so customer data stays in sync.",
+    icon: "plug",
+    pillar: "crm",
+    headline: "CRM Integration Services: Connect HubSpot, GoHighLevel, Zoho, Salesforce and More",
+    seoTitle: "CRM Integration Services",
+    metaDescription:
+      "CRM integration services that sync your website forms, booking tools, accounting software and AI assistants with HubSpot, GoHighLevel, Zoho, Salesforce or Pipedrive.",
+    answer: {
+      q: "What is CRM integration?",
+      a: "CRM integration connects your customer relationship management system to the other tools your business uses — website forms, booking software, email, phone, accounting and AI assistants — so customer records, activities and deals update automatically in one place instead of being copied by hand.",
+    },
+    problem:
+      "Your CRM only shows part of the picture. Bookings live in one tool, invoices in another and website enquiries in an inbox, so the team re-types data, records conflict and reports can't be trusted.",
+    explanation:
+      "We map which system owns each piece of data, then connect them using native integrations, an automation platform or a custom API integration. We handle field mapping, de-duplication and sync direction, and we test with real-world edge cases before going live.",
+    features: [
+      "Data-ownership and field-mapping design",
+      "Website form, chat and booking tool connections",
+      "Accounting and invoicing sync (e.g. QuickBooks, Xero)",
+      "One-way and two-way sync with conflict rules",
+      "Duplicate detection and data clean-up",
+      "CRM migration from spreadsheets or another CRM",
+    ],
+    benefits: [
+      { title: "One source of truth", text: "Everyone works from the same up-to-date customer record." },
+      { title: "Reliable reporting", text: "Pipeline and revenue reports reflect reality." },
+      { title: "Less admin", text: "No more re-typing between systems." },
+      { title: "Cleaner data", text: "Duplicates and mismatched fields are prevented at the source." },
+    ],
+    workflows: [
+      {
+        title: "Website enquiry to CRM deal",
+        steps: ["Visitor submits a form with UTM source captured", "Contact is matched or created — no duplicates", "A deal is opened in the right pipeline stage", "Owner is assigned and notified"],
+      },
+      {
+        title: "Won deal to accounting",
+        steps: ["Deal is marked as won", "Customer is created or matched in accounting", "Draft invoice is prepared for review", "Payment status syncs back to the CRM"],
+      },
+    ],
+    integrations: ["HubSpot", "GoHighLevel", "Zoho CRM", "Salesforce", "Pipedrive", "QuickBooks", "Xero", "Calendly", "n8n", "Make", "Zapier"],
+    industries: ["real-estate", "insurance-agencies", "marketing-agencies", "accounting-firms"],
+    solutions: ["crm-data-synchronisation", "automated-lead-follow-up", "sales-pipeline-automation"],
+    faqs: [
+      { q: "Which CRMs do you integrate?", a: "We regularly work with HubSpot, GoHighLevel, Zoho CRM, Salesforce and Pipedrive, and can integrate most CRMs that provide an API or webhooks. We are an independent agency, not an official partner of these vendors." },
+      { q: "Native integration, automation platform or custom API?", a: "We use a native integration when it does the job, an automation platform such as n8n, Make or Zapier when you need flexibility, and a custom API integration when volume, security or complexity requires it." },
+      { q: "Can you migrate our data into a new CRM?", a: "Yes. We export, clean, de-duplicate and map your data, run a test import and only then migrate fully." },
     ],
   },
 ];

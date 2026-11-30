@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import type { FAQ } from "@/content/types";
 
+/** Trim to a word boundary for meta descriptions (≤ max chars). */
+export const clampText = (t: string, max = 158) => (t.length <= max ? t : t.slice(0, t.lastIndexOf(" ", max - 1)).replace(/[,;:\s]+$/, "") + "…");
+
 export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();
 
 /** Build consistent page metadata with canonical + Open Graph + Twitter cards. */
@@ -9,6 +12,7 @@ export function pageMetadata({
   title, description, path, noindex = false, type = "website",
 }: { title: string; description: string; path: string; noindex?: boolean; type?: "website" | "article" }): Metadata {
   const url = absoluteUrl(path);
+  description = clampText(description);
   return {
     title,
     description,
@@ -61,13 +65,18 @@ export const faqSchema = (faqs: FAQ[]) => ({
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
-export const articleSchema = (a: { title: string; description: string; path: string; date: string }) => ({
+export const articleSchema = (a: { title: string; description: string; path: string; date: string; updated?: string; author?: { name: string; url?: string; isPerson: boolean; sameAs?: string[] }; keywords?: string[] }) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: a.title,
   description: a.description,
   datePublished: a.date,
-  dateModified: a.date,
+  dateModified: a.updated ?? a.date,
   mainEntityOfPage: absoluteUrl(a.path),
+  inLanguage: "en",
+  ...(a.keywords?.length ? { keywords: a.keywords.join(", ") } : {}),
+  author: a.author?.isPerson
+    ? { "@type": "Person", name: a.author.name, ...(a.author.url ? { url: a.author.url } : {}), ...(a.author.sameAs?.length ? { sameAs: a.author.sameAs } : {}) }
+    : { "@type": "Organization", name: site.name, url: site.url },
   publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl(site.logo.mark) } },
 });

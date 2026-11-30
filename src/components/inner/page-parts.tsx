@@ -149,3 +149,16 @@ export function Pills({ items }: { items: string[] }) {
     </Stagger>
   );
 }
+
+/** Direct-answer block (AEO): a concise, self-contained answer to the page's main question. */
+export function AnswerBlock({ q, a }: { q: string; a: string }) {
+  return (
+    <section aria-labelledby="quick-answer" className="container-x pt-4">
+      <div className="rounded-3xl border border-sky/25 bg-gradient-to-br from-electric/10 to-navy-800/60 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky">Quick answer</p>
+        <h2 id="quick-answer" className="mt-2 font-display text-xl font-semibold text-ink sm:text-2xl">{q}</h2>
+        <p className="mt-3 max-w-4xl leading-relaxed text-ink/85">{a}</p>
+      </div>
+    </section>
+  );
+}

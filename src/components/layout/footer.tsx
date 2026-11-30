@@ -22,8 +22,8 @@ const SocialIcon = ({ label }: { label: string }) => {
 export function Footer() {
   const socials = site.socials.filter((s) => s.href);
   const cols = [
-    { title: "Quick Links", links: [{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { href: "/industries", label: "Industries" }, { href: "/solutions", label: "Solutions" }, { href: "/pricing", label: "Pricing" }] },
-    { title: "Resources", links: [{ href: "/blog", label: "Blog" }, { href: "/case-studies", label: "Case Studies" }, { href: "/faq", label: "FAQs" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }] },
+    { title: "Quick Links", links: [{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { href: "/industries", label: "Industries" }, { href: "/solutions", label: "Solutions" }, { href: "/integrations", label: "Integrations" }, { href: "/pricing", label: "Pricing" }] },
+    { title: "Resources", links: [{ href: "/blog", label: "Blog" }, { href: "/case-studies", label: "Case Studies" }, { href: "/portfolio", label: "Portfolio" }, { href: "/faq", label: "FAQs" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }] },
   ];
 
   return (

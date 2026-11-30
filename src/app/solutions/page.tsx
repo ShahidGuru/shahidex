@@ -5,8 +5,8 @@ import { FinalCta } from "@/components/home/sections-b";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Solutions: Receptionist, Booking, Lead Qualification & More",
-  description: "Ready-to-tailor AI solutions: AI receptionist, appointment booking, lead qualification, automated follow-ups, customer support and client onboarding.",
+  title: "Automation Solutions for Small Businesses",
+  description: "Automation solutions for lead follow-up, qualification, booking, support, onboarding, sales pipelines, documents, email, CRM sync and invoices.",
   path: "/solutions",
 });
 

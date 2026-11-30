@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { getService, services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { solutions } from "@/content/solutions";
-import { blogPosts, caseStudies, process } from "@/content/site-content";
-import { CheckList, LinkCards, PageHero, Pills, Section, WorkflowDiagram } from "@/components/inner/page-parts";
+import { caseStudies, process } from "@/content/site-content";
+import { publishedArticles } from "@/content/articles";
+import { integrations } from "@/content/integrations";
+import { AnswerBlock, CheckList, LinkCards, PageHero, Pills, Section, WorkflowDiagram } from "@/components/inner/page-parts";
 import { FinalCta } from "@/components/home/sections-b";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
@@ -27,7 +29,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!s) notFound();
   const path = `/services/${s.slug}`;
   const pillarCategory = { automation: "AI Business Automation", chatbots: "AI Chatbot Development", crm: "CRM Automation" }[s.pillar];
-  const posts = blogPosts.filter((p) => p.category === pillarCategory);
+  const posts = publishedArticles().filter((p) => p.service === s.slug || (!p.service && p.category === pillarCategory)).slice(0, 6);
+  const platformLinks = integrations
+    .filter((x) => s.integrations.some((name) => name.toLowerCase().startsWith(x.name.toLowerCase().split(" ")[0].toLowerCase())))
+    .map((x) => ({ href: `/integrations/${x.slug}`, title: `${x.name} ${x.kind === "crm" ? "automation" : "services"}`, text: x.short, icon: x.icon }));
 
   return (
     <>
@@ -37,6 +42,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <ButtonLink href="/pricing" size="lg" variant="secondary">View pricing</ButtonLink>
         </div>
       </PageHero>
+
+      {s.answer && <AnswerBlock q={s.answer.q} a={s.answer.a} />}
 
       <Section>
         <div className="grid gap-6 lg:grid-cols-2">
@@ -74,7 +81,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="grid gap-5 lg:grid-cols-2">{s.workflows.map((w) => <WorkflowDiagram key={w.title} workflow={w} />)}</div>
       </Section>
 
-      <Section eyebrow="Integrations" title="Tools we connect"><Pills items={s.integrations} /></Section>
+      <Section eyebrow="Integrations" title="Tools we connect">
+        <Pills items={s.integrations} />
+        {platformLinks.length > 0 && (
+          <div className="mt-8"><LinkCards items={platformLinks} /></div>
+        )}
+      </Section>
 
       <Section eyebrow="Implementation" title="Our implementation process">
         <ol className="grid gap-4 md:grid-cols-4">

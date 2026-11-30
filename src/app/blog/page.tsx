@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { blogPosts } from "@/content/site-content";
+import { publishedArticles } from "@/content/articles";
 import { PageHero, Section } from "@/components/inner/page-parts";
 import { Photo } from "@/components/ui/photo";
 import { img } from "@/components/home/design-sections";
@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function BlogPage() {
-  const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = publishedArticles().sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
       <PageHero crumbs={[{ name: "Blog", path: "/blog" }]} eyebrow="Insights" title={<>Practical advice on <span className="text-gradient">automation that works</span></>} text="No hype, no invented statistics — just clear explanations and examples you can use." />

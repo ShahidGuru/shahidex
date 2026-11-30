@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries We Serve",
-  description: `AI automation for ${industries.map((i) => i.name.toLowerCase()).join(", ")}.`,
+  description: "AI automation, chatbots and CRM workflows for dental, law, real estate, home services, med spas, auto repair, insurance, accounting, agencies and e-commerce.",
   path: "/industries",
 });
 

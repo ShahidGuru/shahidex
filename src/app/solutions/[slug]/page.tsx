@@ -4,7 +4,7 @@ import { AlertTriangle, UserRound } from "lucide-react";
 import { getSolution, solutions } from "@/content/solutions";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
-import { CheckList, LinkCards, PageHero, Section, WorkflowDiagram } from "@/components/inner/page-parts";
+import { AnswerBlock, CheckList, LinkCards, PageHero, Section, WorkflowDiagram } from "@/components/inner/page-parts";
 import { FinalCta } from "@/components/home/sections-b";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, SpotlightCard } from "@/components/ui/motion";
@@ -30,6 +30,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       <PageHero crumbs={[{ name: "Solutions", path: "/solutions" }, { name: s.name, path }]} eyebrow="Solution" icon={s.icon} title={s.name} text={s.intro}>
         <ButtonLink href="/book-a-call" size="lg" arrow>See if it fits your business</ButtonLink>
       </PageHero>
+      {s.answer && <AnswerBlock q={s.answer.q} a={s.answer.a} />}
 
       <Section eyebrow="How it works" title="Step by step">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, FileText, ShieldCheck, Unlock, UserCheck, Rocket } from "lucide-react";
 import { industries } from "@/content/industries";
-import { blogPosts, caseStudies, homeFaqs, process } from "@/content/site-content";
+import { caseStudies, homeFaqs, process } from "@/content/site-content";
+import { publishedArticles } from "@/content/articles";
 import { Icon, IconTile } from "@/components/ui/icon";
 import { DrawLine, Reveal, SectionHeading, SpotlightCard, Stagger, StaggerItem } from "@/components/ui/motion";
 import { Accordion } from "@/components/ui/accordion";
@@ -147,7 +148,7 @@ export function LatestArticles() {
         </Reveal>
       </div>
       <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
-        {blogPosts.map((p) => (
+        {publishedArticles().map((p) => (
           <StaggerItem key={p.slug}>
             <Link href={`/blog/${p.slug}`} className="group block h-full">
               <SpotlightCard className="flex h-full flex-col overflow-hidden">
