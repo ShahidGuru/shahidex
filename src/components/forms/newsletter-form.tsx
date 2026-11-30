@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Check, LoaderCircle, Send } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
+import { track } from "@/lib/attribution";
 
 export function NewsletterForm({ source = "website", compact = false }: { source?: string; compact?: boolean }) {
   const id = useId();
@@ -22,6 +23,7 @@ export function NewsletterForm({ source = "website", compact = false }: { source
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setState("done");
+      track("sign_up", { method: "newsletter", source });
     } catch (err) {
       setMsg(err instanceof Error ? err.message : "Something went wrong.");
       setState("error");

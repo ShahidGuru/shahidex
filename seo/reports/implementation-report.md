@@ -12,8 +12,8 @@ _Updated as phases complete. Final summary is appended at the end._
 | 6 120-article roadmap | ✅ Completed (`seo/content/article-briefs.csv`, `seo/strategy/content-calendar.csv`) |
 | 7 Technical SEO | ✅ Completed and tested (crawl: 61 URLs, 0 broken, 0 dup titles/descriptions) |
 | 8 Service pages | ✅ Completed and tested (9 services, 10 solutions, 10 integrations, 10 industries, 301s verified) |
-| 9 CMS fields & workflow | 🔄 In progress |
-| 10 Priority articles | ⏳ |
+| 9 CMS fields & workflow | ✅ Completed and tested (Sanity schema files ready — **Sanity project requires external account**; admin calendar + preview live behind ADMIN_USER/ADMIN_PASSWORD) |
+| 10 Priority articles | 🔄 7 drafted (Editorial Review) — **require human approval** |
 | 11 Internal linking | 🔄 partially (service↔solution↔industry↔integration links) |
 | 12 AEO/GEO | 🔄 partially (direct-answer blocks on all service/solution/integration pages) |
 | 13 Analytics & tracking | ⏳ |

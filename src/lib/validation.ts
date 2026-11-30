@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const budgetRanges = ["Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 – $5,000", "$5,000+", "Not sure yet"] as const;
-export const countries = ["United States", "United Kingdom", "Canada", "Australia", "Other"] as const;
+export const countries = ["United States", "United Kingdom", "Canada", "Australia", "Ireland", "New Zealand", "Germany", "France", "Netherlands", "Switzerland", "Sweden", "Denmark", "Norway", "United Arab Emirates", "Singapore", "Other"] as const;
 export const leadSources = ["contact_form", "chatbot", "automation_audit", "discovery_booking"] as const;
 
 const trimmed = (max: number) => z.string().trim().max(max);
@@ -25,6 +25,11 @@ export const leadSchema = z.object({
   utm_source: trimmed(120).optional(),
   utm_medium: trimmed(120).optional(),
   utm_campaign: trimmed(120).optional(),
+  utm_term: trimmed(120).optional(),
+  utm_content: trimmed(120).optional(),
+  first_landing_page: trimmed(500).optional(),
+  referrer: trimmed(300).optional(),
+  current_tools: trimmed(500).optional().or(z.literal("")),
   conversation_id: z.string().uuid().optional(),
   consent: z.literal(true, { message: "Please confirm you agree to be contacted" }),
   marketing_consent: z.boolean().optional(),

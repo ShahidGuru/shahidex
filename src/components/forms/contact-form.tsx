@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { budgetRanges, countries } from "@/lib/validation";
 import { services } from "@/content/services";
+import { getAttribution, track } from "@/lib/attribution";
 
 type Errors = Partial<Record<string, string>>;
 
@@ -61,6 +62,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
     }
 
     const utm = new URLSearchParams(window.location.search);
+    const first = getAttribution();
     setStatus("sending");
     try {
       const res = await fetch("/api/leads", {
@@ -77,9 +79,14 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
           project_description: get("project_description"),
           source,
           landing_page: window.location.pathname,
-          utm_source: utm.get("utm_source") ?? undefined,
-          utm_medium: utm.get("utm_medium") ?? undefined,
-          utm_campaign: utm.get("utm_campaign") ?? undefined,
+          utm_source: first.utm_source ?? utm.get("utm_source") ?? undefined,
+          utm_medium: first.utm_medium ?? utm.get("utm_medium") ?? undefined,
+          utm_campaign: first.utm_campaign ?? utm.get("utm_campaign") ?? undefined,
+          utm_term: first.utm_term ?? utm.get("utm_term") ?? undefined,
+          utm_content: first.utm_content ?? utm.get("utm_content") ?? undefined,
+          first_landing_page: first.first_landing_page,
+          referrer: first.referrer,
+          current_tools: get("current_tools"),
           consent: fd.get("consent") === "on",
           marketing_consent: fd.get("marketing") === "on",
           hp: get("hp"),
@@ -92,6 +99,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
         throw new Error(data.code === "not_configured" ? `Online submissions aren't connected yet. Please email us at ${data.fallbackEmail}.` : data.error || "Something went wrong.");
       }
       setStatus("done");
+      track("generate_lead", { form: source, service: get("service_interest") || undefined, country: get("country") || undefined });
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
@@ -149,8 +157,13 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
         </select>
       </Field>
       <div className="md:col-span-2">
-        <Field id="project_description" label="Project details" error={errors.project_description}>
-          <textarea id="project_description" name="project_description" rows={5} maxLength={4000} placeholder="What would you like to automate or improve?" className={`${cls("project_description")} h-auto py-3`} />
+        <Field id="current_tools" label="Current tools (optional)" error={errors.current_tools}>
+          <input id="current_tools" name="current_tools" maxLength={500} placeholder="e.g. HubSpot, Gmail, Calendly, QuickBooks" className={cls("current_tools")} />
+        </Field>
+      </div>
+      <div className="md:col-span-2">
+        <Field id="project_description" label="Business challenge" error={errors.project_description}>
+          <textarea id="project_description" name="project_description" rows={5} maxLength={4000} placeholder="What takes too much time today, or what would you like to automate?" className={`${cls("project_description")} h-auto py-3`} />
         </Field>
       </div>
       {/* Honeypot — hidden from people, tempting to bots */}

@@ -58,6 +58,18 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
       });
       leadId = r.lead_id;
       duplicate = r.duplicate;
+      // Attribution is best-effort: never fail the lead because of it.
+      await rpc("shx_lead_attribution", {
+        p_lead_id: leadId,
+        p_attr: {
+          first_landing_page: input.first_landing_page ?? input.landing_page ?? null,
+          referrer: input.referrer ?? null,
+          utm_term: input.utm_term ?? null,
+          utm_content: input.utm_content ?? null,
+          conversion_page: input.landing_page ?? null,
+          current_tools: input.current_tools || null,
+        },
+      }).catch(() => undefined);
     }
 
     const event = input.source === "chatbot" ? "chatbot.lead" : duplicate ? "lead.updated" : "lead.created";

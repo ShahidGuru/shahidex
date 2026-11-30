@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Providers } from "@/components/layout/providers";
 import { ConsentAnalytics } from "@/components/layout/consent-analytics";
+import { AttributionCapture } from "@/components/layout/attribution-capture";
 import { ChatWidget } from "@/components/chatbot/chat-widget";
 import { CursorGlow, MobileCta } from "@/components/home/attract";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -22,7 +23,11 @@ export const metadata: Metadata = {
   applicationName: site.name,
   openGraph: { siteName: site.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
-  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  // Search Console / Bing Webmaster Tools ownership tags (set env vars, redeploy, then click Verify).
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#071426", colorScheme: "dark" };
@@ -39,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <MobileCta />
           <CursorGlow />
           <ConsentAnalytics />
+          <AttributionCapture />
         </Providers>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </body>
