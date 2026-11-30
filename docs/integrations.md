@@ -32,3 +32,13 @@ Set `NEXT_PUBLIC_CALENDLY_URL`. Availability, time zones and double-booking prev
 
 ## Analytics
 GA4 and Clarity load only after the visitor accepts analytics cookies. Conversion events can be added with `gtag('event', 'generate_lead')` in the forms' success handlers.
+
+## Payments — Contra payment links
+
+Paddle is not used (its Acceptable Use Policy excludes human/IT services). Checkout runs on Contra's hosted pages.
+
+1. In Contra, create a payment link per package: https://contra.com/payment-link/new (title = package name, amount = price or deposit).
+2. Paste each URL into `checkoutUrl` for that package in `src/content/site-content.ts` (and `pricing.maintenance.checkoutUrl` for maintenance).
+3. Push to `main`. Cards with a link show **Get started → Secure checkout via Contra**; cards without one keep **Discuss this package**.
+
+Only `https://contra.com/...` URLs render (see `src/lib/checkout.ts`). Payouts: Contra wallet → Payoneer / bank / USDC (check availability for your country in the Contra wallet).

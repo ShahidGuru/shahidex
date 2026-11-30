@@ -28,7 +28,11 @@ export const integrations = [
   "Calendly", "Slack", "Supabase", "WhatsApp", "Stripe", "Airtable",
 ];
 
-export type Package = { name: string; price: number | null; period?: string; features: string[]; highlight?: boolean; customQuote?: boolean };
+/**
+ * `checkoutUrl` — paste a Contra payment link (https://contra.com/payment-link/...) to show a
+ * "Get started" checkout button. Leave empty and the card falls back to "Discuss this package".
+ */
+export type Package = { name: string; price: number | null; period?: string; features: string[]; highlight?: boolean; customQuote?: boolean; checkoutUrl?: string };
 export type PricingGroup = { id: string; title: string; summary: string; packages: Package[] };
 
 /** Illustrative starting prices — editable. Set `price: null` + `customQuote: true` to hide a price. */
@@ -67,7 +71,7 @@ export const pricing = {
       ],
     },
   ] satisfies PricingGroup[],
-  maintenance: { price: 99, period: "month" },
+  maintenance: { price: 99, period: "month", checkoutUrl: "" },
   disclaimer:
     "Prices are illustrative starting points, not fixed quotes. Final pricing depends on scope. Third-party software subscriptions, AI usage, messaging and hosting fees are billed separately by those providers unless explicitly included.",
 };

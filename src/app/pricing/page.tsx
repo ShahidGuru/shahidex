@@ -1,3 +1,4 @@
+import { isCheckout } from "@/lib/checkout";
 import type { Metadata } from "next";
 import { Info, Wrench } from "lucide-react";
 import { pricing } from "@/content/site-content";
@@ -34,6 +35,11 @@ export default function PricingPage() {
               <p className="mt-2 text-muted">
                 From <span className="font-semibold text-ink">${pricing.maintenance.price}/{pricing.maintenance.period}</span> depending on the system. Covers monitoring, fixes, small improvements and platform updates.
               </p>
+              {isCheckout(pricing.maintenance.checkoutUrl) && (
+                <a href={pricing.maintenance.checkoutUrl} target="_blank" rel="noopener" className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white/5 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-sky/60 hover:bg-white/10">
+                  Subscribe via Contra <span aria-hidden>→</span>
+                </a>
+              )}
             </SpotlightCard>
           </Reveal>
           <Reveal delay={0.1}>
