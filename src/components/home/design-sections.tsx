@@ -12,6 +12,7 @@ import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import type { IconKey } from "@/content/types";
+import { IndustryExplorer } from "./industry-explorer";
 
 export const img = {
   industry: (slug: string) => `/images/industries/${slug}.jpg`,
@@ -108,6 +109,18 @@ export function ServicesRow() {
 /* ───────── Industries with photos ───────── */
 const homeIndustrySlugs = ["beauty-salons", "spas-wellness", "home-services", "plumbing", "hvac", "consulting-professional-services"];
 
+export function IndustriesExplorerSection() {
+  return (
+    <section className="relative py-24">
+      <div aria-hidden className="absolute inset-x-0 top-1/3 -z-10 h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(40,123,255,0.12),transparent_70%)]" />
+      <div className="container-x">
+        <SectionHeading eyebrow="Industries" title="Tailored AI Solutions for Every Industry" text="Pick your industry to see the problems we solve and exactly how the automation works." />
+        <IndustryExplorer />
+      </div>
+    </section>
+  );
+}
+
 export function IndustriesPhotos({ all = false }: { all?: boolean }) {
   const list = all ? industries : homeIndustrySlugs.map((s) => industries.find((i) => i.slug === s)!);
   return (
@@ -122,9 +135,11 @@ export function IndustriesPhotos({ all = false }: { all?: boolean }) {
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-electric/10 transition-opacity duration-500 group-hover:opacity-80" />
               <div className="absolute inset-0 flex flex-col items-center justify-end p-4 text-center">
-                <span className="grid size-11 place-items-center rounded-xl border border-white/30 bg-white/10 text-white backdrop-blur transition-all duration-500 group-hover:-translate-y-1 group-hover:border-sky group-hover:bg-electric/60">
-                  <Icon name={ind.icon} className="size-5" strokeWidth={1.7} />
-                </span>
+                {hasImage(img.industry(ind.slug)) && (
+                  <span className="grid size-11 place-items-center rounded-xl border border-white/30 bg-white/10 text-white backdrop-blur transition-all duration-500 group-hover:-translate-y-1 group-hover:border-sky group-hover:bg-electric/60">
+                    <Icon name={ind.icon} className="size-5" strokeWidth={1.7} />
+                  </span>
+                )}
                 <h3 className="mt-3 text-sm font-semibold text-white">{ind.name}</h3>
               </div>
             </Link>
