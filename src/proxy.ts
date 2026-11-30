@@ -19,7 +19,7 @@ const known: Record<string, Set<string>> = {
 export function proxy(req: NextRequest) {
   const [, section, slug, extra] = req.nextUrl.pathname.split("/");
   if (section && slug && known[section] && (extra !== undefined || !known[section].has(slug))) {
-    return NextResponse.rewrite(new URL("/_not-found", req.url));
+    return NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
   }
   return NextResponse.next();
 }
