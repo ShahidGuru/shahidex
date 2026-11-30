@@ -1,0 +1,17 @@
+# Google Trends, Web Search, All categories, United States, Past 12 months. Collected 2026-12-01 via trends.google.com (Classic Explore) in browser.
+# Relative interest 0-100 within THIS comparison only.
+week	AI automation	AI chatbot	AI receptionist	CRM automation	workflow automation
+Average	46	22	3	4	13
+2025-11-30	35	22	2	3	8
+2026-01-11	40	25	2	4	14
+2026-02-15	61	28	3	6	28
+2026-03-01	90	34	5	6	17
+2026-05-10	100	28	7	7	20
+2026-06-21	79	28	5	7	29
+2026-07-05	82	29	6	8	19
+2026-07-12	35	19	4	3	13
+2026-08-16	17	11	2	1	5
+2026-10-18	15	16	2	1	4
+2026-11-29	8	14	1	1	2
+# Note: abrupt step-down across ALL terms in week of 2026-07-12 suggests a data/sampling change rather than demand collapse; treat post-July direction as "unclear".
+# Rising related queries returned unrelated noise (e.g. flights, recipes) -> discarded as unreliable.
