@@ -1,4 +1,14 @@
 import type { Article } from "../types";
+import { aiAutomationCost } from "./ai-automation-cost";
+import { n8nVsZapier } from "./n8n-vs-zapier";
+import { whatIsAnAiReceptionist } from "./what-is-an-ai-receptionist";
+import { whatIsCrmAutomation } from "./what-is-crm-automation";
+import { whatAreAiAgents } from "./what-are-ai-agents";
+import { virtualVsAiReceptionist } from "./virtual-receptionist-vs-ai-receptionist";
+import { automatedLeadFollowUpGuide } from "./automated-lead-follow-up-guide";
 
-/** Drafted articles. They stay private (admin preview only) until status is "Published" with human approval. */
-export const drafts: Article[] = [];
+/**
+ * Drafted articles. They stay private (admin preview only) until status is "Published"
+ * AND review.humanApproved === true (set by a real reviewer). See seo/content/editorial-guidelines.md.
+ */
+export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide];

@@ -21,6 +21,8 @@ export function Inline({ text }: { text: string }) {
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index));
     if (m[3]) parts.push(<strong key={k++} className="text-ink">{m[3]}</strong>);
+    else if (m[2].startsWith("/blog/") && !getPublishedArticle(m[2].slice(6).split("#")[0]))
+      parts.push(<span key={k++} title="Linked article not yet published" className="underline decoration-dotted decoration-muted/50 underline-offset-2">{m[1]}</span>);
     else if (m[2].startsWith("/")) parts.push(<Link key={k++} href={m[2]} className="text-sky underline decoration-sky/40 underline-offset-2 hover:decoration-sky">{m[1]}</Link>);
     else parts.push(<a key={k++} href={m[2]} target="_blank" rel="noopener noreferrer" className="text-sky underline decoration-sky/40 underline-offset-2">{m[1]}</a>);
     last = re.lastIndex;

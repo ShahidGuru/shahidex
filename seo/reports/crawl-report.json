@@ -7,16 +7,7 @@
  "orphans": [],
  "duplicateTitles": {},
  "duplicateDescriptions": {},
- "issues": [
-  [
-   "/integrations/make",
-   "title 66 chars"
-  ],
-  [
-   "/integrations/salesforce",
-   "title 67 chars"
-  ]
- ],
+ "issues": [],
  "pages": {
   "/": {
    "status": 200,
@@ -711,7 +702,7 @@
   "/integrations/make": {
    "status": 200,
    "loc": null,
-   "title": "Make.com Automation Services &amp; Scenario Development | Shahidex",
+   "title": "Make.com Automation Services &amp; Scenarios | Shahidex",
    "desc": "Make.com automation services: visual scenario design, routers, error handlers and cost-efficient multi-step automations.",
    "canonical": "http://localhost:3000/integrations/make",
    "h1": 1,
@@ -721,7 +712,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 442
+   "words": 441
   },
   "/integrations/power-automate": {
    "status": 200,
@@ -801,7 +792,7 @@
   "/integrations/salesforce": {
    "status": 200,
    "loc": null,
-   "title": "Salesforce Automation Services (Flow &amp; Integrations) | Shahidex",
+   "title": "Salesforce Flow Automation Services | Shahidex",
    "desc": "Salesforce automation services for small and mid-sized teams: Flow automation, lead routing, integrations and clean data.",
    "canonical": "http://localhost:3000/integrations/salesforce",
    "h1": 1,
@@ -811,7 +802,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 442
+   "words": 440
   },
   "/integrations/pipedrive": {
    "status": 200,
