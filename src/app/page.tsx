@@ -4,7 +4,6 @@ import { LiveDemo } from "@/components/home/live-demo";
 import {
   FaqNewsletter, IndustriesPhotos, InsightsRows, PlatformsStrip, ProcessRow, ServicesRow, SuccessStories, TrustCards,
 } from "@/components/home/design-sections";
-import { hasImage } from "@/components/ui/photo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 import { homeFaqs } from "@/content/site-content";
@@ -19,12 +18,10 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name} — AI Automation, Chatbots & CRM Solutions` },
 };
 
-const HERO_IMAGE = "/images/hero-hand.jpg";
-
 export default function HomePage() {
   return (
     <>
-      <Hero heroImage={hasImage(HERO_IMAGE) ? HERO_IMAGE : undefined} />
+      <Hero />
       <PlatformsStrip />
       <ServicesRow />
       <LiveDemo />

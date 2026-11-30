@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { Clock, HeartHandshake, Play, TrendingUp } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { HeroVisual } from "./hero-visual";
+import { HeroArt } from "./hero-art";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -33,9 +33,9 @@ const perks = [
   { Icon: HeartHandshake, title: "Delight your", text: "customers" },
 ];
 
-export function Hero({ heroImage }: { heroImage?: string }) {
+export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-32 md:pt-40 lg:pb-24">
+    <section className="relative isolate overflow-hidden pb-0 pt-28 md:pt-36 lg:min-h-[760px] lg:pb-24 xl:min-h-[820px]">
       {/* Background layers */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="grid-bg absolute inset-0" />
@@ -45,17 +45,10 @@ export function Hero({ heroImage }: { heroImage?: string }) {
           animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
-        {/* Glowing horizon */}
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-          className="earth absolute -right-[40%] top-[86%] aspect-square w-[160%] rounded-full lg:-right-[12%] lg:top-[74%] lg:w-[72%]"
-        />
       </div>
 
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
-        <div>
+      <div className="container-x relative">
+        <div className="relative z-10 lg:max-w-[50%] lg:py-10">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -123,7 +116,11 @@ export function Hero({ heroImage }: { heroImage?: string }) {
           </motion.ul>
         </div>
 
-        <HeroVisual image={heroImage} cubeX={52} cubeY={38} />
+      </div>
+
+      {/* Robot hand + Earth art */}
+      <div className="relative mx-auto mt-6 aspect-[1.15] w-full max-w-[640px] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[50%] lg:max-w-none">
+        <HeroArt />
       </div>
     </section>
   );
