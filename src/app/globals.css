@@ -161,6 +161,7 @@ h1, h2, h3, .font-display {
 @keyframes dash-flow { to { stroke-dashoffset: -24; } }
 @keyframes node-ping { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.9; } 80%, 100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; } }
 @keyframes scan { 0% { top: -20%; } 60%, 100% { top: 110%; } }
+@keyframes aurora { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12%, 8%) scale(1.15); } }
 @keyframes sheen { 0%, 60% { left: -35%; } 100% { left: 135%; } }
 
 /* Rotating 3D cube in the hero */

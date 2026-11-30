@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/footer";
 import { Providers } from "@/components/layout/providers";
 import { ConsentAnalytics } from "@/components/layout/consent-analytics";
 import { ChatWidget } from "@/components/chatbot/chat-widget";
+import { CursorGlow, MobileCta } from "@/components/home/attract";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -35,6 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <Footer />
           <ChatWidget />
+          <MobileCta />
+          <CursorGlow />
           <ConsentAnalytics />
         </Providers>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />

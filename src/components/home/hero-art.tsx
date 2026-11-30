@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { CalendarCheck, ChartNoAxesCombined, ClipboardCheck, Mail, MessageSquareText, Settings } from "lucide-react";
 import type { MouseEvent } from "react";
+import { HeroToasts } from "./hero-toasts";
 
 const HAND = { src: "/images/shahidex-ai-robot-hand.png", w: 1609, h: 941 };
 const EARTH = { src: "/images/earth-network.png", w: 1672, h: 941 };
@@ -78,6 +79,8 @@ export function HeroArt() {
           </div>
         </div>
       </motion.div>
+
+      <HeroToasts />
 
       {/* ── Robot hand + AI cube ── */}
       <motion.div

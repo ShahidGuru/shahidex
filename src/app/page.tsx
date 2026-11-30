@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { LiveDemo } from "@/components/home/live-demo";
+import { AutomateRibbons, FactsBand } from "@/components/home/attract";
 import {
   FaqNewsletter, IndustriesPhotos, InsightsRows, PlatformsStrip, ProcessRow, ServicesRow, SuccessStories, TrustCards,
 } from "@/components/home/design-sections";
@@ -23,9 +24,11 @@ export default function HomePage() {
     <>
       <Hero />
       <PlatformsStrip />
+      <FactsBand />
       <ServicesRow />
       <LiveDemo />
       <IndustriesPhotos />
+      <AutomateRibbons />
       <ProcessRow />
       <SuccessStories />
       <TrustCards />
