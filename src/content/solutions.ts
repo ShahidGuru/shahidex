@@ -24,7 +24,7 @@ export const solutions: Solution[] = [
     ],
     humanHandoff: ["Customer asks for a person", "Emergency or safety issue", "Complaint or dispute", "Question outside approved content"],
     services: ["ai-chatbot-development", "gohighlevel-automation"],
-    industries: ["home-services", "plumbing", "hvac"],
+    industries: ["dental-practices", "law-firms", "home-services", "auto-repair"],
   },
   {
     slug: "ai-appointment-booking",
@@ -48,7 +48,7 @@ export const solutions: Solution[] = [
     ],
     humanHandoff: ["No suitable slot available", "Special requirements", "Group or multi-day bookings"],
     services: ["ai-chatbot-development", "gohighlevel-automation"],
-    industries: ["beauty-salons", "spas-wellness", "home-services"],
+    industries: ["dental-practices", "med-spas", "auto-repair", "home-services"],
   },
   {
     slug: "ai-lead-qualification",
@@ -72,7 +72,7 @@ export const solutions: Solution[] = [
     ],
     humanHandoff: ["High-value opportunity", "Unclear requirements", "Visitor asks for a call"],
     services: ["ai-chatbot-development", "crm-automation", "hubspot-automation"],
-    industries: ["roofing", "consulting-professional-services"],
+    industries: ["law-firms", "real-estate", "insurance-agencies"],
   },
   {
     slug: "automated-follow-ups",
@@ -96,7 +96,7 @@ export const solutions: Solution[] = [
     ],
     humanHandoff: ["Customer replies with a question", "Negative response or complaint", "Pricing negotiation"],
     services: ["crm-automation", "ai-business-automation"],
-    industries: ["home-services", "hvac", "roofing", "beauty-salons"],
+    industries: ["real-estate", "med-spas", "insurance-agencies", "home-services"],
   },
   {
     slug: "ai-customer-support",
@@ -120,7 +120,7 @@ export const solutions: Solution[] = [
     ],
     humanHandoff: ["Account-specific issues", "Refunds and billing", "Frustrated customers", "Anything unresolved after two attempts"],
     services: ["ai-chatbot-development", "ai-integration-services", "ai-agent-development"],
-    industries: ["spas-wellness", "beauty-salons", "consulting-professional-services"],
+    industries: ["auto-repair", "med-spas", "dental-practices"],
   },
   {
     slug: "client-onboarding",
@@ -143,7 +143,7 @@ export const solutions: Solution[] = [
     ],
     humanHandoff: ["Contract changes requested", "Unusual client requirements", "Stalled onboarding after reminders"],
     services: ["business-process-automation", "ai-business-automation"],
-    industries: ["consulting-professional-services", "spas-wellness", "electrical-contractors"],
+    industries: ["law-firms", "insurance-agencies"],
   },
 ];
 

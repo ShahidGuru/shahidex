@@ -6,17 +6,16 @@ Style suffix for every image: *cinematic, premium technology brand, deep navy (#
 |---|---|---|
 | images/hero-hand.jpg | 1536x1024 | White-and-chrome robotic hand, palm up, entering bottom right; empty glowing space above the palm; Earth horizon glowing blue at the bottom; floating particles; dark edges. |
 | images/process-core.jpg | 1024x1024 | Glowing translucent blue cube with "AI" circuitry inside, resting on a layered glowing platform, isometric, dark background. |
-| images/industries/beauty-salons.jpg | 1024x1024 | Modern beauty salon interior, stylist working, blue ambient light. |
-| images/industries/spas-wellness.jpg | 1024x1024 | Calm spa treatment room, client relaxing, soft blue tones. |
-| images/industries/home-services.jpg | 1024x1024 | Suburban family house exterior at dusk, blue twilight. |
-| images/industries/plumbing.jpg | 1024x1024 | Plumber fixing pipes under a sink, professional, blue light. |
-| images/industries/hvac.jpg | 1024x1024 | HVAC technician servicing an outdoor AC unit, blue hour. |
-| images/industries/roofing.jpg | 1024x1024 | Roofer installing shingles on a modern roof, dusk sky. |
-| images/industries/electrical-contractors.jpg | 1024x1024 | Electrician working on a breaker panel, blue accent light. |
-| images/industries/consulting-professional-services.jpg | 1024x1024 | Consultant presenting on a laptop in a modern office meeting room. |
-| images/cases/demo-salon-booking-assistant.jpg | 1024x1024 | Elegant salon reception with warm lights and a tablet showing a booking calendar. |
-| images/cases/demo-contractor-lead-pipeline.jpg | 1024x1024 | Construction contractor on site holding a tablet, sunset. |
-| images/cases/demo-consultant-onboarding.jpg | 1024x1024 | Consultant at a desk with documents and a laptop, modern office. |
+| images/industries/dental-practices.jpg | 1024x1024 | Modern dental clinic reception with a friendly receptionist on the phone, blue ambient light. |
+| images/industries/law-firms.jpg | 1024x1024 | Modern law office with an attorney reviewing documents, city view at dusk. |
+| images/industries/real-estate.jpg | 1024x1024 | Real estate agent handing keys outside a modern home at twilight. |
+| images/industries/home-services.jpg | 1024x1024 | HVAC technician and plumber with service van outside a suburban home, blue hour. |
+| images/industries/med-spas.jpg | 1024x1024 | Elegant med spa treatment room, soft blue and white lighting. |
+| images/industries/auto-repair.jpg | 1024x1024 | Auto repair shop service bay with a technician and a tablet. |
+| images/industries/insurance-agencies.jpg | 1024x1024 | Insurance agent meeting a family at a desk, modern office. |
+| images/cases/demo-dental-call-assistant.jpg | 1024x1024 | Dental front desk with a glowing AI call assistant interface. |
+| images/cases/demo-law-firm-intake.jpg | 1024x1024 | Law firm intake dashboard on a laptop, scales of justice in soft focus. |
+| images/cases/demo-contractor-lead-pipeline.jpg | 1024x1024 | Contractor on site holding a tablet, sunset. |
 | images/blog/top-crm-integrations-small-business.jpg | 1536x1024 | Glowing CRM dashboard with connected app nodes, abstract. |
 | images/blog/improve-customer-engagement-with-ai.jpg | 1536x1024 | Person chatting with an AI assistant on a laptop, holographic chat bubbles. |
 | images/blog/what-to-automate-first.jpg | 1536x1024 | Blue glowing gears and workflow arrows, abstract automation concept. |

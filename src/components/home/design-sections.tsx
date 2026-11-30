@@ -107,14 +107,14 @@ export function ServicesRow() {
 }
 
 /* ───────── Industries with photos ───────── */
-const homeIndustrySlugs = ["beauty-salons", "spas-wellness", "home-services", "plumbing", "hvac", "consulting-professional-services"];
+const homeIndustrySlugs = ["dental-practices", "law-firms", "real-estate", "home-services", "med-spas", "auto-repair"];
 
 export function IndustriesExplorerSection() {
   return (
     <section className="relative py-24">
       <div aria-hidden className="absolute inset-x-0 top-1/3 -z-10 h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(40,123,255,0.12),transparent_70%)]" />
       <div className="container-x">
-        <SectionHeading eyebrow="Industries" title="Tailored AI Solutions for Every Industry" text="Pick your industry to see the problems we solve and exactly how the automation works." />
+        <SectionHeading eyebrow="Industries we serve" title="Built for Businesses Where Every Call Counts" text="We focus on the industries where research shows missed calls and slow follow-up cost the most. Pick yours to see the problem and exactly how we fix it." />
         <IndustryExplorer />
       </div>
     </section>

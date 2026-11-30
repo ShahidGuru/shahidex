@@ -51,7 +51,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["n8n", "Make", "Zapier", "OpenAI API", "Google Workspace", "Microsoft 365", "Slack", "Airtable"],
-    industries: ["home-services", "consulting-professional-services", "beauty-salons"],
+    industries: ["home-services", "law-firms", "insurance-agencies"],
     solutions: ["automated-follow-ups", "client-onboarding"],
     faqs: [
       { q: "Do I need to replace my current software?", a: "Usually not. We start by connecting the tools you already use and only recommend changes where a tool genuinely can't support the process." },
@@ -100,7 +100,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["OpenAI API", "Website widget", "WhatsApp Business (optional)", "HubSpot", "GoHighLevel", "Supabase"],
-    industries: ["home-services", "beauty-salons", "spas-wellness", "consulting-professional-services"],
+    industries: ["dental-practices", "med-spas", "real-estate", "law-firms"],
     solutions: ["ai-customer-support", "ai-lead-qualification"],
     faqs: [
       { q: "Will the chatbot make things up?", a: "We ground it in your approved content and instruct it to say when information is missing. No AI system is perfect, so we also add human hand-off and review conversation samples during launch." },
@@ -148,7 +148,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["OpenAI API", "n8n", "HubSpot", "GoHighLevel", "Google Workspace", "Slack"],
-    industries: ["consulting-professional-services", "home-services"],
+    industries: ["real-estate", "insurance-agencies", "law-firms"],
     solutions: ["ai-lead-qualification", "ai-customer-support"],
     faqs: [
       { q: "How is an agent different from a chatbot?", a: "A chatbot mainly answers questions. An agent can also take specific actions — like updating a record or drafting a document — within the permissions you define." },
@@ -195,7 +195,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["HubSpot", "GoHighLevel", "Zoho CRM", "Pipedrive", "n8n", "Zapier"],
-    industries: ["home-services", "roofing", "hvac", "consulting-professional-services"],
+    industries: ["real-estate", "insurance-agencies", "home-services", "med-spas"],
     solutions: ["automated-follow-ups", "ai-lead-qualification"],
     faqs: [
       { q: "Which CRM should I use?", a: "It depends on team size, budget and how you sell. We'll compare a few options honestly — including staying with what you have." },
@@ -242,7 +242,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["GoHighLevel", "Twilio (via GHL)", "Google Calendar", "Stripe", "Zapier", "n8n"],
-    industries: ["home-services", "plumbing", "beauty-salons", "spas-wellness"],
+    industries: ["med-spas", "home-services", "dental-practices", "real-estate"],
     solutions: ["ai-receptionist", "ai-appointment-booking"],
     faqs: [
       { q: "Can you fix an existing GoHighLevel account?", a: "Yes. We audit existing workflows, remove conflicts and rebuild where needed." },
@@ -289,7 +289,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["HubSpot", "OpenAI API", "n8n", "Make", "Google Workspace", "Slack"],
-    industries: ["consulting-professional-services", "roofing", "hvac"],
+    industries: ["insurance-agencies", "law-firms", "real-estate"],
     solutions: ["ai-lead-qualification", "automated-follow-ups"],
     faqs: [
       { q: "Do I need a paid HubSpot plan?", a: "Some automation features require paid HubSpot tiers. We'll tell you which features need which plan before you commit." },
@@ -335,7 +335,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["n8n", "Make", "Google Sheets", "Airtable", "Microsoft 365", "Slack"],
-    industries: ["consulting-professional-services", "electrical-contractors", "home-services"],
+    industries: ["law-firms", "insurance-agencies", "auto-repair"],
     solutions: ["client-onboarding", "automated-follow-ups"],
     faqs: [
       { q: "Where do we start?", a: "With one painful, frequent process. A small win builds confidence and shows where the next opportunity is." },
@@ -381,7 +381,7 @@ export const services: Service[] = [
       },
     ],
     integrations: ["OpenAI API", "Next.js", "Node.js", "Supabase", "REST APIs", "Webhooks"],
-    industries: ["consulting-professional-services"],
+    industries: ["law-firms", "auto-repair", "dental-practices"],
     solutions: ["ai-customer-support"],
     faqs: [
       { q: "Is my data used to train AI models?", a: "That depends on the provider and your account settings. We review the provider's current data-usage terms with you and configure accordingly." },

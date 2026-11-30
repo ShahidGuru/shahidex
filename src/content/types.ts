@@ -1,7 +1,8 @@
 export type IconKey =
   | "bot" | "chat" | "agent" | "crm" | "ghl" | "hubspot" | "process" | "plug"
   | "home" | "wrench" | "thermo" | "roof" | "bolt" | "scissors" | "spa" | "briefcase"
-  | "phone" | "calendar" | "filter" | "repeat" | "headset" | "clipboard";
+  | "phone" | "calendar" | "filter" | "repeat" | "headset" | "clipboard"
+  | "tooth" | "law" | "building" | "sparkle" | "car" | "shield";
 
 export type FAQ = { q: string; a: string };
 
@@ -27,9 +28,13 @@ export type Service = {
   pillar: "automation" | "chatbots" | "crm";
 };
 
+export type Insight = { stat: string; source: string; url: string };
+
 export type Industry = {
   slug: string;
   name: string;
+  /** A real, sourced statistic that shows the size of the problem. */
+  insight: Insight;
   short: string;
   icon: IconKey;
   intro: string;

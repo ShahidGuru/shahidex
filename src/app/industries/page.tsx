@@ -18,8 +18,8 @@ export default function IndustriesPage() {
         crumbs={[{ name: "Industries", path: "/industries" }]}
         eyebrow="Industries"
         icon="home"
-        title={<>Automation that understands <span className="text-gradient">your industry</span></>}
-        text="Each industry loses time and leads in different places. We design around the real problems — not a one-size-fits-all template."
+        title={<>Built for businesses where <span className="text-gradient">every call counts</span></>}
+        text="Dental practices, law firms, real estate, home services, med spas, auto repair and insurance — the industries where published research shows unanswered calls and slow follow-up cost the most."
       />
       <IndustriesExplorerSection />
       <FinalCta />

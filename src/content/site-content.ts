@@ -15,7 +15,7 @@ export const problems: { icon: IconKey; title: string; text: string }[] = [
 ];
 
 export const homeFaqs: FAQ[] = [
-  { q: "What industries do you serve?", a: "We focus on service businesses — home services and trades, beauty and wellness, consultants and growing agencies — across the US, UK, Canada and Australia." },
+  { q: "What industries do you serve?", a: "We focus on businesses where missed calls and slow follow-up cost the most: dental practices, law firms, real estate agencies, home services and trades, med spas, auto repair shops and insurance agencies — across the US, UK, Canada and Australia." },
   { q: "How long does implementation take?", a: "A focused automation or chatbot typically takes one to four weeks depending on scope, integrations and how quickly content and access are provided. We give a timeline after the discovery call." },
   { q: "Do you offer ongoing support?", a: "Yes. Monthly maintenance covers monitoring, fixes, small improvements and platform updates. Plans start from $99/month depending on the system." },
   { q: "Can you integrate with my existing tools?", a: "Usually, yes. We work with common CRMs, calendars, email and automation platforms. If a tool lacks an API, we'll tell you upfront and suggest alternatives." },
@@ -78,34 +78,34 @@ export const pricing = {
  */
 export const caseStudies = [
   {
-    slug: "demo-salon-booking-assistant",
-    title: "Salon booking assistant",
-    industry: "Beauty Salons",
-    icon: "scissors" as IconKey,
-    summary: "A chat assistant that answers service questions and collects booking preferences, connected to a demo calendar.",
-    problem: "Salon staff can't answer messages while with clients, and many enquiries arrive in the evening.",
-    solution: "A website assistant grounded in a sample service menu that answers questions, collects preferred times and creates a CRM record.",
-    stack: ["Next.js", "OpenAI API", "Supabase", "Google Calendar"],
+    slug: "demo-dental-call-assistant",
+    title: "Dental new-patient call assistant",
+    industry: "Dental Practices",
+    icon: "tooth" as IconKey,
+    summary: "An after-hours assistant that answers approved questions, flags dental emergencies and collects booking preferences.",
+    problem: "New-patient calls peak at lunch and after hours, when the front desk can't answer.",
+    solution: "A voice and chat assistant grounded in a sample practice's services, with emergency escalation and a morning summary for the front desk.",
+    stack: ["OpenAI API", "Twilio", "Supabase", "Google Calendar"],
+  },
+  {
+    slug: "demo-law-firm-intake",
+    title: "Law firm 24/7 intake",
+    industry: "Law Firms",
+    icon: "law" as IconKey,
+    summary: "Website and phone enquiries qualified by practice area and routed to the right attorney, with consultation booking.",
+    problem: "Prospective clients contact several firms and hire whoever responds first.",
+    solution: "An intake assistant asks approved questions, captures conflict-check details for staff review and books consultations.",
+    stack: ["Next.js", "OpenAI API", "n8n", "Calendly"],
   },
   {
     slug: "demo-contractor-lead-pipeline",
     title: "Contractor lead pipeline",
-    industry: "Home Services",
+    industry: "Home Services & Trades",
     icon: "home" as IconKey,
-    summary: "Form, chat and missed-call enquiries flowing into a single pipeline with owner assignment and reminders.",
+    summary: "Form, chat and missed-call enquiries flowing into a single pipeline with owner assignment and estimate follow-ups.",
     problem: "Job requests arrive across phone, form and social channels with no single view.",
     solution: "n8n workflows normalise every enquiry, de-duplicate contacts and create follow-up tasks in a CRM.",
     stack: ["n8n", "HubSpot", "Twilio", "Slack"],
-  },
-  {
-    slug: "demo-consultant-onboarding",
-    title: "Consultant onboarding flow",
-    industry: "Professional Services",
-    icon: "briefcase" as IconKey,
-    summary: "Won deals automatically trigger contracts, intake questionnaires and kickoff scheduling.",
-    problem: "Onboarding new clients involved a dozen manual emails and documents.",
-    solution: "A workflow that sends documents, chases incomplete steps and creates a project workspace.",
-    stack: ["Make", "Google Workspace", "Calendly", "Notion"],
   },
 ];
 

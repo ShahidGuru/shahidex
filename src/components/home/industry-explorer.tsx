@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { ArrowRight, Check, CircleAlert, Sparkles } from "lucide-react";
+import { ArrowRight, Check, CircleAlert, ExternalLink, Sparkles, TrendingDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { industries } from "@/content/industries";
 import { solutions } from "@/content/solutions";
@@ -118,8 +118,27 @@ export function IndustryExplorer() {
                 </div>
               </div>
 
+              {/* Research insight */}
+              <motion.a
+                href={ind.insight.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.12 }}
+                className="group mt-7 flex items-start gap-4 rounded-2xl border border-cyan/25 bg-gradient-to-r from-cyan/10 via-electric/10 to-transparent p-4 transition hover:border-cyan/50"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cyan/15 text-cyan"><TrendingDown className="size-5" /></span>
+                <span>
+                  <span className="block text-sm font-semibold leading-snug text-ink md:text-[0.95rem]">{ind.insight.stat}</span>
+                  <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted group-hover:text-sky">
+                    Source: {ind.insight.source} <ExternalLink className="size-3" />
+                  </span>
+                </span>
+              </motion.a>
+
               {/* Body */}
-              <div className="mt-8 grid gap-5 md:grid-cols-2">
+              <div className="mt-5 grid gap-5 md:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-navy-950/40 p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/90">Common challenges</p>
                   <ul className="mt-4 space-y-4">

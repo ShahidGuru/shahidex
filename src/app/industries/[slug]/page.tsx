@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ExternalLink, TrendingDown } from "lucide-react";
 import { getIndustry, industries } from "@/content/industries";
 import { services } from "@/content/services";
 import { solutions } from "@/content/solutions";
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/industries/[slug]">): Promise<Metadata> {
   const i = getIndustry((await params).slug);
   if (!i) return {};
-  return pageMetadata({ title: `AI Automation for ${i.name}`, description: `${i.short} ${i.intro.slice(0, 90)}…`, path: `/industries/${i.slug}` });
+  return pageMetadata({ title: `AI Automation for ${i.name}`, description: `${i.short} AI receptionists, instant lead response and automated follow-ups for ${i.name.toLowerCase()} in the US, UK, Canada and Australia.`, path: `/industries/${i.slug}` });
 }
 
 export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
@@ -30,6 +31,16 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       <PageHero crumbs={[{ name: "Industries", path: "/industries" }, { name: ind.name, path }]} eyebrow={ind.name} icon={ind.icon} title={<>AI Automation for <span className="text-gradient">{ind.name}</span></>} text={ind.intro}>
         <ButtonLink href="/book-a-call" size="lg" arrow>Talk to us about your business</ButtonLink>
       </PageHero>
+
+      <Section>
+        <a href={ind.insight.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-3 rounded-3xl border border-cyan/25 bg-gradient-to-r from-cyan/10 via-electric/10 to-transparent p-6 transition hover:border-cyan/50 md:flex-row md:items-center md:p-8">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-cyan/15 text-cyan"><TrendingDown className="size-7" /></span>
+          <span>
+            <span className="block text-lg font-semibold leading-snug text-ink md:text-xl">{ind.insight.stat}</span>
+            <span className="mt-2 inline-flex items-center gap-1 text-xs text-muted group-hover:text-sky">Source: {ind.insight.source} <ExternalLink className="size-3" /></span>
+          </span>
+        </a>
+      </Section>
 
       <Section eyebrow="Challenges" title={`Common problems in ${ind.name.toLowerCase()}`}>
         <Stagger className="grid gap-4 md:grid-cols-3">

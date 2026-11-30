@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 
 /** Illustrative notifications showing the kind of work the systems do. */
 const events = [
-  { Icon: UserPlus, title: "New lead captured", text: "Plumbing enquiry · via website chat", color: "from-emerald-400 to-teal-500" },
-  { Icon: CalendarCheck, title: "Appointment booked", text: "Tue 10:00 · confirmation sent", color: "from-sky to-electric" },
-  { Icon: ChartNoAxesCombined, title: "CRM updated", text: "Deal moved to Qualified", color: "from-violet-400 to-indigo-500" },
-  { Icon: MailCheck, title: "Follow-up sent", text: "Quote reminder · automatically", color: "from-amber-300 to-orange-500" },
+  { Icon: UserPlus, title: "New patient call captured", text: "Dental practice · after hours", color: "from-emerald-400 to-teal-500" },
+  { Icon: CalendarCheck, title: "Consultation booked", text: "Law firm · Tue 10:00", color: "from-sky to-electric" },
+  { Icon: ChartNoAxesCombined, title: "Lead replied in 40s", text: "Real estate · buyer enquiry", color: "from-violet-400 to-indigo-500" },
+  { Icon: MailCheck, title: "Estimate follow-up sent", text: "HVAC · automatically", color: "from-amber-300 to-orange-500" },
 ];
 
 export function HeroToasts() {

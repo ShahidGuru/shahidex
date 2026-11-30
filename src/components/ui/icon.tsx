@@ -1,7 +1,7 @@
 import {
   Bot, MessagesSquare, BrainCircuit, ChartNoAxesCombined, Layers, Workflow, Plug, House, Wrench,
   Thermometer, Warehouse, Zap, Scissors, Flower2, Briefcase, PhoneCall, CalendarCheck, Funnel,
-  Repeat, Headset, ClipboardCheck, type LucideProps,
+  Repeat, Headset, ClipboardCheck, Smile, Scale, Building2, Sparkles, CarFront, ShieldCheck, type LucideProps,
 } from "lucide-react";
 import type { IconKey } from "@/content/types";
 
@@ -28,6 +28,12 @@ const map = {
   repeat: Repeat,
   headset: Headset,
   clipboard: ClipboardCheck,
+  tooth: Smile,
+  law: Scale,
+  building: Building2,
+  sparkle: Sparkles,
+  car: CarFront,
+  shield: ShieldCheck,
 } satisfies Record<IconKey, unknown>;
 
 export function Icon({ name, ...props }: { name: IconKey } & LucideProps) {
