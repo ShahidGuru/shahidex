@@ -1,0 +1,56 @@
+export type IconKey =
+  | "bot" | "chat" | "agent" | "crm" | "ghl" | "hubspot" | "process" | "plug"
+  | "home" | "wrench" | "thermo" | "roof" | "bolt" | "scissors" | "spa" | "briefcase"
+  | "phone" | "calendar" | "filter" | "repeat" | "headset" | "clipboard";
+
+export type FAQ = { q: string; a: string };
+
+export type Workflow = { title: string; steps: string[] };
+
+export type Service = {
+  slug: string;
+  title: string;
+  short: string;
+  icon: IconKey;
+  headline: string;
+  seoTitle: string;
+  metaDescription: string;
+  problem: string;
+  explanation: string;
+  features: string[];
+  benefits: { title: string; text: string }[];
+  workflows: Workflow[];
+  integrations: string[];
+  industries: string[]; // industry slugs
+  solutions: string[]; // solution slugs
+  faqs: FAQ[];
+  pillar: "automation" | "chatbots" | "crm";
+};
+
+export type Industry = {
+  slug: string;
+  name: string;
+  short: string;
+  icon: IconKey;
+  intro: string;
+  problems: { title: string; text: string }[];
+  workflows: Workflow[];
+  integrations: string[];
+  services: string[];
+  solutions: string[];
+  faqs: FAQ[];
+};
+
+export type Solution = {
+  slug: string;
+  name: string;
+  short: string;
+  icon: IconKey;
+  intro: string;
+  how: string[];
+  capabilities: string[];
+  limitations: string[];
+  humanHandoff: string[];
+  services: string[];
+  industries: string[];
+};

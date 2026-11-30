@@ -1,0 +1,40 @@
+/**
+ * Central brand configuration.
+ * Change the company name, contact details, socials and URLs here —
+ * every component reads from this file.
+ */
+export const site = {
+  name: "Shahidex",
+  /** The wordmark is rendered as `nameStart` + highlighted `nameAccent`. */
+  nameStart: "Shahid",
+  nameAccent: "ex",
+  tagline: "Intelligent Systems. Smarter Businesses.",
+  category: "International AI Automation & Digital Systems Agency",
+  description:
+    "Shahidex designs intelligent AI systems that help growing businesses capture more leads, automate repetitive operations and manage their sales processes.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  logo: {
+    mark: "/brand/logo-mark.png",
+    full: "/brand/shahidex-logo-full.png",
+  },
+  contact: {
+    // TODO(owner): replace with genuine contact details before launch.
+    email: "hello@shahidex.com",
+    phone: "", // leave empty to hide
+    whatsapp: "", // international format, digits only, e.g. "923001234567"
+    location: "Serving the US, UK, Canada & Australia (remote-first)",
+  },
+  booking: {
+    // Set NEXT_PUBLIC_CALENDLY_URL to embed real availability on /book-a-call.
+    calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
+  },
+  socials: [
+    // TODO(owner): add real profile URLs. Empty URLs are hidden.
+    { label: "LinkedIn", href: "" },
+    { label: "YouTube", href: "" },
+    { label: "X", href: "" },
+  ],
+  markets: ["United States", "United Kingdom", "Canada", "Australia"],
+} as const;
+
+export type Site = typeof site;

@@ -1,0 +1,82 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { rpc, supabaseConfigured } from "@/lib/supabase/server";
+import { n8nConfigured, sendAutomationEvent } from "@/lib/automation/n8n";
+import { scoreLead, type LeadInput } from "@/lib/validation";
+
+const CONSENT_TEXT_VERSION = "2026-11-v1";
+
+export type LeadResult =
+  | { ok: true; stored: boolean; automation: string; duplicate: boolean }
+  | { ok: false; reason: "not_configured" | "error"; message: string };
+
+/**
+ * New enquiry pipeline:
+ * validate (done by caller) → dedupe + create/update lead + consent + activity
+ * (one transaction in Postgres) → automation webhook (n8n) → automation log.
+ */
+export async function submitLead(input: LeadInput): Promise<LeadResult> {
+  if (!supabaseConfigured() && !n8nConfigured()) {
+    return { ok: false, reason: "not_configured", message: "Lead storage is not configured yet." };
+  }
+
+  const { score, reasons } = scoreLead(input);
+  const lead = {
+    full_name: input.full_name,
+    email: input.email,
+    phone: input.phone || null,
+    company: input.company || null,
+    website: input.website || null,
+    country: input.country || null,
+    industry: input.industry || null,
+    service_interest: input.service_interest || null,
+    budget_range: input.budget_range || null,
+    project_description: input.project_description || null,
+    source: input.source,
+    landing_page: input.landing_page ?? null,
+    utm_source: input.utm_source ?? null,
+    utm_medium: input.utm_medium ?? null,
+    utm_campaign: input.utm_campaign ?? null,
+    score,
+    score_reasons: reasons,
+  };
+
+  // Idempotency: same email + same message on the same day maps to the same key.
+  const idem = createHash("sha256")
+    .update(`${input.email}|${input.project_description ?? ""}|${new Date().toISOString().slice(0, 10)}`)
+    .digest("hex")
+    .slice(0, 32);
+
+  try {
+    let leadId: string | undefined;
+    let duplicate = false;
+    if (supabaseConfigured()) {
+      const r = await rpc<{ lead_id: string; duplicate: boolean }>("shx_submit_lead", {
+        p_lead: lead,
+        p_marketing: Boolean(input.marketing_consent),
+        p_consent_version: CONSENT_TEXT_VERSION,
+      });
+      leadId = r.lead_id;
+      duplicate = r.duplicate;
+    }
+
+    const event = input.source === "chatbot" ? "chatbot.lead" : duplicate ? "lead.updated" : "lead.created";
+    const auto = await sendAutomationEvent(event, { lead_id: leadId, ...lead, conversation_id: input.conversation_id }, idem);
+
+    if (supabaseConfigured()) {
+      await rpc("shx_log_automation", {
+        p_workflow: "new_enquiry",
+        p_trigger: input.source,
+        p_event: idem,
+        p_status: auto.status,
+        p_reference: "reference" in auto ? auto.reference ?? null : null,
+        p_error: "error" in auto ? auto.error : null,
+      }).catch((e) => console.error("[automation_log]", e instanceof Error ? e.message : e));
+    }
+
+    return { ok: true, stored: supabaseConfigured(), automation: auto.status, duplicate };
+  } catch (e) {
+    console.error("[lead-service]", e instanceof Error ? e.message : e);
+    return { ok: false, reason: "error", message: "We couldn't save your enquiry. Please try again or email us." };
+  }
+}

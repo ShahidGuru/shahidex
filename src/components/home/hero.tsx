@@ -1,0 +1,123 @@
+"use client";
+
+import { motion } from "motion/react";
+import { Clock, HeartHandshake, Play, TrendingUp } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
+import { HeroVisual } from "./hero-visual";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+function Words({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+  return (
+    <span className={className}>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
+          <motion.span
+            className="inline-block"
+            initial={{ y: "110%", opacity: 0, filter: "blur(8px)" }}
+            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, delay: delay + i * 0.08, ease }}
+          >
+            {w}&nbsp;
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+const perks = [
+  { Icon: Clock, title: "Save time", text: "& reduce admin" },
+  { Icon: TrendingUp, title: "Capture more", text: "qualified leads" },
+  { Icon: HeartHandshake, title: "Delight your", text: "customers" },
+];
+
+export function Hero() {
+  return (
+    <section className="relative isolate overflow-hidden pb-16 pt-32 md:pt-40 lg:pb-24">
+      {/* Background layers */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <div className="grid-bg absolute inset-0" />
+        <div className="absolute -left-40 top-10 size-[520px] rounded-full bg-electric/20 blur-[120px]" />
+        <motion.div
+          className="absolute -right-20 top-1/3 size-[460px] rounded-full bg-sky/15 blur-[120px]"
+          animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        />
+        {/* Glowing horizon */}
+        <div className="absolute -bottom-[62%] left-1/2 aspect-square w-[180%] -translate-x-1/2 rounded-full border-t border-sky/50 bg-[radial-gradient(closest-side,rgba(7,20,38,0)_92%,rgba(40,123,255,0.25))] shadow-[0_-30px_120px_-20px_rgba(40,123,255,0.6)] md:w-[140%]" />
+      </div>
+
+      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 rounded-full border border-sky/30 bg-electric/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-sky"
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-cyan" />
+            </span>
+            AI Automation &amp; CRM Solutions
+          </motion.p>
+
+          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[3.6rem] xl:text-[3.9rem]">
+            <Words text="Automate Your Business." className="block text-ink" delay={0.1} />
+            <Words text="Unlock Your Growth." className="text-gradient block" delay={0.45} />
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.85, ease }}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-muted"
+          >
+            We design intelligent AI systems that help businesses capture leads, automate operations and deliver better customer experiences.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1, ease }}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <ButtonLink href="/book-a-call" size="lg" arrow>
+              Book a Free Discovery Call
+            </ButtonLink>
+            <ButtonLink href="/solutions" size="lg" variant="secondary">
+              Explore Our Solutions
+            </ButtonLink>
+            <a href="#demo" className="group flex items-center gap-3 text-sm font-semibold text-ink">
+              <span className="relative grid size-11 place-items-center rounded-full border border-sky/50 bg-navy-800">
+                <span className="absolute inset-0 animate-ping rounded-full border border-sky/40" />
+                <Play className="size-4 fill-sky text-sky transition-transform group-hover:scale-110" />
+              </span>
+              See it in action
+            </a>
+          </motion.div>
+
+          <motion.ul
+            initial="hidden"
+            animate="show"
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.2 } } }}
+            className="mt-12 grid max-w-lg grid-cols-1 gap-4 min-[480px]:grid-cols-3"
+          >
+            {perks.map(({ Icon, title, text }) => (
+              <motion.li key={title} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }} className="flex items-start gap-2.5">
+                <Icon className="mt-0.5 size-6 shrink-0 text-sky" strokeWidth={1.6} />
+                <span className="text-xs leading-snug text-muted sm:text-sm">
+                  <span className="block font-semibold text-ink">{title}</span>
+                  {text}
+                </span>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+
+        <HeroVisual />
+      </div>
+    </section>
+  );
+}

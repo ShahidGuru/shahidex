@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+import { leadSchema } from "@/lib/validation";
+import { clientIp, rateLimit, sameOrigin } from "@/lib/security/rate-limit";
+import { submitLead } from "@/services/lead-service";
+import { site } from "@/config/site";
+
+export async function POST(req: Request) {
+  if (!sameOrigin(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const rl = rateLimit(`lead:${clientIp(req)}`, 5, 10 * 60_000);
+  if (!rl.ok) return NextResponse.json({ error: "Too many submissions. Please try again later." }, { status: 429, headers: { "Retry-After": String(rl.retryAfter ?? 600) } });
+
+  let json: unknown;
+  try {
+    json = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  const parsed = leadSchema.safeParse(json);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Please check the highlighted fields.", fields: parsed.error.flatten().fieldErrors }, { status: 422 });
+  }
+
+  // Spam traps: honeypot filled or submitted faster than a human could.
+  const { hp, started_at } = parsed.data;
+  if (hp || (started_at && Date.now() - started_at < 2500)) {
+    return NextResponse.json({ ok: true }); // pretend success to bots
+  }
+
+  const result = await submitLead(parsed.data);
+  if (!result.ok) {
+    const status = result.reason === "not_configured" ? 503 : 500;
+    return NextResponse.json({ error: result.message, code: result.reason, fallbackEmail: site.contact.email }, { status });
+  }
+  return NextResponse.json({ ok: true });
+}
