@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { industries } from "@/content/industries";
 import { PageHero } from "@/components/inner/page-parts";
 import { FinalCta } from "@/components/home/sections-b";
 import { IndustriesExplorerSection } from "@/components/home/design-sections";

@@ -53,7 +53,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "automated-lead-follow-up",
-    name: "Automated Customer Follow-Ups",
+    name: "Automated Lead Follow-Up",
     short: "Consistent, consent-aware follow-ups that stop the moment a customer responds.",
     icon: "repeat",
     answer: { q: "What is automated lead follow-up?", a: "Automated lead follow-up sends a fast acknowledgement to every new enquiry and then a planned sequence of reminders by email or SMS until the lead books, replies or opts out \u2014 while creating tasks so a person follows up on high-value leads." },
@@ -103,7 +103,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "customer-onboarding",
-    name: "Automated Client Onboarding",
+    name: "Customer Onboarding Automation",
     short: "Contracts, intake forms, kickoff scheduling and workspace setup — automatically.",
     icon: "clipboard",
     answer: { q: "What is customer onboarding automation?", a: "Customer onboarding automation runs the steps that follow a sale \u2014 welcome messages, contracts, intake forms, document collection, account set-up and kickoff scheduling \u2014 automatically and in the right order, so every new client gets the same smooth start." },

@@ -176,7 +176,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 270
+   "words": 288
   },
   "/book-a-call": {
    "status": 200,
@@ -190,7 +190,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 296
+   "words": 314
   },
   "/privacy-policy": {
    "status": 200,
@@ -552,7 +552,7 @@
   "/solutions/automated-lead-follow-up": {
    "status": 200,
    "loc": null,
-   "title": "Automated Customer Follow-Ups | Shahidex",
+   "title": "Automated Lead Follow-Up | Shahidex",
    "desc": "Consistent, consent-aware follow-ups that stop the moment a customer responds. How it works, its limitations and when a human takes over.",
    "canonical": "http://localhost:3000/solutions/automated-lead-follow-up",
    "h1": 1,
@@ -582,7 +582,7 @@
   "/solutions/customer-onboarding": {
    "status": 200,
    "loc": null,
-   "title": "Automated Client Onboarding | Shahidex",
+   "title": "Customer Onboarding Automation | Shahidex",
    "desc": "Contracts, intake forms, kickoff scheduling and workspace setup — automatically. How it works, its limitations and when a human takes over.",
    "canonical": "http://localhost:3000/solutions/customer-onboarding",
    "h1": 1,

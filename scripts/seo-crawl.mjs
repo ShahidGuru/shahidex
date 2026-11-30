@@ -3,7 +3,6 @@
 // duplicate titles/descriptions, broken internal links and orphan pages. Writes seo/reports/crawl-report.json.
 import fs from "node:fs";
 const base = process.argv[2] || "http://localhost:3100";
-const SITE = process.env.SITE_ORIGIN || "https://shahidex.com";
 const get = async (u) => { const r = await fetch(u, { redirect: "manual" }); return { status: r.status, text: r.status < 300 ? await r.text() : "", loc: r.headers.get("location") }; };
 const sm = await (await fetch(base + "/sitemap.xml")).text();
 const sitemap = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
