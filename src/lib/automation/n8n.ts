@@ -3,7 +3,7 @@ import { createHmac, randomUUID } from "node:crypto";
 
 export const n8nConfigured = () => Boolean(process.env.N8N_WEBHOOK_URL && process.env.N8N_WEBHOOK_SECRET);
 
-export type AutomationEvent = "lead.created" | "lead.updated" | "lead.qualified" | "chatbot.lead" | "booking.confirmed";
+export type AutomationEvent = "lead.created" | "lead.updated" | "lead.qualified" | "chatbot.lead" | "booking.confirmed" | "newsletter.subscribed";
 
 /** Sign `${timestamp}.${body}` with HMAC-SHA256 so n8n can verify origin and freshness. */
 export function sign(body: string, timestamp: string, secret: string) {

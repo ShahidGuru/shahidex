@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
-import { IntegrationsStrip, Problems, ServicesGrid } from "@/components/home/sections-a";
 import { LiveDemo } from "@/components/home/live-demo";
-import { CaseStudiesPreview, Commitments, FinalCta, HomeFaq, Industries, LatestArticles, Process } from "@/components/home/sections-b";
+import {
+  FaqNewsletter, IndustriesPhotos, InsightsRows, PlatformsStrip, ProcessRow, ServicesRow, SuccessStories, TrustCards,
+} from "@/components/home/design-sections";
+import { hasImage } from "@/components/ui/photo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 import { homeFaqs } from "@/content/site-content";
@@ -17,22 +19,22 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name} — AI Automation, Chatbots & CRM Solutions` },
 };
 
+const HERO_IMAGE = "/images/hero-hand.jpg";
+
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <IntegrationsStrip />
-      <Problems />
-      <ServicesGrid />
+      <Hero heroImage={hasImage(HERO_IMAGE) ? HERO_IMAGE : undefined} />
+      <PlatformsStrip />
+      <ServicesRow />
       <LiveDemo />
-      <Industries />
-      <Process />
-      <CaseStudiesPreview />
-      <Commitments />
-      <LatestArticles />
-      <HomeFaq />
-      <FinalCta />
-      <JsonLd data={faqSchema(homeFaqs)} />
+      <IndustriesPhotos />
+      <ProcessRow />
+      <SuccessStories />
+      <TrustCards />
+      <InsightsRows />
+      <FaqNewsletter />
+      <JsonLd data={faqSchema(homeFaqs.slice(0, 4))} />
     </>
   );
 }

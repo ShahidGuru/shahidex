@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { industries } from "@/content/industries";
 import { PageHero } from "@/components/inner/page-parts";
-import { FinalCta, Industries } from "@/components/home/sections-b";
+import { FinalCta } from "@/components/home/sections-b";
+import { IndustriesPhotos } from "@/components/home/design-sections";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +21,7 @@ export default function IndustriesPage() {
         title={<>Automation that understands <span className="text-gradient">your industry</span></>}
         text="Each industry loses time and leads in different places. We design around the real problems — not a one-size-fits-all template."
       />
-      <Industries />
+      <IndustriesPhotos all />
       <FinalCta />
     </>
   );

@@ -1,5 +1,6 @@
 import { caseStudies } from "@/content/site-content";
-import { Icon } from "@/components/ui/icon";
+import { Photo } from "@/components/ui/photo";
+import { img } from "@/components/home/design-sections";
 import { SpotlightCard, Stagger, StaggerItem } from "@/components/ui/motion";
 
 export function ProjectGrid({ detailed = false }: { detailed?: boolean }) {
@@ -9,8 +10,9 @@ export function ProjectGrid({ detailed = false }: { detailed?: boolean }) {
         <StaggerItem key={c.slug}>
           <SpotlightCard tilt={!detailed} className={`group overflow-hidden ${detailed ? "grid md:grid-cols-[280px_1fr]" : "h-full"}`}>
             <div className="relative min-h-44 overflow-hidden border-b border-line bg-gradient-to-br from-electric/30 via-navy-700 to-navy-800 md:border-b-0 md:border-r">
-              <div className="grid-bg absolute inset-0" />
-              <Icon name={c.icon} className="absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 text-sky/70 transition-transform duration-700 group-hover:scale-125" strokeWidth={1.2} />
+              <div className="absolute inset-0 transition-transform duration-[1.2s] group-hover:scale-110">
+                <Photo src={img.caseStudy(c.slug)} alt={c.title} icon={c.icon} />
+              </div>
               <span className="absolute left-4 top-4 rounded-full border border-amber-300/40 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-amber-200">Demonstration</span>
             </div>
             <div className="p-6 md:p-7">

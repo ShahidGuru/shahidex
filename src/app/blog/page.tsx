@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { blogPosts } from "@/content/site-content";
 import { PageHero, Section } from "@/components/inner/page-parts";
-import { IconTile } from "@/components/ui/icon";
+import { Photo } from "@/components/ui/photo";
+import { img } from "@/components/home/design-sections";
 import { SpotlightCard, Stagger, StaggerItem } from "@/components/ui/motion";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,9 +25,10 @@ export default function BlogPage() {
             <StaggerItem key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group block h-full">
                 <SpotlightCard className="flex h-full flex-col overflow-hidden">
-                  <div className="relative grid h-44 place-items-center overflow-hidden bg-gradient-to-br from-electric/40 via-navy-700 to-navy-900">
-                    <div className="grid-bg absolute inset-0 transition-transform duration-700 group-hover:scale-110" />
-                    <IconTile name={p.icon} size="lg" />
+                  <div className="relative h-48 overflow-hidden">
+                    <div className="absolute inset-0 transition-transform duration-[1.2s] group-hover:scale-110">
+                      <Photo src={img.post(p.slug)} alt={p.title} icon={p.icon} />
+                    </div>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-sky">{p.category}</p>

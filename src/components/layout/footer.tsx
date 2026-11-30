@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./logo";
 import { site } from "@/config/site";
-import { services } from "@/content/services";
-import { industries } from "@/content/industries";
 import { BackToTop } from "./back-to-top";
 import { CurrentYear } from "./current-year";
+import { NewsletterForm } from "@/components/forms/newsletter-form";
 
 const SocialIcon = ({ label }: { label: string }) => {
   const paths: Record<string, string> = {
@@ -23,32 +22,22 @@ const SocialIcon = ({ label }: { label: string }) => {
 export function Footer() {
   const socials = site.socials.filter((s) => s.href);
   const cols = [
-    { title: "Services", links: services.slice(0, 6).map((s) => ({ href: `/services/${s.slug}`, label: s.title })) },
-    { title: "Industries", links: industries.slice(0, 6).map((s) => ({ href: `/industries/${s.slug}`, label: s.name })) },
-    {
-      title: "Company",
-      links: [
-        { href: "/about", label: "About" },
-        { href: "/pricing", label: "Pricing" },
-        { href: "/case-studies", label: "Case Studies" },
-        { href: "/portfolio", label: "Portfolio" },
-        { href: "/blog", label: "Blog" },
-        { href: "/contact", label: "Contact" },
-      ],
-    },
+    { title: "Quick Links", links: [{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { href: "/industries", label: "Industries" }, { href: "/solutions", label: "Solutions" }, { href: "/pricing", label: "Pricing" }] },
+    { title: "Resources", links: [{ href: "/blog", label: "Blog" }, { href: "/case-studies", label: "Case Studies" }, { href: "/faq", label: "FAQs" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }] },
   ];
 
   return (
-    <footer className="relative mt-24 border-t border-line bg-navy-950">
+    <footer className="relative border-t border-line bg-navy-950">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky/60 to-transparent" />
-      <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.3fr_repeat(3,1fr)_1.2fr]">
+      <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-48 w-2/3 -translate-x-1/2 rounded-full bg-electric/10 blur-3xl" />
+      <div className="container-x relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1.1fr_1.4fr]">
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">{site.description}</p>
           {socials.length > 0 && (
             <div className="mt-6 flex gap-2">
               {socials.map((s) => (
-                <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-lg border border-line bg-navy-800 text-muted transition hover:-translate-y-0.5 hover:border-sky hover:text-sky">
+                <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-lg bg-electric/90 text-white transition hover:-translate-y-0.5 hover:bg-sky">
                   <SocialIcon label={s.label} />
                 </a>
               ))}
@@ -61,7 +50,10 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-muted transition-colors hover:text-sky">{l.label}</Link>
+                  <Link href={l.href} className="group inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-sky">
+                    <span className="h-px w-0 bg-sky transition-all duration-300 group-hover:w-2" />
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -74,18 +66,22 @@ export function Footer() {
             {site.contact.phone && <li className="flex gap-2.5"><Phone className="mt-0.5 size-4 shrink-0 text-sky" /><a href={`tel:${site.contact.phone}`} className="hover:text-sky">{site.contact.phone}</a></li>}
             <li className="flex gap-2.5"><MapPin className="mt-0.5 size-4 shrink-0 text-sky" />{site.contact.location}</li>
           </ul>
-          <Link href="/contact" className="mt-6 inline-flex rounded-full border border-sky/40 px-4 py-2 text-sm font-semibold text-sky transition hover:bg-electric hover:text-white">
-            Request a free automation audit
-          </Link>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold text-ink">Subscribe to Our Newsletter</h2>
+          <p className="mt-2 mb-4 text-sm text-muted">Get the latest insights and updates.</p>
+          <NewsletterForm source="footer" compact />
         </div>
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted md:flex-row">
           <p>© <CurrentYear /> {site.name}. All rights reserved.</p>
-          <nav aria-label="Legal" className="flex gap-5">
+          <nav aria-label="Legal" className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-sky">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-sky">Terms</Link>
-            <Link href="/cookie-policy" className="hover:text-sky">Cookie Policy</Link>
+            <span className="text-line">|</span>
+            <Link href="/terms" className="hover:text-sky">Terms of Service</Link>
+            <span className="text-line">|</span>
+            <Link href="/cookie-policy" className="hover:text-sky">Cookie Settings</Link>
           </nav>
         </div>
       </div>

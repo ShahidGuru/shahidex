@@ -6,6 +6,8 @@ import { services } from "@/content/services";
 import { Breadcrumbs, LinkCards, Section } from "@/components/inner/page-parts";
 import { FinalCta } from "@/components/home/sections-b";
 import { Reveal } from "@/components/ui/motion";
+import { Photo } from "@/components/ui/photo";
+import { img } from "@/components/home/design-sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articleSchema, pageMetadata } from "@/lib/seo";
 
@@ -37,6 +39,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <p className="mt-4 text-sm text-muted">
             <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time> · {p.readMins} min read
           </p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="relative mt-10 aspect-[16/7] overflow-hidden rounded-3xl border border-line">
+            <Photo src={img.post(p.slug)} alt={p.title} icon={p.icon} priority sizes="(min-width: 1240px) 1180px, 100vw" />
+          </div>
         </Reveal>
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_260px]">
           <div className="prose-dark max-w-3xl">

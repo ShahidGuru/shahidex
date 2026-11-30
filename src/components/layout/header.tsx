@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "./logo";
+import { SearchDialog } from "./search-dialog";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { services } from "@/content/services";
@@ -21,9 +22,19 @@ const nav: NavEntry[] = [
   { label: "Services", href: "/services", items: services.map((s) => ({ href: `/services/${s.slug}`, label: s.title, icon: s.icon, text: s.short })) },
   { label: "Industries", href: "/industries", items: industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })) },
   { label: "Solutions", href: "/solutions", items: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name, icon: s.icon, text: s.short })) },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
+  {
+    label: "About",
+    href: "/about",
+    items: [
+      { href: "/about", label: "About Shahidex", icon: "briefcase", text: "Who we are and how we work." },
+      { href: "/pricing", label: "Pricing", icon: "crm", text: "Clear starting prices for every service." },
+      { href: "/portfolio", label: "Portfolio", icon: "plug", text: "Systems we've designed and built." },
+      { href: "/faq", label: "FAQ", icon: "headset", text: "Answers to common questions." },
+      { href: "/contact", label: "Contact", icon: "chat", text: "Talk to our team." },
+    ],
+  },
 ];
 
 export function Header() {
@@ -82,7 +93,7 @@ export function Header() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className={`absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 rounded-2xl border border-line bg-navy-800/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl ${n.items[0]?.text ? "w-[640px]" : "w-[440px]"}`}
+                    className={`absolute top-full z-50 mt-3 rounded-2xl ${n.label === "About" ? "right-0" : "left-1/2 -translate-x-1/2"} border border-line bg-navy-800/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl ${n.label === "About" ? "w-[460px]" : n.items[0]?.text ? "w-[640px]" : "w-[440px]"}`}
                   >
                     <div className={`grid gap-1 ${n.items[0]?.text ? "grid-cols-2" : "grid-cols-2"}`}>
                       {n.items.map((it, i) => (
@@ -112,6 +123,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SearchDialog />
           <span className="hidden sm:block">
             <ButtonLink href="/book-a-call" arrow className="whitespace-nowrap">
               Book a Discovery Call

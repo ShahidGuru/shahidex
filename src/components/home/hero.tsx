@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { Clock, HeartHandshake, Play, TrendingUp } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -32,7 +33,7 @@ const perks = [
   { Icon: HeartHandshake, title: "Delight your", text: "customers" },
 ];
 
-export function Hero() {
+export function Hero({ heroImage }: { heroImage?: string }) {
   return (
     <section className="relative isolate overflow-hidden pb-16 pt-32 md:pt-40 lg:pb-24">
       {/* Background layers */}
@@ -86,16 +87,17 @@ export function Hero() {
             <ButtonLink href="/book-a-call" size="lg" arrow>
               Book a Free Discovery Call
             </ButtonLink>
-            <ButtonLink href="/solutions" size="lg" variant="secondary">
-              Explore Our Solutions
-            </ButtonLink>
+            <span aria-hidden className="hidden h-10 w-px bg-line sm:block" />
             <a href="#demo" className="group flex items-center gap-3 text-sm font-semibold text-ink">
               <span className="relative grid size-11 place-items-center rounded-full border border-sky/50 bg-navy-800">
                 <span className="absolute inset-0 animate-ping rounded-full border border-sky/40" />
                 <Play className="size-4 fill-sky text-sky transition-transform group-hover:scale-110" />
               </span>
-              See it in action
+              Watch Demo
             </a>
+            <Link href="/solutions" className="text-sm font-semibold text-sky underline-offset-4 hover:underline sm:hidden">
+              Explore our solutions →
+            </Link>
           </motion.div>
 
           <motion.ul
@@ -116,7 +118,7 @@ export function Hero() {
           </motion.ul>
         </div>
 
-        <HeroVisual />
+        <HeroVisual image={heroImage} cubeX={52} cubeY={38} />
       </div>
     </section>
   );

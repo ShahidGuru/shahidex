@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, CornerDownLeft, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { services } from "@/content/services";
+import { industries } from "@/content/industries";
+import { solutions } from "@/content/solutions";
+import { blogPosts } from "@/content/site-content";
+
+type Item = { title: string; href: string; group: string; text?: string };
+
+const index: Item[] = [
+  ...services.map((s) => ({ title: s.title, href: `/services/${s.slug}`, group: "Services", text: s.short })),
+  ...solutions.map((s) => ({ title: s.name, href: `/solutions/${s.slug}`, group: "Solutions", text: s.short })),
+  ...industries.map((s) => ({ title: s.name, href: `/industries/${s.slug}`, group: "Industries", text: s.short })),
+  ...blogPosts.map((p) => ({ title: p.title, href: `/blog/${p.slug}`, group: "Articles", text: p.excerpt })),
+  ...[
+    ["Pricing", "/pricing"], ["About", "/about"], ["Case Studies", "/case-studies"], ["FAQ", "/faq"],
+    ["Contact", "/contact"], ["Book a Discovery Call", "/book-a-call"],
+  ].map(([title, href]) => ({ title, href, group: "Pages" })),
+];
+
+export function SearchDialog() {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const [active, setActive] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((o) => !o);
+      }
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (open) setTimeout(() => inputRef.current?.focus(), 50);
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  const results = useMemo(() => {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = terms.length
+      ? index.filter((it) => terms.every((t) => `${it.title} ${it.text ?? ""} ${it.group}`.toLowerCase().includes(t)))
+      : index.filter((it) => it.group === "Services" || it.group === "Pages");
+    return list.slice(0, 9);
+  }, [q]);
+
+  const go = (href: string) => {
+    setOpen(false);
+    setQ("");
+    router.push(href);
+  };
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        aria-label="Search the site"
+        title="Search (Ctrl/⌘ K)"
+        className="grid size-11 place-items-center rounded-full border border-line bg-navy-800/60 text-muted transition hover:border-sky/60 hover:text-ink"
+      >
+        <Search className="size-4.5" />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="fixed inset-0 z-[70] grid place-items-start bg-navy-950/70 px-4 pt-[12vh] backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Search"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, y: -20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-sky/30 bg-navy-800 shadow-2xl shadow-black/60"
+            >
+              <div className="flex items-center gap-3 border-b border-line px-4">
+                <Search className="size-5 text-sky" />
+                <input
+                  ref={inputRef}
+                  value={q}
+                  onChange={(e) => {
+                    setQ(e.target.value);
+                    setActive(0);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, results.length - 1)); }
+                    if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+                    if (e.key === "Enter" && results[active]) go(results[active].href);
+                  }}
+                  placeholder="Search services, industries, articles…"
+                  aria-label="Search query"
+                  className="h-14 flex-1 bg-transparent text-ink placeholder:text-muted/60 focus:outline-none focus-visible:outline-none"
+                />
+                <button onClick={() => setOpen(false)} aria-label="Close search" className="grid size-8 place-items-center rounded-lg text-muted hover:bg-navy-700 hover:text-ink">
+                  <X className="size-4" />
+                </button>
+              </div>
+              <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox">
+                {results.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted">No results for &ldquo;{q}&rdquo;</li>}
+                {results.map((r, i) => (
+                  <li key={r.href} role="option" aria-selected={i === active}>
+                    <Link
+                      href={r.href}
+                      onClick={(e) => { e.preventDefault(); go(r.href); }}
+                      onMouseEnter={() => setActive(i)}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${i === active ? "bg-electric/20" : ""}`}
+                    >
+                      <span className="w-20 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-sky">{r.group}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-ink">{r.title}</span>
+                        {r.text && <span className="block truncate text-xs text-muted">{r.text}</span>}
+                      </span>
+                      {i === active ? <CornerDownLeft className="size-4 text-sky" /> : <ArrowRight className="size-4 text-muted/50" />}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

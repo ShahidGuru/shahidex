@@ -98,7 +98,7 @@ export function SectionHeading({
 }: { eyebrow: string; title: ReactNode; text?: string; align?: "center" | "left" }) {
   const centered = align === "center";
   return (
-    <div className={`${centered ? "mx-auto text-center" : ""} max-w-2xl`}>
+    <div className={`${centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}`}>
       <Reveal>
         <p className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-sky ${centered ? "justify-center" : ""}`}>
           <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease }} className="h-px w-8 origin-right bg-gradient-to-r from-transparent to-sky" />

@@ -6,7 +6,7 @@ import { blogPosts } from "@/content/site-content";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["/", "/services", "/industries", "/solutions", "/pricing", "/about", "/case-studies", "/portfolio", "/blog", "/contact", "/book-a-call", "/privacy-policy", "/terms", "/cookie-policy"];
+  const staticPaths = ["/", "/services", "/industries", "/solutions", "/pricing", "/about", "/case-studies", "/portfolio", "/blog", "/faq", "/contact", "/book-a-call", "/privacy-policy", "/terms", "/cookie-policy"];
   return [
     ...staticPaths.map((p) => ({ url: absoluteUrl(p), changeFrequency: "monthly" as const, priority: p === "/" ? 1 : 0.7 })),
     ...services.map((s) => ({ url: absoluteUrl(`/services/${s.slug}`), changeFrequency: "monthly" as const, priority: 0.9 })),
