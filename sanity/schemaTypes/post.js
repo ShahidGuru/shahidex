@@ -6,7 +6,7 @@
  */
 const STATUSES = [
   ["idea", "Idea"], ["researching", "Researching"], ["briefApproved", "Brief Approved"], ["drafting", "Drafting"],
-  ["editorialReview", "Editorial Review"], ["factChecking", "Fact Checking"], ["seoReview", "SEO Review"],
+  ["editorialReview", "Editorial Review"], ["factChecking", "Fact Checking"], ["expertReview", "Expert Review"], ["seoReview", "SEO Review"], ["aiSearchReviewStage", "AI Search Review"],
   ["approved", "Approved"], ["published", "Published"], ["needsUpdating", "Needs Updating"],
 ].map(([value, title]) => ({ value, title }));
 
@@ -19,6 +19,7 @@ export const post = {
     { name: "seo", title: "SEO" },
     { name: "content", title: "Content" },
     { name: "research", title: "Research" },
+    { name: "aiSearch", title: "AI search" },
     { name: "workflow", title: "Workflow" },
   ],
   fields: [
@@ -70,6 +71,15 @@ export const post = {
     { name: "uniqueAngle", type: "text", rows: 3, group: "research", validation: (r) => r.required() },
     { name: "briefNo", title: "Brief number (article-briefs.csv)", type: "number", group: "research" },
     // Workflow
+    // AI search (AEO/GEO) — see seo/ai-search/ai-search-strategy.md
+    { name: "mainQuestion", title: "Main question answered", type: "string", group: "aiSearch" },
+    { name: "supportingQuestions", type: "array", of: [{ type: "string" }], group: "aiSearch" },
+    { name: "keyFacts", title: "Key facts (each must be sourced or first-hand)", type: "array", of: [{ type: "string" }], group: "aiSearch" },
+    { name: "originalExamples", title: "Original examples / first-hand experience", type: "text", rows: 3, group: "aiSearch" },
+    { name: "relevantEntities", title: "Entities (tools, companies, concepts) named", type: "array", of: [{ type: "string" }], group: "aiSearch", options: { layout: "tags" } },
+    { name: "citationWorthySections", title: "Sections designed to stand alone", type: "array", of: [{ type: "string" }], group: "aiSearch" },
+    { name: "lastFactCheck", title: "Last fact-check date", type: "date", group: "aiSearch" },
+    { name: "aiSearchReview", title: "AI search review passed", type: "boolean", group: "aiSearch", initialValue: false, description: "Answer-first, standalone facts, sources cited, entity names consistent, no hidden/AI-only content." },
     { name: "status", type: "string", group: "workflow", options: { list: STATUSES, layout: "dropdown" }, initialValue: "idea", validation: (r) => r.required() },
     { name: "priority", type: "string", group: "workflow", options: { list: ["High", "Medium", "Low"] } },
     { name: "plannedDate", type: "date", group: "workflow" },

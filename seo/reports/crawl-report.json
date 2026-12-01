@@ -1,15 +1,27 @@
 {
  "base": "http://localhost:3100",
- "crawled": 72,
- "sitemapUrls": 72,
- "ok": 72,
+ "crawled": 79,
+ "sitemapUrls": 79,
+ "ok": 79,
  "broken": [],
  "orphans": [],
  "duplicateTitles": {},
  "duplicateDescriptions": {},
  "issues": [
   [
-   "/blog/virtual-receptionist-vs-ai-receptionist",
+   "/resources",
+   "title 69 chars"
+  ],
+  [
+   "/resources/workflow-examples",
+   "title 66 chars"
+  ],
+  [
+   "/resources/automation-roi-calculator",
+   "title 71 chars"
+  ],
+  [
+   "/blog/ai-receptionist-for-small-business",
    "title 68 chars"
   ]
  ],
@@ -26,7 +38,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1336
+   "words": 1342
   },
   "/services": {
    "status": 200,
@@ -40,7 +52,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 534
+   "words": 540
   },
   "/industries": {
    "status": 200,
@@ -54,7 +66,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 536
+   "words": 542
   },
   "/solutions": {
    "status": 200,
@@ -68,7 +80,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 326
+   "words": 332
   },
   "/integrations": {
    "status": 200,
@@ -82,7 +94,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 321
+   "words": 327
   },
   "/pricing": {
    "status": 200,
@@ -96,21 +108,22 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 412
+   "words": 418
   },
   "/about": {
    "status": 200,
    "loc": null,
-   "title": "About Us — International AI Automation Agency | Shahidex",
-   "desc": "Shahidex is an international AI automation agency helping growing service businesses worldwide — with a focus on the US, UK, Canada, Australia, Germany and…",
+   "title": "About Shahidex — International AI Automation Agency | Shahidex",
+   "desc": "Shahidex is a remote-first AI automation agency that builds AI chatbots, AI receptionists, CRM and workflow automation for small and medium businesses in the…",
    "canonical": "http://localhost:3000/about",
    "h1": 1,
    "ld": [
     "BreadcrumbList",
+    "AboutPage",
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 470
+   "words": 929
   },
   "/case-studies": {
    "status": 200,
@@ -124,7 +137,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 399
+   "words": 405
   },
   "/portfolio": {
    "status": 200,
@@ -138,7 +151,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 256
+   "words": 262
   },
   "/blog": {
    "status": 200,
@@ -152,7 +165,52 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 621
+   "words": 789
+  },
+  "/resources": {
+   "status": 200,
+   "loc": null,
+   "title": "Knowledge Centre — AI Automation, Chatbot &amp; CRM Guides | Shahidex",
+   "desc": "Shahidex&#x27;s free guides, workflow examples and tools on AI automation, AI chatbots, AI receptionists, CRM automation, workflow automation and AI agents.",
+   "canonical": "http://localhost:3000/resources",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "CollectionPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 943
+  },
+  "/resources/workflow-examples": {
+   "status": 200,
+   "loc": null,
+   "title": "6 Business Automation Workflow Examples (With Diagrams) | Shahidex",
+   "desc": "Six step-by-step automation workflows — lead to CRM, chatbot booking, follow-up, onboarding, support escalation and invoice processing — with tools, AI role…",
+   "canonical": "http://localhost:3000/resources/workflow-examples",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Article",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1314
+  },
+  "/resources/automation-roi-calculator": {
+   "status": 200,
+   "loc": null,
+   "title": "Automation ROI Calculator — Hours Saved &amp; Payback Period | Shahidex",
+   "desc": "Free calculator: estimate hours saved, monthly value and payback period for a business automation from your own numbers. Transparent formula, no sign-up.",
+   "canonical": "http://localhost:3000/resources/automation-roi-calculator",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "WebApplication",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 470
   },
   "/faq": {
    "status": 200,
@@ -167,7 +225,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 875
+   "words": 969
   },
   "/contact": {
    "status": 200,
@@ -181,7 +239,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 288
+   "words": 294
   },
   "/book-a-call": {
    "status": 200,
@@ -195,7 +253,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 298
+   "words": 304
   },
   "/privacy-policy": {
    "status": 200,
@@ -209,7 +267,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 486
+   "words": 492
   },
   "/terms": {
    "status": 200,
@@ -223,7 +281,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 300
+   "words": 306
   },
   "/cookie-policy": {
    "status": 200,
@@ -237,7 +295,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 247
+   "words": 253
   },
   "/services/ai-automation": {
    "status": 200,
@@ -252,7 +310,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1063
+   "words": 1233
   },
   "/services/ai-chatbot-development": {
    "status": 200,
@@ -267,7 +325,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 970
+   "words": 1192
   },
   "/services/ai-agent-development": {
    "status": 200,
@@ -282,7 +340,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 920
+   "words": 1048
   },
   "/services/crm-automation": {
    "status": 200,
@@ -297,7 +355,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 991
+   "words": 1137
   },
   "/services/business-process-automation": {
    "status": 200,
@@ -312,7 +370,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 789
+   "words": 795
   },
   "/services/api-integration": {
    "status": 200,
@@ -327,7 +385,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 781
+   "words": 787
   },
   "/services/workflow-automation": {
    "status": 200,
@@ -342,7 +400,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1065
+   "words": 1200
   },
   "/services/ai-receptionist": {
    "status": 200,
@@ -357,7 +415,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1117
+   "words": 1264
   },
   "/services/crm-integration": {
    "status": 200,
@@ -372,7 +430,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 997
+   "words": 1003
   },
   "/services/website-development": {
    "status": 200,
@@ -387,7 +445,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 919
+   "words": 925
   },
   "/services/seo-services": {
    "status": 200,
@@ -402,7 +460,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 872
+   "words": 878
   },
   "/services/shopify-store-development": {
    "status": 200,
@@ -417,7 +475,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 774
+   "words": 780
   },
   "/industries/dental-practices": {
    "status": 200,
@@ -432,7 +490,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 580
+   "words": 586
   },
   "/industries/law-firms": {
    "status": 200,
@@ -447,7 +505,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 557
+   "words": 563
   },
   "/industries/real-estate": {
    "status": 200,
@@ -462,7 +520,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 515
+   "words": 521
   },
   "/industries/home-services": {
    "status": 200,
@@ -477,7 +535,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 568
+   "words": 574
   },
   "/industries/med-spas": {
    "status": 200,
@@ -492,7 +550,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 527
+   "words": 533
   },
   "/industries/auto-repair": {
    "status": 200,
@@ -507,7 +565,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 502
+   "words": 508
   },
   "/industries/insurance-agencies": {
    "status": 200,
@@ -522,7 +580,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 512
+   "words": 518
   },
   "/industries/accounting-firms": {
    "status": 200,
@@ -537,7 +595,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 560
+   "words": 566
   },
   "/industries/marketing-agencies": {
    "status": 200,
@@ -552,7 +610,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 533
+   "words": 539
   },
   "/industries/ecommerce": {
    "status": 200,
@@ -567,7 +625,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 552
+   "words": 558
   },
   "/solutions/appointment-booking-automation": {
    "status": 200,
@@ -582,7 +640,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 445
+   "words": 451
   },
   "/solutions/lead-qualification": {
    "status": 200,
@@ -597,7 +655,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 454
+   "words": 460
   },
   "/solutions/automated-lead-follow-up": {
    "status": 200,
@@ -612,7 +670,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 468
+   "words": 474
   },
   "/solutions/customer-support-automation": {
    "status": 200,
@@ -627,7 +685,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 449
+   "words": 455
   },
   "/solutions/customer-onboarding": {
    "status": 200,
@@ -642,7 +700,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 390
+   "words": 396
   },
   "/solutions/sales-pipeline-automation": {
    "status": 200,
@@ -657,7 +715,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 448
+   "words": 454
   },
   "/solutions/document-processing": {
    "status": 200,
@@ -672,7 +730,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 430
+   "words": 436
   },
   "/solutions/email-automation": {
    "status": 200,
@@ -687,7 +745,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 435
+   "words": 441
   },
   "/solutions/crm-data-synchronisation": {
    "status": 200,
@@ -702,7 +760,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 434
+   "words": 440
   },
   "/solutions/invoice-processing": {
    "status": 200,
@@ -717,7 +775,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 436
+   "words": 442
   },
   "/integrations/n8n": {
    "status": 200,
@@ -732,7 +790,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 570
+   "words": 576
   },
   "/integrations/zapier": {
    "status": 200,
@@ -747,7 +805,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 507
+   "words": 513
   },
   "/integrations/make": {
    "status": 200,
@@ -762,7 +820,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 445
+   "words": 451
   },
   "/integrations/power-automate": {
    "status": 200,
@@ -777,7 +835,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 532
+   "words": 538
   },
   "/integrations/openai": {
    "status": 200,
@@ -792,7 +850,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 495
+   "words": 501
   },
   "/integrations/hubspot": {
    "status": 200,
@@ -807,7 +865,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 471
+   "words": 477
   },
   "/integrations/gohighlevel": {
    "status": 200,
@@ -822,7 +880,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 450
+   "words": 456
   },
   "/integrations/zoho-crm": {
    "status": 200,
@@ -837,7 +895,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 525
+   "words": 531
   },
   "/integrations/salesforce": {
    "status": 200,
@@ -852,7 +910,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 444
+   "words": 450
   },
   "/integrations/pipedrive": {
    "status": 200,
@@ -867,7 +925,67 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 448
+   "words": 454
+  },
+  "/blog/ai-automation-for-small-business": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Automation for Small Business: 15 Practical Ideas | Shahidex",
+   "desc": "15 practical AI automation ideas for small businesses — each with effort level, typical tools and what can go wrong — plus how to pick your first one.",
+   "canonical": "http://localhost:3000/blog/ai-automation-for-small-business",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1969
+  },
+  "/blog/ai-chatbot-for-business": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Chatbot for Business: The Complete Guide | Shahidex",
+   "desc": "How an AI chatbot for business works, what it should and shouldn&#x27;t do, how to design the handoff to a human, costs, and a step-by-step launch plan.",
+   "canonical": "http://localhost:3000/blog/ai-chatbot-for-business",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1728
+  },
+  "/blog/ai-chatbot-development-cost": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Chatbot Development Cost: Build vs Running Costs | Shahidex",
+   "desc": "What a custom AI chatbot really costs: one-off build cost vs monthly AI usage, a worked token example, what drives the price, and build vs subscribe.",
+   "canonical": "http://localhost:3000/blog/ai-chatbot-development-cost",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1446
+  },
+  "/blog/ai-receptionist-for-small-business": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Receptionist for Small Business: Costs &amp; Use Cases | Shahidex",
+   "desc": "Is an AI receptionist right for your small business? Benefits, real use cases by industry, what it costs to set up and run, and how it works with your number.",
+   "canonical": "http://localhost:3000/blog/ai-receptionist-for-small-business",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1765
   },
   "/blog/ai-automation-cost": {
    "status": 200,
@@ -882,7 +1000,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1405
+   "words": 1410
   },
   "/blog/n8n-vs-zapier": {
    "status": 200,
@@ -897,7 +1015,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1302
+   "words": 1307
   },
   "/blog/what-is-an-ai-receptionist": {
    "status": 200,
@@ -912,7 +1030,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1353
+   "words": 1394
   },
   "/blog/what-is-crm-automation": {
    "status": 200,
@@ -927,7 +1045,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1188
+   "words": 1193
   },
   "/blog/what-are-ai-agents": {
    "status": 200,
@@ -942,12 +1060,12 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1126
+   "words": 1131
   },
   "/blog/virtual-receptionist-vs-ai-receptionist": {
    "status": 200,
    "loc": null,
-   "title": "Virtual Receptionist vs AI Receptionist: Which Is Better? | Shahidex",
+   "title": "Virtual vs AI Receptionist: Which Is Better? | Shahidex",
    "desc": "Virtual receptionist vs AI receptionist compared: who answers, cost model, availability, call quality, compliance and when a hybrid set-up is best.",
    "canonical": "http://localhost:3000/blog/virtual-receptionist-vs-ai-receptionist",
    "h1": 1,
@@ -957,7 +1075,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1023
+   "words": 1063
   },
   "/blog/automated-lead-follow-up-guide": {
    "status": 200,
@@ -972,7 +1090,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1279
+   "words": 1284
   },
   "/blog/what-is-workflow-automation": {
    "status": 200,
@@ -987,7 +1105,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1750
+   "words": 1755
   },
   "/blog/top-crm-integrations-small-business": {
    "status": 200,
@@ -1002,7 +1120,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 567
+   "words": 573
   },
   "/blog/improve-customer-engagement-with-ai": {
    "status": 200,
@@ -1017,7 +1135,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 543
+   "words": 549
   },
   "/blog/what-to-automate-first": {
    "status": 200,
@@ -1032,7 +1150,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 522
+   "words": 528
   },
   "/blog/future-of-business-automation": {
    "status": 200,
@@ -1047,7 +1165,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 508
+   "words": 514
   },
   "/blog/ai-chatbot-vs-ai-receptionist": {
    "status": 200,
@@ -1062,7 +1180,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 487
+   "words": 493
   },
   "/blog/crm-pipeline-stages-service-business": {
    "status": 200,
@@ -1077,7 +1195,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 490
+   "words": 496
   }
  }
 }

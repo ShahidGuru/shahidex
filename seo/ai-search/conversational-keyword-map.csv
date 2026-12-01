@@ -1,0 +1,33 @@
+question,intent,cluster,answering_page,status,demand_note
+How can I automate my small business?,Informational,A: AI automation,/blog/ai-automation-for-small-business,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What should I automate first in my business?,Informational,A: AI automation,/blog/what-to-automate-first,"Published (legacy, needs review)",Search volume not verified — validate in Search Console queries after 4–8 weeks
+How much does AI automation cost?,Commercial,A: AI automation,/blog/ai-automation-cost,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What does an AI automation agency do?,Commercial,A: AI automation,/services/ai-automation + planned article #5,Gap — brief #5,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How do I choose an AI automation agency?,Commercial,A: AI automation,Planned,Gap,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Can I automate my business without coding?,Informational,E: Business automation,/blog/what-is-workflow-automation (FAQ),Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What is workflow automation?,Informational,E: Business automation,/blog/what-is-workflow-automation,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What are examples of workflow automation?,Informational,E: Business automation,/resources/workflow-examples,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How do I calculate automation ROI?,Commercial,A: AI automation,/resources/automation-roi-calculator,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What is the best AI chatbot for customer enquiries?,Commercial,B: AI chatbots,/blog/ai-chatbot-for-business,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Can an AI chatbot book appointments?,Informational,B: AI chatbots,/services/ai-chatbot-development (FAQ) + /resources/workflow-examples#chatbot-booking,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Can AI answer customer questions using my documents?,Informational,B: AI chatbots,/services/ai-chatbot-development (FAQ),Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How much does a custom AI chatbot cost?,Commercial,B: AI chatbots,/blog/ai-chatbot-development-cost,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Custom AI chatbot vs ready-made chatbot?,Commercial,B: AI chatbots,/blog/ai-chatbot-development-cost (build vs subscribe),Published (section),Search volume not verified — validate in Search Console queries after 4–8 weeks
+Can AI automatically follow up with leads?,Informational,C: CRM automation,/blog/automated-lead-follow-up-guide,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How do I connect AI with my CRM?,Informational,C: CRM automation,/services/crm-integration + planned 'OpenAI + HubSpot' guide,Gap,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Can ChatGPT integrate with HubSpot?,Informational,F: Technology,Planned guide,Gap,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What is CRM automation?,Informational,C: CRM automation,/blog/what-is-crm-automation,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How do I automate customer onboarding?,Informational,E: Business automation,/solutions/customer-onboarding + /resources/workflow-examples#client-onboarding,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How can I reduce missed appointments?,Problem,E: Business automation,/solutions/appointment-booking-automation; planned brief #33,Partial,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How do I stop missing phone calls?,Problem,B/E,/blog/ai-receptionist-for-small-business,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What is an AI receptionist?,Informational,E,/blog/what-is-an-ai-receptionist,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Virtual receptionist or AI receptionist?,Commercial,E,/blog/virtual-receptionist-vs-ai-receptionist,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What is the difference between an AI agent and a chatbot?,Informational,D: AI agents,/blog/what-are-ai-agents,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Is n8n better than Zapier?,Commercial,F: Technology,/blog/n8n-vs-zapier,Published,Search volume not verified — validate in Search Console queries after 4–8 weeks
+Make vs Zapier?,Commercial,F: Technology,Planned brief #62,Gap,Search volume not verified — validate in Search Console queries after 4–8 weeks
+n8n vs Make vs Zapier?,Commercial,F: Technology,Planned brief #117,Gap,Search volume not verified — validate in Search Console queries after 4–8 weeks
+HubSpot vs GoHighLevel for a service business?,Commercial,F: Technology,Planned,Gap,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How do I automate appointment booking with AI?,Informational,E,Planned brief #33,Gap — next article,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What is speed to lead?,Informational,C,Planned brief #55,Gap,Search volume not verified — validate in Search Console queries after 4–8 weeks
+What is business process automation?,Informational,E,/services/business-process-automation; planned brief #17,Partial,Search volume not verified — validate in Search Console queries after 4–8 weeks
+How do AI agents keep humans in control?,Informational,D,/blog/what-are-ai-agents + planned 'human approval' article,Partial,Search volume not verified — validate in Search Console queries after 4–8 weeks
