@@ -16,6 +16,6 @@
 | 12 | ~~Production form submission untested~~ | ✅ Done 2026-12-01 | Order + enquiry tested end to end on shahidex.com; test rows deleted |
 | 13 | Case studies are labelled demonstrations | Requires real evidence | Replace with permission-cleared client work |
 | 14 | Core Web Vitals not field-measured (no traffic/CrUX yet) | Not completed | Check PageSpeed Insights + Search Console CWV after launch |
-| 15 | Industry/blog photos partly placeholders | In progress | Free Unsplash photos via `src/content/stock-photos.ts` (3 of ~27 slots filled) |
+| 15 | ~~Placeholder photos~~ | ✅ Done 2026-12-01 | 28 free Unsplash photos via `src/content/stock-photos.ts`; a file in /public at the same path overrides |
 | 16 | Known harmless React hydration warning (#418) on the custom 404 page | Minor | Low priority |
 | 17 | German/French localisation | Deferred by design | Only after local research + native review |
