@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     try {
       const raw = await provider.reply(systemPrompt(), turns);
       const showLeadForm = raw.includes(LEAD_TOKEN);
-      const reply = raw.replaceAll(LEAD_TOKEN, "").trim();
+      const reply = raw.replaceAll(LEAD_TOKEN, "").trim().replace(/\s*[—–-]\s*$/, ".");
       if (reply) return NextResponse.json({ reply, showLeadForm, mode: "ai" });
       console.error("[chat] provider returned empty output — using fallback");
     } catch (e) {

@@ -191,7 +191,7 @@ export function ChatWidget() {
                     animate={{ opacity: 1, y: 0 }}
                     className={`w-fit max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "ml-auto rounded-br-sm bg-gradient-to-r from-electric to-sky text-white" : "rounded-bl-sm bg-navy-700 text-ink"}`}
                   >
-                    {m.content}
+                    {m.role === "assistant" ? <Linkified text={m.content} /> : m.content}
                   </motion.div>
                 ),
               )}
@@ -248,6 +248,26 @@ export function ChatWidget() {
           </motion.div>
         )}
       </AnimatePresence>
+    </>
+  );
+}
+
+/** Turns site paths (/services/...#pricing) and https URLs in assistant replies into links. */
+function Linkified({ text }: { text: string }) {
+  const parts = text.split(/((?:https?:\/\/[^\s)]+)|(?:\/(?:services|solutions|industries|integrations|blog|pricing|contact|book-a-call|faq|about)[\w\-/#]*))/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        i % 2 === 1 ? (
+          p.startsWith("http") ? (
+            <a key={i} href={p} target="_blank" rel="noopener noreferrer" className="break-all text-sky underline underline-offset-2">{p.replace(/^https?:\/\//, "")}</a>
+          ) : (
+            <Link key={i} href={p} className="text-sky underline underline-offset-2">{p}</Link>
+          )
+        ) : (
+          p
+        ),
+      )}
     </>
   );
 }
