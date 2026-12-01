@@ -6,7 +6,7 @@ import { industries } from "@/content/industries";
 import { integrations } from "@/content/integrations";
 
 const known = new Set([
-  "/", "/services", "/industries", "/solutions", "/integrations", "/pricing", "/about", "/case-studies", "/portfolio", "/blog", "/faq", "/contact", "/book-a-call", "/privacy-policy",
+  "/", "/services", "/industries", "/solutions", "/integrations", "/pricing", "/about", "/case-studies", "/portfolio", "/blog", "/faq", "/contact", "/book-a-call", "/privacy-policy", "/resources", "/resources/workflow-examples", "/resources/automation-roi-calculator",
   ...services.map((s) => `/services/${s.slug}`), ...solutions.map((s) => `/solutions/${s.slug}`),
   ...industries.map((s) => `/industries/${s.slug}`), ...integrations.map((s) => `/integrations/${s.slug}`),
   ...allArticles.map((a) => `/blog/${a.slug}`),
