@@ -6,9 +6,10 @@ import { whatIsCrmAutomation } from "./what-is-crm-automation";
 import { whatAreAiAgents } from "./what-are-ai-agents";
 import { virtualVsAiReceptionist } from "./virtual-receptionist-vs-ai-receptionist";
 import { automatedLeadFollowUpGuide } from "./automated-lead-follow-up-guide";
+import { whatIsWorkflowAutomation } from "./what-is-workflow-automation";
 
 /**
  * Drafted articles. They stay private (admin preview only) until status is "Published"
  * AND review.humanApproved === true (set by a real reviewer). See seo/content/editorial-guidelines.md.
  */
-export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide];
+export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide, whatIsWorkflowAutomation];

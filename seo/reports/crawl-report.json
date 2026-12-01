@@ -21,7 +21,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1315
+   "words": 1329
   },
   "/services": {
    "status": 200,
@@ -35,7 +35,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 530
+   "words": 534
   },
   "/industries": {
    "status": 200,
@@ -49,7 +49,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 532
+   "words": 536
   },
   "/solutions": {
    "status": 200,
@@ -63,7 +63,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 322
+   "words": 326
   },
   "/integrations": {
    "status": 200,
@@ -77,13 +77,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 317
+   "words": 321
   },
   "/pricing": {
    "status": 200,
    "loc": null,
-   "title": "Pricing — AI Automation, Chatbot &amp; CRM Packages | Shahidex",
-   "desc": "Transparent starting prices for AI automation, chatbots and CRM automation, plus monthly maintenance. Third-party fees shown separately.",
+   "title": "Pricing — Automation, AI, CRM, Web &amp; SEO Packages | Shahidex",
+   "desc": "Transparent starting prices for every Shahidex service — AI automation, chatbots, AI receptionists, CRM, websites, SEO and Shopify. Order online in one click.",
    "canonical": "http://localhost:3000/pricing",
    "h1": 1,
    "ld": [
@@ -91,13 +91,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 309
+   "words": 412
   },
   "/about": {
    "status": 200,
    "loc": null,
    "title": "About Us | Shahidex",
-   "desc": "Shahidex is an international AI automation agency helping growing service businesses in the US, UK, Canada and Australia work smarter.",
+   "desc": "Shahidex is an international AI automation agency helping growing service businesses worldwide — with a focus on the US, UK, Canada, Australia, Germany and…",
    "canonical": "http://localhost:3000/about",
    "h1": 1,
    "ld": [
@@ -105,7 +105,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 458
+   "words": 465
   },
   "/case-studies": {
    "status": 200,
@@ -119,7 +119,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 390
+   "words": 394
   },
   "/portfolio": {
    "status": 200,
@@ -133,7 +133,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 246
+   "words": 250
   },
   "/blog": {
    "status": 200,
@@ -147,7 +147,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 327
+   "words": 331
   },
   "/faq": {
    "status": 200,
@@ -162,13 +162,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 860
+   "words": 870
   },
   "/contact": {
    "status": 200,
    "loc": null,
    "title": "Contact Us | Shahidex",
-   "desc": "Tell us about your business and what you&#x27;d like to automate. Shahidex replies within one business day.",
+   "desc": "Tell us about your business and what you&#x27;d like to automate. Shahidex replies within an hour.",
    "canonical": "http://localhost:3000/contact",
    "h1": 1,
    "ld": [
@@ -176,7 +176,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 260
+   "words": 281
   },
   "/book-a-call": {
    "status": 200,
@@ -190,7 +190,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 286
+   "words": 298
   },
   "/privacy-policy": {
    "status": 200,
@@ -204,7 +204,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 447
+   "words": 486
   },
   "/terms": {
    "status": 200,
@@ -218,7 +218,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 296
+   "words": 300
   },
   "/cookie-policy": {
    "status": 200,
@@ -232,13 +232,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 243
+   "words": 247
   },
   "/services/ai-automation": {
    "status": 200,
    "loc": null,
    "title": "AI Automation Services &amp; Agency | Shahidex",
-   "desc": "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving the US, UK, Canada and…",
+   "desc": "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving clients worldwide.",
    "canonical": "http://localhost:3000/services/ai-automation",
    "h1": 1,
    "ld": [
@@ -247,7 +247,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 896
+   "words": 1031
   },
   "/services/ai-chatbot-development": {
    "status": 200,
@@ -262,7 +262,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 844
+   "words": 970
   },
   "/services/ai-agent-development": {
    "status": 200,
@@ -277,7 +277,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 758
+   "words": 889
   },
   "/services/crm-automation": {
    "status": 200,
@@ -292,7 +292,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 816
+   "words": 938
   },
   "/services/business-process-automation": {
    "status": 200,
@@ -307,7 +307,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 658
+   "words": 789
   },
   "/services/api-integration": {
    "status": 200,
@@ -322,7 +322,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 658
+   "words": 781
   },
   "/services/workflow-automation": {
    "status": 200,
@@ -337,7 +337,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 869
+   "words": 997
   },
   "/services/ai-receptionist": {
    "status": 200,
@@ -352,7 +352,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 922
+   "words": 1052
   },
   "/services/crm-integration": {
    "status": 200,
@@ -367,7 +367,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 876
+   "words": 997
   },
   "/services/website-development": {
    "status": 200,
@@ -382,7 +382,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 780
+   "words": 919
   },
   "/services/seo-services": {
    "status": 200,
@@ -397,7 +397,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 746
+   "words": 872
   },
   "/services/shopify-store-development": {
    "status": 200,
@@ -412,7 +412,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 643
+   "words": 774
   },
   "/industries/dental-practices": {
    "status": 200,
@@ -427,7 +427,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 576
+   "words": 580
   },
   "/industries/law-firms": {
    "status": 200,
@@ -442,7 +442,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 553
+   "words": 557
   },
   "/industries/real-estate": {
    "status": 200,
@@ -457,7 +457,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 511
+   "words": 515
   },
   "/industries/home-services": {
    "status": 200,
@@ -472,7 +472,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 564
+   "words": 568
   },
   "/industries/med-spas": {
    "status": 200,
@@ -487,7 +487,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 523
+   "words": 527
   },
   "/industries/auto-repair": {
    "status": 200,
@@ -502,7 +502,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 498
+   "words": 502
   },
   "/industries/insurance-agencies": {
    "status": 200,
@@ -517,7 +517,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 508
+   "words": 512
   },
   "/industries/accounting-firms": {
    "status": 200,
@@ -532,7 +532,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 556
+   "words": 560
   },
   "/industries/marketing-agencies": {
    "status": 200,
@@ -547,7 +547,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 529
+   "words": 533
   },
   "/industries/ecommerce": {
    "status": 200,
@@ -562,7 +562,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 548
+   "words": 552
   },
   "/solutions/appointment-booking-automation": {
    "status": 200,
@@ -577,7 +577,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 441
+   "words": 445
   },
   "/solutions/lead-qualification": {
    "status": 200,
@@ -592,7 +592,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 450
+   "words": 454
   },
   "/solutions/automated-lead-follow-up": {
    "status": 200,
@@ -607,7 +607,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 464
+   "words": 468
   },
   "/solutions/customer-support-automation": {
    "status": 200,
@@ -622,7 +622,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 445
+   "words": 449
   },
   "/solutions/customer-onboarding": {
    "status": 200,
@@ -637,7 +637,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 386
+   "words": 390
   },
   "/solutions/sales-pipeline-automation": {
    "status": 200,
@@ -652,7 +652,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 444
+   "words": 448
   },
   "/solutions/document-processing": {
    "status": 200,
@@ -667,7 +667,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 426
+   "words": 430
   },
   "/solutions/email-automation": {
    "status": 200,
@@ -682,7 +682,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 431
+   "words": 435
   },
   "/solutions/crm-data-synchronisation": {
    "status": 200,
@@ -697,7 +697,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 430
+   "words": 434
   },
   "/solutions/invoice-processing": {
    "status": 200,
@@ -712,7 +712,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 432
+   "words": 436
   },
   "/integrations/n8n": {
    "status": 200,
@@ -727,7 +727,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 529
+   "words": 533
   },
   "/integrations/zapier": {
    "status": 200,
@@ -742,7 +742,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 466
+   "words": 470
   },
   "/integrations/make": {
    "status": 200,
@@ -757,7 +757,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 441
+   "words": 445
   },
   "/integrations/power-automate": {
    "status": 200,
@@ -772,7 +772,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 504
+   "words": 508
   },
   "/integrations/openai": {
    "status": 200,
@@ -787,7 +787,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 491
+   "words": 495
   },
   "/integrations/hubspot": {
    "status": 200,
@@ -802,7 +802,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 467
+   "words": 471
   },
   "/integrations/gohighlevel": {
    "status": 200,
@@ -817,7 +817,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 446
+   "words": 450
   },
   "/integrations/zoho-crm": {
    "status": 200,
@@ -832,7 +832,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 492
+   "words": 496
   },
   "/integrations/salesforce": {
    "status": 200,
@@ -847,7 +847,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 440
+   "words": 444
   },
   "/integrations/pipedrive": {
    "status": 200,
@@ -862,7 +862,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 444
+   "words": 448
   },
   "/blog/top-crm-integrations-small-business": {
    "status": 200,
@@ -877,7 +877,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 563
+   "words": 567
   },
   "/blog/improve-customer-engagement-with-ai": {
    "status": 200,
@@ -892,7 +892,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 539
+   "words": 543
   },
   "/blog/what-to-automate-first": {
    "status": 200,
@@ -907,7 +907,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 518
+   "words": 522
   },
   "/blog/future-of-business-automation": {
    "status": 200,
@@ -922,7 +922,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 504
+   "words": 508
   },
   "/blog/ai-chatbot-vs-ai-receptionist": {
    "status": 200,
@@ -937,7 +937,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 483
+   "words": 487
   },
   "/blog/crm-pipeline-stages-service-business": {
    "status": 200,
@@ -952,7 +952,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 486
+   "words": 490
   }
  }
 }
