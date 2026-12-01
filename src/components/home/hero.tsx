@@ -35,7 +35,7 @@ const perks = [
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pb-0 pt-28 md:pt-36 lg:min-h-[760px] lg:pb-24 xl:min-h-[820px]">
+    <section className="relative isolate overflow-hidden pb-0 pt-28 md:pt-36 lg:min-h-[620px] lg:pb-12 xl:min-h-[660px]">
       {/* Background layers */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="grid-bg absolute inset-0" />
@@ -118,8 +118,8 @@ export function Hero() {
 
       </div>
 
-      {/* Robot hand + Earth art */}
-      <div className="relative mx-auto mt-6 aspect-[1.15] w-full max-w-[640px] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[50%] lg:max-w-none">
+      {/* Robot hand art */}
+      <div className="relative mx-auto mt-6 aspect-[1.15] w-full max-w-[640px] lg:absolute lg:top-16 lg:bottom-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[50%] lg:max-w-none">
         <HeroArt />
       </div>
     </section>
