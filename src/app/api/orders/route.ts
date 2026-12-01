@@ -5,7 +5,7 @@ import { clientIp, rateLimit, sameOrigin } from "@/lib/security/rate-limit";
 import { rpc, supabaseConfigured } from "@/lib/supabase/server";
 import { services } from "@/content/services";
 import { servicePricing, priceLabel } from "@/content/service-pricing";
-import { customerEmailHtml, notifyOwnerAndCustomer } from "@/lib/notify";
+import { customerEmailHtml, notifyOwnerAndCustomer, quickInvoiceHtml } from "@/lib/notify";
 import { sendAutomationEvent } from "@/lib/automation/n8n";
 import { checkChallenge, verificationEnabled } from "@/lib/verify";
 import { site } from "@/config/site";
@@ -61,6 +61,11 @@ export async function POST(req: Request) {
     subject: `New order ${ref}: ${svc.title} — ${pkg.name} (${price})`,
     rows,
     whatsappText,
+    ownerExtraHtml: quickInvoiceHtml({
+      name: o.full_name, email: o.email, company: o.company,
+      line: `${svc.title} — ${pkg.name}${pkg.billing === "monthly" ? " — first month" : ""} (order ${ref})`,
+      amount: pkg.price,
+    }),
     customer: {
       email: o.email,
       name: o.full_name,

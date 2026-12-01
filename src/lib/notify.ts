@@ -70,10 +70,12 @@ export async function notifyOwnerAndCustomer(opts: {
   subject: string;
   rows: [string, string | undefined | null][];
   whatsappText: string;
+  /** Extra trusted HTML appended to the owner email (e.g. a quick-invoice box). */
+  ownerExtraHtml?: string;
   customer?: { email: string; name: string; subject: string; html: string };
 }): Promise<Notified> {
   const owner = ownerEmail();
-  const ownerHtml = `<h2 style="font:600 18px Arial">${esc(opts.subject)}</h2>${table(opts.rows)}`;
+  const ownerHtml = `<h2 style="font:600 18px Arial">${esc(opts.subject)}</h2>${table(opts.rows)}${opts.ownerExtraHtml ?? ""}`;
   const replyTo = opts.customer?.email;
   const [email_owner, email_customer, whatsapp_owner] = await Promise.all([
     settle(async () => {
@@ -94,3 +96,13 @@ export const customerEmailHtml = (name: string, intro: string, rows: [string, st
   <p>We'll reply within an hour. If you'd like to talk now, message us on WhatsApp: <a href="https://wa.me/${whatsappDigits}">+${whatsappDigits}</a>.</p>
   <p>— Shahidex<br><span style="color:#666">Intelligent Systems. Smarter Businesses.</span></p>
 </div>`;
+
+/** Owner-email box for creating the Contra invoice straight away instead of waiting for the scheduled draft. */
+export function quickInvoiceHtml(o: { name: string; email: string; company?: string | null; line: string; amount: number }) {
+  const row = (k: string, v: string) => `<tr><td style="color:#555;padding:3px 8px 3px 0"><b>${esc(k)}</b></td><td style="padding:3px 0">${esc(v)}</td></tr>`;
+  return `<div style="margin-top:20px;padding:16px;border:1px solid #d6dcff;border-radius:10px;background:#f6f7ff;font:14px/1.5 Arial,sans-serif">
+<p style="margin:0 0 8px;font-weight:600">Invoice it now (about 1 minute)</p>
+<table cellpadding="0" style="border-collapse:collapse;margin-bottom:12px">${row("Client email", o.email)}${row("Client name", o.name)}${o.company ? row("Company", o.company) : ""}${row("Line item", o.line)}${row("Amount", `$${o.amount} × 1`)}${row("Due", "Upon receipt")}${row("Fees", "Client pays platform + processing")}</table>
+<a href="https://contra.com/w/shahid_expert/invoices/new" style="display:inline-block;background:#14171F;color:#fff;text-decoration:none;padding:10px 18px;border-radius:20px;font-weight:600">Create invoice in Contra →</a>
+<p style="margin:10px 0 0;color:#666;font-size:12px">Or do nothing: a ready-made draft link arrives within the hour. If you invoice it yourself first, just ignore that draft.</p></div>`;
+}
