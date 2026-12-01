@@ -4,7 +4,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 
 | # | Title | Primary keyword | Planned | State |
 |---|---|---|---|---|
-| 2 | AI Automation for Small Businesses: 15 Practical Ways to Save Time | ai automation for small business | 2026-12-08 | 📝 Drafted — Editorial Review (needs human approval) |
+| 2 | AI Automation for Small Businesses: 15 Practical Ways to Save Time | ai automation for small business | 2026-12-08 | ✅ Published 2026-12-02 (owner approved) |
 | 5 | AI Automation Agency: What Does an AI Automation Company Do? | ai automation agency | 2026-12-08 | Brief approved — to draft |
 | 8 | How Much Does AI Business Automation Cost in 2026? | ai automation cost | 2026-12-08 | ✅ Published 2026-12-01 (owner approved) |
 | 11 | What Is Workflow Automation? A Business Owner's Guide | what is workflow automation | 2026-12-08 | ✅ Published 2026-12-01 (owner approved) |
