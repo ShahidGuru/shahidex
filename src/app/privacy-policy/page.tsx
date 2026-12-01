@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <h2>AI processing</h2>
       <p>Our chat assistant sends your messages to an AI provider (currently OpenAI) to generate replies. We limit what is sent, do not use the assistant to make decisions about you, and a person reviews enquiries before acting on them.</p>
       <h2>Service providers</h2>
-      <p>We use trusted processors to operate our services, which may include hosting (e.g. Vercel), database (Supabase), AI (OpenAI), workflow automation (n8n), email delivery and scheduling tools. They process data on our instructions.</p>
+      <p>We use trusted processors to operate our services, which may include hosting (e.g. Vercel), database (Supabase), AI (OpenAI), workflow automation (n8n), email delivery (e.g. Resend or FormSubmit), messaging (WhatsApp, and CallMeBot for internal order alerts), invoicing and payments (Contra) and scheduling tools. They process data on our instructions. When you choose to send your order on WhatsApp, your message is sent through WhatsApp under its own terms.</p>
       <h2>International transfers</h2>
       <p>Your information may be processed in countries other than your own. Where required, we use appropriate safeguards.</p>
       <h2>Retention</h2>

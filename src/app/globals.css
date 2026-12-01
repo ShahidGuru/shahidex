@@ -202,3 +202,10 @@ h1, h2, h3, .font-display {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Search field: the container shows focus, so suppress the global outline on the input itself. */
+.search-input:focus,
+.search-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}

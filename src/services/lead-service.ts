@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { rpc, supabaseConfigured } from "@/lib/supabase/server";
 import { n8nConfigured, sendAutomationEvent } from "@/lib/automation/n8n";
 import { scoreLead, type LeadInput } from "@/lib/validation";
+import { customerEmailHtml, notifyOwnerAndCustomer } from "@/lib/notify";
+import { site } from "@/config/site";
 
 const CONSENT_TEXT_VERSION = "2026-11-v1";
 
@@ -89,6 +91,28 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
         p_reference: "reference" in auto ? auto.reference ?? null : null,
         p_error: "error" in auto ? auto.error : null,
       }).catch((e) => console.error("[automation_log]", e instanceof Error ? e.message : e));
+    }
+
+    // Owner alert (email + WhatsApp) and customer confirmation — best-effort, never blocks the response.
+    if (!duplicate) {
+      const services = input.services_needed?.length ? input.services_needed.join(", ") : input.service_interest;
+      const rows: [string, string | undefined | null][] = [
+        ["Source", input.source], ["Name", input.full_name], ["Email", input.email], ["Phone", input.phone], ["WhatsApp", input.whatsapp],
+        ["Preferred contact", input.preferred_contact], ["Company", input.company], ["Website", input.website], ["Country", input.country],
+        ["Industry", input.industry], ["Team size", input.company_size], ["Services", services], ["Budget", input.budget_range],
+        ["Timeline", input.timeline], ["Tools", input.current_tools], ["Message", input.project_description], ["Landing page", input.first_landing_page ?? input.landing_page],
+      ];
+      await notifyOwnerAndCustomer({
+        subject: `New enquiry: ${input.full_name}${services ? ` — ${services}` : ""}`,
+        rows,
+        whatsappText: `📩 New enquiry (${input.source})\n${input.full_name} · ${input.email}${input.whatsapp ? ` · WA ${input.whatsapp}` : ""}${input.phone ? ` · ${input.phone}` : ""}\nPrefers: ${input.preferred_contact ?? "email"}${services ? `\nServices: ${services}` : ""}${input.budget_range ? `\nBudget: ${input.budget_range}` : ""}${input.project_description ? `\n${input.project_description.slice(0, 400)}` : ""}`,
+        customer: {
+          email: input.email,
+          name: input.full_name,
+          subject: "We've received your enquiry — Shahidex",
+          html: customerEmailHtml(input.full_name, "Thanks for getting in touch. Here's a copy of what you sent us:", rows.filter(([k]) => ["Services", "Budget", "Timeline", "Message"].includes(k)), site.contact.whatsapp),
+        },
+      }).catch(() => undefined);
     }
 
     return { ok: true, stored: supabaseConfigured(), automation: auto.status, duplicate };

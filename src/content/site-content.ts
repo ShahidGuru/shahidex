@@ -15,7 +15,7 @@ export const problems: { icon: IconKey; title: string; text: string }[] = [
 ];
 
 export const homeFaqs: FAQ[] = [
-  { q: "What industries do you serve?", a: "We focus on businesses where missed calls and slow follow-up cost the most: dental practices, law firms, real estate agencies, home services and trades, med spas, auto repair shops and insurance agencies — across the US, UK, Canada and Australia." },
+  { q: "What industries do you serve?", a: "We focus on businesses where missed calls and slow follow-up cost the most: dental practices, law firms, real estate agencies, home services and trades, med spas, auto repair shops and insurance agencies — worldwide, with a focus on the US, UK, Canada, Australia, Germany and France." },
   { q: "How long does implementation take?", a: "A focused automation or chatbot typically takes one to four weeks depending on scope, integrations and how quickly content and access are provided. We give a timeline after the discovery call." },
   { q: "Do you offer ongoing support?", a: "Yes. Monthly maintenance covers monitoring, fixes, small improvements and platform updates. Plans start from $99/month depending on the system." },
   { q: "Can you integrate with my existing tools?", a: "Usually, yes. We work with common CRMs, calendars, email and automation platforms. If a tool lacks an API, we'll tell you upfront and suggest alternatives." },

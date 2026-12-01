@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
-  description: `${site.name} is an international AI automation agency helping growing service businesses in the US, UK, Canada and Australia work smarter.`,
+  description: `${site.name} is an international AI automation agency helping growing service businesses worldwide — with a focus on the US, UK, Canada, Australia, Germany and France — work smarter.`,
   path: "/about",
 });
 

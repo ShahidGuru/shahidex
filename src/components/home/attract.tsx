@@ -21,7 +21,7 @@ function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
 const facts = [
   { Icon: Clock3, value: 24, suffix: "/7", label: "AI assistant availability", text: "Your website answers enquiries day and night." },
   { Icon: Layers, value: 8, suffix: "", label: "Specialised services", text: "Automation, chatbots, agents and CRM." },
-  { Icon: Globe2, value: 4, suffix: "", label: "Markets served", text: "US, UK, Canada and Australia." },
+  { Icon: Globe2, value: 6, suffix: "+", label: "Priority markets", text: "US, UK, Canada, Australia, Germany, France — and worldwide." },
   { Icon: FileCheck2, value: 100, suffix: "%", label: "Documented handover", text: "Every workflow we build is documented." },
 ];
 

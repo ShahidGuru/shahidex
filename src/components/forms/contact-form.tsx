@@ -9,15 +9,11 @@ import { budgetRanges, companySizes, countries, normalisePhone, timelines } from
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { getAttribution, track } from "@/lib/attribution";
+import { dialCodes, withDialCode } from "@/lib/dial-codes";
 
 type Errors = Partial<Record<string, string>>;
 type Method = "email" | "phone" | "whatsapp";
 
-const dialCodes: Record<string, string> = {
-  "United States": "+1", "United Kingdom": "+44", Canada: "+1", Australia: "+61", Ireland: "+353", "New Zealand": "+64",
-  Germany: "+49", France: "+33", Netherlands: "+31", Switzerland: "+41", Sweden: "+46", Denmark: "+45", Norway: "+47",
-  "United Arab Emirates": "+971", Singapore: "+65",
-};
 
 const toolOptions = ["HubSpot", "GoHighLevel", "Salesforce", "Zoho CRM", "Pipedrive", "Gmail / Google Workspace", "Outlook / Microsoft 365", "Calendly", "Shopify", "WordPress", "QuickBooks", "Xero", "Zapier", "Make", "n8n", "Slack", "WhatsApp Business", "Spreadsheets"];
 
@@ -93,12 +89,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
   const aria = (k: string) => ({ "aria-invalid": Boolean(errors[k]) || undefined, "aria-describedby": errors[k] ? `${k}-err` : undefined });
 
   /** Prefix a local number with the selected country's dial code. */
-  const withDial = (n: string) => {
-    const t = n.trim();
-    if (!t || t.startsWith("+") || t.startsWith("00")) return t;
-    const dc = dialCodes[v.country];
-    return dc ? `${dc}${t.replace(/^0+/, "")}` : t;
-  };
+  const withDial = (n: string) => withDialCode(n, v.country);
   const whatsappValue = sameAsPhone ? v.phone : v.whatsapp;
 
   function validate(s: number): Errors {
@@ -214,7 +205,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
           </span>
         </div>
         <h2 className="mt-6 text-2xl font-bold">Thank you, {v.full_name.split(" ")[0]} — we&apos;ve got it!</h2>
-        <p className="mt-2 max-w-md text-muted">We&apos;ll review your enquiry and reply {how} within one business day.</p>
+        <p className="mt-2 max-w-md text-muted">We&apos;ll review your enquiry and reply {how} within an hour.</p>
         <Link href="/book-a-call" className="mt-6 text-sm font-semibold text-sky hover:underline">Prefer to pick a time now? Book a discovery call →</Link>
       </motion.div>
     );
@@ -410,7 +401,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
             <ArrowLeft className="size-4" /> Back
           </button>
         ) : (
-          <span className="text-xs text-muted">Takes about a minute · we reply within one business day</span>
+          <span className="text-xs text-muted">Takes about a minute · we reply within an hour</span>
         )}
         <Button type="submit" size="lg" disabled={status === "sending"} arrow={status !== "sending"}>
           {status === "sending" ? <><LoaderCircle className="size-4 animate-spin" /> Sending…</> : step < 2 ? "Continue" : "Send enquiry"}

@@ -42,3 +42,23 @@ Paddle is not used (its Acceptable Use Policy excludes human/IT services). Check
 3. Push to `main`. Cards with a link show **Get started → Secure checkout via Contra**; cards without one keep **Discuss this package**.
 
 Only `https://contra.com/...` URLs render (see `src/lib/checkout.ts`). Payouts: Contra wallet → Payoneer / bank / USDC (check availability for your country in the Contra wallet).
+
+## Orders & notifications (one-click)
+
+Flow: customer picks a package (service page `#pricing` or `/pricing`) → order dialog (name, email, WhatsApp, country, company, notes) → **one click**:
+1. Order saved to Supabase `shahidex.orders` (ref like `SHX-261201-AB12`, price taken from `src/content/service-pricing.ts` server-side).
+2. Email alert to `NOTIFY_EMAIL_TO` (+ confirmation to the customer when Resend is configured).
+3. Automatic WhatsApp alert to the owner via CallMeBot (when `CALLMEBOT_APIKEY` is set).
+4. The customer's WhatsApp opens with the order prefilled, addressed to +92 302 1855995 (if they keep the box ticked).
+5. n8n `order.created` event (when n8n is configured).
+Then issue the invoice in Contra and set the order status (`new → contacted → invoiced → paid`).
+
+Contact-form enquiries trigger the same owner email + WhatsApp alerts.
+
+| Env var | Purpose |
+|---|---|
+| `NOTIFY_EMAIL_TO` | Owner inbox (set) |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Recommended email provider (verify shahidex.com in Resend; DNS is on Vercel) |
+| *(none)* | Without Resend, owner alerts use FormSubmit — the first alert sends an **activation email**; click it once |
+| `CALLMEBOT_PHONE` | Owner WhatsApp digits (set: 923021855995) |
+| `CALLMEBOT_APIKEY` | From CallMeBot: save +34 644 66 32 62 in contacts, WhatsApp it "I allow callmebot to send me messages", it replies with your key |

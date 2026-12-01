@@ -6,6 +6,8 @@ import { solutions } from "@/content/solutions";
 import { caseStudies, process } from "@/content/site-content";
 import { publishedArticles } from "@/content/articles";
 import { integrations } from "@/content/integrations";
+import { ServicePackages } from "@/components/pricing/service-packages";
+import { servicePricing } from "@/content/service-pricing";
 import { AnswerBlock, CheckList, LinkCards, PageHero, Pills, Section, WorkflowDiagram } from "@/components/inner/page-parts";
 import { FinalCta } from "@/components/home/sections-b";
 import { Accordion } from "@/components/ui/accordion";
@@ -39,7 +41,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <PageHero crumbs={[{ name: "Services", path: "/services" }, { name: s.title, path }]} eyebrow={s.title} title={s.headline} text={s.short} icon={s.icon}>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/book-a-call" size="lg" arrow>Book a Free Discovery Call</ButtonLink>
-          <ButtonLink href="/pricing" size="lg" variant="secondary">View pricing</ButtonLink>
+          <ButtonLink href="#pricing" size="lg" variant="secondary">See packages &amp; pricing</ButtonLink>
         </div>
       </PageHero>
 
@@ -80,6 +82,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <Section eyebrow="Workflow examples" title="How it works in practice">
         <div className="grid gap-5 lg:grid-cols-2">{s.workflows.map((w) => <WorkflowDiagram key={w.title} workflow={w} />)}</div>
       </Section>
+
+      {servicePricing[s.slug] && (
+        <section id="pricing" className="scroll-mt-24">
+          <Section eyebrow="Pricing" title={`${s.title} packages`}>
+            <ServicePackages serviceSlug={s.slug} serviceTitle={s.title} />
+          </Section>
+        </section>
+      )}
 
       <Section eyebrow="Integrations" title="Tools we connect">
         <Pills items={s.integrations} />
@@ -123,7 +133,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       )}
 
       <FinalCta />
-      <JsonLd data={[serviceSchema({ name: s.title, description: s.metaDescription, path }), faqSchema(s.faqs)]} />
+      <JsonLd data={[serviceSchema({ name: s.title, description: s.metaDescription, path, offers: servicePricing[s.slug]?.map((p) => ({ name: p.name, price: p.price, billing: p.billing })) }), faqSchema(s.faqs)]} />
     </>
   );
 }

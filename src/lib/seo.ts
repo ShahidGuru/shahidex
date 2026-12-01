@@ -48,7 +48,7 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: absoluteUrl(it.path) })),
 });
 
-export const serviceSchema = (s: { name: string; description: string; path: string }) => ({
+export const serviceSchema = (s: { name: string; description: string; path: string; offers?: { name: string; price: number; billing: string }[] }) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: s.name,
@@ -56,6 +56,18 @@ export const serviceSchema = (s: { name: string; description: string; path: stri
   url: absoluteUrl(s.path),
   provider: { "@type": "Organization", name: site.name, url: site.url },
   areaServed: site.markets,
+  ...(s.offers?.length
+    ? {
+        offers: s.offers.map((o) => ({
+          "@type": "Offer",
+          name: o.name,
+          price: o.price,
+          priceCurrency: "USD",
+          ...(o.billing === "monthly" ? { priceSpecification: { "@type": "UnitPriceSpecification", price: o.price, priceCurrency: "USD", unitText: "MONTH" } } : {}),
+          url: absoluteUrl(`${s.path}#pricing`),
+        })),
+      }
+    : {}),
 });
 
 /** Only use where the FAQs are visibly rendered on the page. */

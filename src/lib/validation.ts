@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const budgetRanges = ["Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 – $5,000", "$5,000+", "Not sure yet"] as const;
-export const countries = ["United States", "United Kingdom", "Canada", "Australia", "Ireland", "New Zealand", "Germany", "France", "Netherlands", "Switzerland", "Sweden", "Denmark", "Norway", "United Arab Emirates", "Singapore", "Other"] as const;
+export const countries = ["United States", "United Kingdom", "Canada", "Australia", "Ireland", "New Zealand", "Germany", "France", "Netherlands", "Switzerland", "Sweden", "Denmark", "Norway", "United Arab Emirates", "Singapore", "Pakistan", "India", "Saudi Arabia", "Qatar", "Spain", "Italy", "South Africa", "Other"] as const;
 const trimmed = (max: number) => z.string().trim().max(max);
 
 export const companySizes = ["Just me", "2–10", "11–50", "51–200", "200+"] as const;
@@ -64,6 +64,24 @@ export const leadSchema = z.object({
 });
 
 export type LeadInput = z.infer<typeof leadSchema>;
+
+/** Package order from the pricing pages (invoice issued manually via Contra). */
+export const orderSchema = z.object({
+  full_name: trimmed(120).min(2, "Please enter your full name"),
+  email: z.string().trim().toLowerCase().email("Please enter a valid email").max(200),
+  whatsapp: phoneField,
+  company: trimmed(160).optional().or(z.literal("")),
+  country: trimmed(80).optional().or(z.literal("")),
+  service_slug: trimmed(80).min(1),
+  package_name: trimmed(80).min(1),
+  notes: trimmed(2000).optional().or(z.literal("")),
+  consent: z.literal(true, { message: "Please confirm you agree to be contacted" }),
+  landing_page: trimmed(300).optional(),
+  attribution: z.record(z.string(), z.string().max(500)).optional(),
+  hp: z.string().max(500).optional(),
+  started_at: z.number().optional(),
+});
+export type OrderInput = z.infer<typeof orderSchema>;
 
 export const chatSchema = z.object({
   messages: z

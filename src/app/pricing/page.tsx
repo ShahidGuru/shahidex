@@ -3,14 +3,15 @@ import type { Metadata } from "next";
 import { Info, Wrench } from "lucide-react";
 import { pricing } from "@/content/site-content";
 import { PageHero, Section } from "@/components/inner/page-parts";
-import { PricingTabs } from "@/components/inner/pricing-tabs";
+import { PricingExplorer } from "@/components/pricing/pricing-explorer";
+import { services } from "@/content/services";
 import { FinalCta } from "@/components/home/sections-b";
 import { Reveal, SpotlightCard } from "@/components/ui/motion";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pricing — AI Automation, Chatbot & CRM Packages",
-  description: "Transparent starting prices for AI automation, chatbots and CRM automation, plus monthly maintenance. Third-party fees shown separately.",
+  title: "Pricing — Automation, AI, CRM, Web & SEO Packages",
+  description: "Transparent starting prices for every Shahidex service — AI automation, chatbots, AI receptionists, CRM, websites, SEO and Shopify. Order online in one click.",
   path: "/pricing",
 });
 
@@ -21,10 +22,10 @@ export default function PricingPage() {
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title={<>Clear starting points. <span className="text-gradient">No surprises.</span></>}
-        text="Every project is scoped individually, but you should know the ballpark before we talk. Software and usage fees are always listed separately."
+        text="Pick a service, choose a package and order in one click. We confirm the scope and send your invoice via Contra — usually within an hour."
       />
       <Section>
-        <PricingTabs groups={pricing.groups} currency={pricing.currency} showPrices={pricing.showPrices} />
+        <PricingExplorer services={services.map((s) => ({ slug: s.slug, title: s.title, icon: s.icon, pillar: s.pillar }))} />
       </Section>
       <Section>
         <div className="grid gap-5 md:grid-cols-2">

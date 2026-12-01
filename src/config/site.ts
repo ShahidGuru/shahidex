@@ -21,8 +21,8 @@ export const site = {
     // TODO(owner): replace with genuine contact details before launch.
     email: "hello@shahidex.com",
     phone: "", // leave empty to hide
-    whatsapp: "", // international format, digits only, e.g. "923001234567"
-    location: "Serving the US, UK, Canada & Australia (remote-first)",
+    whatsapp: "923021855995", // international format, digits only
+    location: "Serving clients worldwide — US, UK, Canada, Australia, Germany & France (remote-first)",
   },
   booking: {
     // Set NEXT_PUBLIC_CALENDLY_URL to embed real availability on /book-a-call.
@@ -34,7 +34,7 @@ export const site = {
     { label: "YouTube", href: "" },
     { label: "X", href: "" },
   ],
-  markets: ["United States", "United Kingdom", "Canada", "Australia"],
+  markets: ["United States", "United Kingdom", "Canada", "Australia", "Germany", "France", "Worldwide"],
 } as const;
 
 export type Site = typeof site;

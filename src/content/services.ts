@@ -10,7 +10,7 @@ export const services: Service[] = [
     headline: "AI Automation Services for Growing Businesses",
     seoTitle: "AI Automation Services & Agency",
     metaDescription:
-      "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving the US, UK, Canada and Australia.",
+      "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving clients worldwide.",
     answer: {
       q: "What is AI automation?",
       a: "AI automation combines workflow automation with AI models so software can handle routine business tasks that involve unstructured information \u2014 reading emails, classifying requests, extracting data from documents or drafting replies \u2014 and then act on it in your existing tools, with rules and human approval steps keeping the results predictable.",

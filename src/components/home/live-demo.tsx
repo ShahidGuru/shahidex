@@ -53,7 +53,7 @@ const scenarios: Scenario[] = [
       { who: "user", text: "Can I get a quote for CRM automation?" },
       { who: "bot", text: "Of course. What kind of business do you run, and which CRM do you use today?" },
       { who: "user", text: "HVAC company, 8 technicians, using spreadsheets." },
-      { who: "bot", text: "Got it. I'll send this to our team — they'll reply with a tailored estimate within one business day." },
+      { who: "bot", text: "Got it. I'll send this to our team — they'll reply with a tailored estimate within an hour." },
     ],
     pipeline: ["Requirements collected", "Lead scored (rules-based)", "Deal created in pipeline", "Sales rep assigned"],
     done: { title: "Quote Request Sent", text: "A specialist will follow up." },
