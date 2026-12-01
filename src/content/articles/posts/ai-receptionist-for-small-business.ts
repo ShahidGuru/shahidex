@@ -4,7 +4,7 @@ export const aiReceptionistForSmallBusiness: Article = {
   slug: "ai-receptionist-for-small-business",
   briefNo: 32,
   title: "AI Receptionist for Small Businesses: Benefits, Costs and Use Cases",
-  seoTitle: "AI Receptionist for Small Business: Costs & Use Cases",
+  seoTitle: "AI Receptionist for Small Business: Cost and Uses",
   metaDescription: "Is an AI receptionist right for your small business? Benefits, real use cases by industry, what it costs to set up and run, and how it works with your number.",
   excerpt: "Where an AI receptionist pays off for small businesses, use cases by industry, setup and monthly costs, and how it works with your existing phone number.",
   category: "AI Receptionist",

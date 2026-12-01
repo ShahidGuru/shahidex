@@ -57,10 +57,17 @@ export const services: Service[] = [
     integrations: ["n8n", "Make", "Zapier", "OpenAI API", "Google Workspace", "Microsoft 365", "Slack", "Airtable"],
     industries: ["home-services", "law-firms", "insurance-agencies"],
     solutions: ["automated-lead-follow-up", "customer-onboarding"],
+    fit: {
+      suitableFor: ["Teams spending hours a week copying data between tools", "Businesses with frequent, repeatable requests (enquiries, orders, documents)", "Owners who want routine work handled without hiring for admin"],
+      requirements: ["A walkthrough of the process you want automated", "Admin or API access to the tools involved (CRM, email, forms, accounting)", "A named person to approve the workflow and handle exceptions"],
+      limitations: ["AI can misread unusual inputs, so sensitive steps keep a human approval", "Tools without an API may need a workaround or manual step", "Automation can't fix a process nobody has agreed on — we map it first"],
+    },
     faqs: [
       { q: "Do I need to replace my current software?", a: "Usually not. We start by connecting the tools you already use and only recommend changes where a tool genuinely can't support the process." },
       { q: "Which automation platform do you use?", a: "It depends on your needs and budget. n8n is flexible and can be self-hosted; Make and Zapier are quicker to hand over to non-technical teams. We explain the trade-offs before building." },
       { q: "What happens when an automation fails?", a: "Workflows include error handling and logging. Temporary failures are retried, and persistent ones alert a named person so nothing fails silently." },
+      { q: "What can Shahidex automate?", a: "Lead capture and follow-up, enquiry routing, document and invoice intake, CRM updates, reminders, reporting and data sync between apps — anything frequent and rule-based, with AI handling reading, classifying or drafting." },
+      { q: "What are the limitations of AI automation?", a: "AI can make mistakes with unusual or ambiguous inputs, so we keep humans approving anything sensitive, log every run and alert a person when something fails. Some legacy tools without APIs can't be fully automated." },
     ],
   },
   {
@@ -110,10 +117,19 @@ export const services: Service[] = [
     integrations: ["OpenAI API", "Website widget", "WhatsApp Business (optional)", "HubSpot", "GoHighLevel", "Supabase"],
     industries: ["dental-practices", "med-spas", "real-estate", "law-firms"],
     solutions: ["customer-support-automation", "lead-qualification"],
+    fit: {
+      suitableFor: ["Businesses answering the same questions by chat, email or phone every day", "Sites getting enquiries outside office hours", "Teams that want leads captured and qualified before a call"],
+      requirements: ["Your approved content: services, prices, policies, FAQs", "Access to the CRM, calendar or helpdesk it should connect to", "Handoff rules: who takes over, when, and during which hours"],
+      limitations: ["It only knows what you give it; out-of-date content means out-of-date answers", "It shouldn't give legal, medical or financial advice or negotiate prices", "Complex complaints are better handed to a person"],
+    },
     faqs: [
       { q: "Will the chatbot make things up?", a: "We ground it in your approved content and instruct it to say when information is missing. No AI system is perfect, so we also add human hand-off and review conversation samples during launch." },
       { q: "Can it book appointments?", a: "Yes, when connected to a supported calendar or booking tool. Without that connection it collects preferred times and passes them to your team." },
       { q: "Who pays for the AI usage?", a: "AI provider usage is billed separately by the provider (for example OpenAI) unless your package explicitly includes it. We set usage limits to keep costs predictable." },
+      { q: "Can the chatbot use my business documents?", a: "Yes. We prepare your approved documents, pages and FAQs as its knowledge source, and instruct it to answer only from them and to say when it doesn't know." },
+      { q: "Can it transfer the conversation to a person?", a: "Yes. It hands over on request, after repeated unclear questions, or for sensitive topics — via live chat in hours or a callback request out of hours — passing the full transcript so customers don't repeat themselves." },
+      { q: "Can it connect to my CRM and qualify leads?", a: "Yes. It can ask your qualification questions and create or update contacts in CRMs such as HubSpot, GoHighLevel, Zoho or Pipedrive, then alert your team by email or WhatsApp." },
+      { q: "How are chatbot answers kept up to date?", a: "We review conversation logs during the tuning period and update its content when your prices, services or policies change. You can also send us changes at any time." },
     ],
   },
   {
@@ -162,6 +178,11 @@ export const services: Service[] = [
     integrations: ["OpenAI API", "n8n", "HubSpot", "GoHighLevel", "Google Workspace", "Slack"],
     industries: ["real-estate", "insurance-agencies", "law-firms"],
     solutions: ["lead-qualification", "customer-support-automation"],
+    fit: {
+      suitableFor: ["Businesses with multi-step tasks that need judgement across several tools", "Teams wanting research, triage or data-gathering done automatically", "Processes where a simple rule-based workflow isn't enough"],
+      requirements: ["A clearly defined task and what a good result looks like", "Access to the tools and data the agent may use", "Rules for what the agent may do alone and what needs approval"],
+      limitations: ["Agents can take wrong actions, so permissions are narrow and risky steps need approval", "Costs are less predictable than simple workflows", "Not every task needs an agent — we'll say when a workflow is better"],
+    },
     faqs: [
       { q: "How is an agent different from a chatbot?", a: "A chatbot mainly answers questions. An agent can also take specific actions — like updating a record or drafting a document — within the permissions you define." },
       { q: "Can an agent act without approval?", a: "Only for low-risk actions you explicitly allow. Sending messages to customers, changing financial data or deleting anything should always involve human approval." },
@@ -213,9 +234,18 @@ export const services: Service[] = [
     integrations: ["HubSpot", "GoHighLevel", "Zoho CRM", "Pipedrive", "n8n", "Zapier"],
     industries: ["real-estate", "insurance-agencies", "home-services", "med-spas"],
     solutions: ["automated-lead-follow-up", "lead-qualification"],
+    fit: {
+      suitableFor: ["Businesses with leads slipping through without follow-up", "Teams whose CRM is out of date because updates are manual", "Owners who need reliable pipeline reports"],
+      requirements: ["Admin access to your CRM (or a decision on which CRM to use)", "Your current pipeline stages and who owns each lead type", "Examples of the emails or messages you send today"],
+      limitations: ["Automation follows your rules — unclear stages produce unclear results", "Some CRM plans limit workflows; we check your tier first", "Messy data may need a clean-up before automating"],
+    },
     faqs: [
       { q: "Which CRM should I use?", a: "It depends on team size, budget and how you sell. We'll compare a few options honestly — including staying with what you have." },
       { q: "Can you migrate data from spreadsheets?", a: "Yes. We clean, de-duplicate and map your existing data before importing it." },
+      { q: "Which CRM platforms can you automate?", a: "HubSpot, GoHighLevel, Zoho CRM, Salesforce, Pipedrive and ActiveCampaign, among others. We work within what your current plan supports before recommending any change." },
+      { q: "Can you automate lead assignment and follow-ups?", a: "Yes — round-robin, territory or service-based assignment, plus follow-up sequences that stop automatically when the lead replies or books." },
+      { q: "Can you clean and organise our CRM data?", a: "Yes. We de-duplicate contacts, standardise fields and sources, and set rules so data stays tidy after launch." },
+      { q: "What do you need from us to start?", a: "CRM admin access, your pipeline stages, who owns which leads, and examples of the messages you send today. A discovery call covers the rest." },
     ],
   },
   {
@@ -363,11 +393,19 @@ export const services: Service[] = [
     integrations: ["n8n", "Make", "Zapier", "Microsoft Power Automate", "Google Workspace", "Microsoft 365", "Slack", "Airtable", "Webhooks"],
     industries: ["accounting-firms", "marketing-agencies", "ecommerce"],
     solutions: ["email-automation", "customer-onboarding", "crm-data-synchronisation"],
+    fit: {
+      suitableFor: ["Businesses running the same multi-step process every day or week", "Teams using several apps that don't talk to each other", "Owners who want processes to run without reminders"],
+      requirements: ["A list of the steps as they happen today (we can map this with you)", "Access to the apps involved", "A person to approve the workflow and receive failure alerts"],
+      limitations: ["Workflows depend on the apps' APIs; vendor changes can require updates", "Rare, judgement-heavy cases are better left manual", "Usage-based platform fees (tasks, credits or executions) grow with volume"],
+    },
     faqs: [
       { q: "Which workflow automation tool is best?", a: "There is no single best tool. Zapier is quickest for non-technical teams, Make is usually cheaper at higher volumes, n8n suits complex or AI-heavy workflows and can be self-hosted, and Power Automate fits businesses already on Microsoft 365. We recommend one after looking at your volume and team." },
       { q: "Do I own the workflows you build?", a: "Yes. Workflows are built in accounts you own, and we hand over documentation and access." },
       { q: "How long does a workflow take to build?", a: "A single focused workflow typically takes days rather than weeks; multi-system projects take longer. We give a timeline after scoping." },
       { q: "Is workflow automation the same as business process automation?", a: "Workflow automation handles a sequence of tasks; business process automation looks at the whole end-to-end process, often across several workflows and teams." },
+      { q: "Can workflows use AI?", a: "Yes. AI steps can read emails or documents, classify requests, summarise or draft text inside a workflow, while rules handle the predictable parts." },
+      { q: "How are errors handled and monitored?", a: "Every workflow has retries for temporary failures, execution logs, and alerts to a named person when something keeps failing — so nothing fails silently." },
+      { q: "Can a person approve automated actions?", a: "Yes. We add approval steps — for example a draft invoice or email waits for a click before it is sent." },
     ],
   },
   {
@@ -415,6 +453,11 @@ export const services: Service[] = [
     integrations: ["Twilio", "OpenAI API", "Google Calendar", "Microsoft Outlook", "Calendly", "HubSpot", "GoHighLevel", "Slack"],
     industries: ["dental-practices", "law-firms", "home-services", "auto-repair", "med-spas"],
     solutions: ["appointment-booking-automation", "lead-qualification", "customer-support-automation"],
+    fit: {
+      suitableFor: ["Businesses that miss calls during jobs, appointments or after hours", "Practices and trades booking appointments by phone", "Teams wanting urgent calls escalated reliably"],
+      requirements: ["Your phone setup (we usually forward your existing number)", "Approved answers for common questions and your booking rules", "Urgent-call rules and who receives transfers"],
+      limitations: ["Callers should be told they're speaking with an AI assistant", "It mustn't give medical, legal or emergency advice beyond your approved script", "Very noisy lines or strong accents can reduce accuracy"],
+    },
     faqs: [
       { q: "How much does an AI receptionist cost?", a: "There are two parts: our one-off setup and the monthly running cost of telephony and AI usage, which depends on call volume. Off-the-shelf AI receptionist subscriptions commonly advertise plans from tens to a few hundred US dollars a month; a custom build costs more upfront but is tailored to your workflow and integrations. See our pricing page for current starting points." },
       { q: "Will callers know they're speaking to AI?", a: "We recommend telling callers they are speaking with an AI assistant. In some places disclosure and call-recording consent are legal requirements, so we configure this for your location." },

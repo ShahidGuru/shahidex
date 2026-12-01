@@ -83,6 +83,25 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="grid gap-5 lg:grid-cols-2">{s.workflows.map((w) => <WorkflowDiagram key={w.title} workflow={w} />)}</div>
       </Section>
 
+      {s.fit && (
+        <Section eyebrow="Is it right for you?" title={`Who ${s.title.replace(/ Services$/, "")} suits — and what to expect`}>
+          <div className="grid gap-5 md:grid-cols-3">
+            {([
+              ["A good fit if you are…", s.fit.suitableFor, "text-sky"],
+              ["What we need to start", s.fit.requirements, "text-cyan"],
+              ["Honest limitations", s.fit.limitations, "text-amber-300"],
+            ] as const).map(([h, items, tone]) => (
+              <div key={h} className="rounded-2xl border border-line bg-navy-800/50 p-6">
+                <h3 className={`font-semibold ${tone}`}>{h}</h3>
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+                  {items.map((it) => <li key={it} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-current opacity-60" />{it}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
       {servicePricing[s.slug] && (
         <section id="pricing" className="scroll-mt-24">
           <Section eyebrow="Pricing" title={`${s.title} packages`}>

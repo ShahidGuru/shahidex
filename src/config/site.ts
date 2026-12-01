@@ -34,6 +34,20 @@ export const site = {
     { label: "YouTube", href: "" },
     { label: "X", href: "" },
   ],
+  /** Public, verifiable founder details (from his own public profiles). */
+  founder: {
+    name: "Shahid Iqbal",
+    role: "Founder",
+    profiles: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/shahid-iqbal-freelancer" },
+      { label: "Contra", href: "https://contra.com/shahid_expert" },
+    ],
+  },
+  /** What Shahidex works on — used in Organization schema (knowsAbout) and the About page. */
+  expertise: [
+    "AI automation", "AI chatbot development", "AI agents", "AI receptionists", "CRM automation", "CRM integration",
+    "Workflow automation", "Business process automation", "API integrations", "Website development", "SEO", "Shopify store development",
+  ],
   markets: ["United States", "United Kingdom", "Canada", "Australia", "Germany", "France", "Worldwide"],
 } as const;
 

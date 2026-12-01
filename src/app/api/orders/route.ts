@@ -1,3 +1,4 @@
+import { sourceLabel } from "@/lib/ai-referral";
 import { NextResponse } from "next/server";
 import { isBotRequest } from "@/lib/security/bot";
 import { orderSchema } from "@/lib/validation";
@@ -54,6 +55,7 @@ export async function POST(req: Request) {
   const rows: [string, string | undefined | null][] = [
     ["Order", ref], ["Service", svc.title], ["Package", `${pkg.name} — ${price}`], ["Name", o.full_name], ["Email", o.email],
     ["WhatsApp", o.whatsapp], ["Company", o.company], ["Country", o.country], ["Notes", o.notes], ["Page", o.landing_page],
+    ["Found us via", sourceLabel(o.attribution?.referrer, o.attribution?.utm_source)],
   ];
   const whatsappText = `🛒 New order ${ref}\n${svc.title} — ${pkg.name} (${price})\n${o.full_name} · ${o.email}${o.whatsapp ? ` · ${o.whatsapp}` : ""}${o.country ? `\nCountry: ${o.country}` : ""}${o.notes ? `\nNotes: ${o.notes}` : ""}`;
 

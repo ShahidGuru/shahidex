@@ -26,20 +26,34 @@ export function pageMetadata({
 export const organizationSchema = () => ({
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": absoluteUrl("/#organization"),
   name: site.name,
   url: site.url,
   logo: absoluteUrl(site.logo.mark),
   slogan: site.tagline,
+  description: site.description,
   email: site.contact.email,
   areaServed: site.markets,
+  knowsAbout: site.expertise,
+  founder: {
+    "@type": "Person",
+    name: site.founder.name,
+    jobTitle: site.founder.role,
+    sameAs: site.founder.profiles.map((p) => p.href),
+  },
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "sales", email: site.contact.email, availableLanguage: ["English"] },
+  ],
   sameAs: site.socials.filter((s) => s.href).map((s) => s.href),
 });
 
 export const websiteSchema = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": absoluteUrl("/#website"),
   name: site.name,
   url: site.url,
+  publisher: { "@id": absoluteUrl("/#organization") },
 });
 
 export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({

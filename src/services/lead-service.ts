@@ -1,3 +1,4 @@
+import { sourceLabel } from "@/lib/ai-referral";
 import "server-only";
 import { createHash } from "node:crypto";
 import { rpc, supabaseConfigured } from "@/lib/supabase/server";
@@ -101,6 +102,7 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
         ["Preferred contact", input.preferred_contact], ["Company", input.company], ["Website", input.website], ["Country", input.country],
         ["Industry", input.industry], ["Team size", input.company_size], ["Services", services], ["Budget", input.budget_range],
         ["Timeline", input.timeline], ["Tools", input.current_tools], ["Message", input.project_description], ["Landing page", input.first_landing_page ?? input.landing_page],
+        ["Found us via", sourceLabel(input.referrer, input.utm_source)],
       ];
       await notifyOwnerAndCustomer({
         subject: `New enquiry: ${input.full_name}${services ? ` — ${services}` : ""}`,

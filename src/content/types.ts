@@ -29,6 +29,8 @@ export type Service = {
   /** Direct 40–80 word answer shown near the top (AEO). */
   answer?: FAQ;
   pillar: "automation" | "chatbots" | "crm" | "web";
+  /** "Is it right for you?" — who it suits, what we need to start, honest limits. */
+  fit?: { suitableFor: string[]; requirements: string[]; limitations: string[] };
 };
 
 export type Insight = { stat: string; source: string; url: string };
