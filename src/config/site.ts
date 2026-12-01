@@ -41,6 +41,9 @@ export const site = {
     profiles: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/shahid-iqbal-freelancer" },
       { label: "Contra", href: "https://contra.com/shahid_expert" },
+      { label: "Upwork", href: "https://www.upwork.com/freelancers/~01c5819082961915a8" },
+      { label: "PeoplePerHour", href: "https://www.peopleperhour.com/freelancer/writing-translation/shahid-iqbal-ai-automation-business-systems-zzqaanjj" },
+      { label: "Guru", href: "https://www.guru.com/freelancers/shahid-solutions" },
     ],
   },
   /** What Shahidex works on — used in Organization schema (knowsAbout) and the About page. */

@@ -12,7 +12,7 @@ Use these facts **exactly** everywhere (website, profiles, directories). Update 
 | Services | AI automation, AI chatbot development, AI agents, AI receptionists, CRM automation, CRM integration, workflow automation, business process automation, API integrations, website development, SEO, Shopify store development | `services.ts` |
 | Markets | Worldwide; focus US, UK, Canada, Australia, Germany, France — served remotely, **no local offices** | site.ts |
 | Contact | hello@shahidex.com · WhatsApp +92 302 1855995 · contact form | site.ts |
-| Founder | Shahid Iqbal — Founder · LinkedIn: linkedin.com/in/shahid-iqbal-freelancer · Contra: contra.com/shahid_expert | Public profiles (checked 2026-12-02) |
+| Founder | Shahid Iqbal — Founder · LinkedIn: linkedin.com/in/shahid-iqbal-freelancer · Contra: contra.com/shahid_expert · Upwork: upwork.com/freelancers/~01c5819082961915a8 · PeoplePerHour: peopleperhour.com/freelancer/…zzqaanjj · Guru: guru.com/freelancers/shahid-solutions | Provided by the owner 2026-12-02 |
 | Logo | `/brand/logo-mark.png`, `/brand/shahidex-logo-full.png` | public/brand |
 
 ## Rules
