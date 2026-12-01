@@ -473,6 +473,140 @@ export const services: Service[] = [
       { q: "Can you migrate our data into a new CRM?", a: "Yes. We export, clean, de-duplicate and map your data, run a test import and only then migrate fully." },
     ],
   },
+  {
+    slug: "website-development",
+    title: "Website Development",
+    short: "Fast, search-ready business websites in Next.js or WordPress — built to turn visitors into enquiries.",
+    icon: "code",
+    pillar: "web",
+    headline: "Website Development for Small and Medium Businesses",
+    seoTitle: "Website Development Services",
+    metaDescription:
+      "Business website development in Next.js or WordPress: fast, mobile-first, SEO-ready sites with lead forms, booking and CRM integration built in.",
+    answer: {
+      q: "What does a business website development service include?",
+      a: "A business website development service plans, designs and builds your site, then launches it on fast hosting. A good one also covers mobile-friendly layouts, on-page SEO foundations, accessibility, analytics, contact or booking forms, and integration with the tools you use — such as your CRM — so every enquiry is captured and followed up.",
+    },
+    problem:
+      "Your website looks dated, loads slowly on phones or doesn't produce enquiries. Forms land in an inbox nobody watches, and you can't see which pages or campaigns bring in customers.",
+    explanation:
+      "We build websites as lead-generation systems, not brochures. Each site is designed around your services and customers, built for speed and search, and connected to your CRM, booking and chat tools so enquiries are captured, routed and followed up automatically.",
+    features: [
+      "Strategy, sitemap and conversion-focused page structure",
+      "Custom design in your brand, mobile-first",
+      "Next.js or WordPress build, depending on who will edit it",
+      "Technical SEO foundations, schema and fast Core Web Vitals",
+      "Lead forms, booking and live/AI chat connected to your CRM",
+      "Analytics, conversion tracking and cookie consent",
+    ],
+    benefits: [
+      { title: "More enquiries", text: "Clear calls to action and fast pages turn more visitors into leads." },
+      { title: "Found in search", text: "Built on clean, crawlable HTML with SEO foundations from day one." },
+      { title: "No lost leads", text: "Every form submission goes straight into your CRM with its source." },
+      { title: "Easy to update", text: "A CMS your team can actually use, with training at handover." },
+    ],
+    workflows: [
+      { title: "From visitor to booked call", steps: ["Visitor lands from Google or an ad", "Reads a fast service page with clear proof and pricing", "Submits a form or books a call", "Lead is created in your CRM with its source", "Instant reply and follow-up start automatically"] },
+    ],
+    integrations: ["Next.js", "WordPress", "Vercel", "Google Analytics 4", "Google Search Console", "HubSpot", "GoHighLevel", "Calendly", "Cloudflare"],
+    industries: ["law-firms", "dental-practices", "home-services", "real-estate"],
+    solutions: ["automated-lead-follow-up", "appointment-booking-automation"],
+    faqs: [
+      { q: "How long does a website take to build?", a: "A focused small-business site usually takes a few weeks from approved content and design; larger sites take longer. We agree a timeline after the discovery call." },
+      { q: "Next.js or WordPress?", a: "WordPress suits teams who want to edit lots of pages themselves with familiar tools. Next.js suits sites where speed, security and custom functionality matter most. We'll recommend one based on who will maintain the site." },
+      { q: "Do you write the content?", a: "We can structure and write service-page content with you, or work from your copy. Either way, the content is reviewed by you before launch." },
+      { q: "Will I own the website?", a: "Yes. The code, content, domain and hosting accounts are yours." },
+    ],
+  },
+  {
+    slug: "seo-services",
+    title: "SEO Services",
+    short: "Technical SEO, keyword research and helpful content that bring qualified search traffic — measured in enquiries.",
+    icon: "search",
+    pillar: "web",
+    headline: "SEO Services for Service Businesses",
+    seoTitle: "SEO Services for Small Businesses",
+    metaDescription:
+      "SEO services for small businesses: technical audits, keyword research, on-page optimisation, helpful content and local SEO — reported in leads, not vanity metrics.",
+    answer: {
+      q: "What do SEO services include?",
+      a: "SEO services improve how easily search engines can find, understand and rank your website for the searches your customers make. They typically include a technical audit, keyword and competitor research, on-page optimisation, content planning and writing, local SEO such as your Google Business Profile, and regular reporting from tools like Google Search Console.",
+    },
+    problem:
+      "Your website gets little traffic from Google, ranks for the wrong searches or loses visitors to competitors. Past SEO work produced reports full of rankings but very few enquiries.",
+    explanation:
+      "We start from the searches your best customers actually make, fix the technical issues holding your site back, then build helpful, original content around your services. Everything is measured in Search Console impressions, clicks and — most importantly — enquiries attributed to organic search.",
+    features: [
+      "Technical SEO audit and fixes (crawlability, speed, indexing, schema)",
+      "Keyword and competitor research with search-intent mapping",
+      "On-page optimisation of titles, headings and internal links",
+      "Content strategy and human-reviewed articles",
+      "Local SEO and Google Business Profile optimisation",
+      "Monthly reporting from Search Console and analytics",
+    ],
+    benefits: [
+      { title: "Qualified traffic", text: "Target searches that signal real buying intent, not just volume." },
+      { title: "Compounding results", text: "Good content keeps attracting visitors long after it's published." },
+      { title: "Transparent reporting", text: "Measured data only — no invented rankings or guarantees." },
+      { title: "Ready for AI search", text: "Clear, well-structured answers that AI search features can understand." },
+    ],
+    workflows: [
+      { title: "Monthly SEO cycle", steps: ["Review Search Console queries and pages", "Fix technical issues found in the crawl", "Publish or refresh priority content", "Strengthen internal links to service pages", "Report clicks, enquiries and next actions"] },
+    ],
+    integrations: ["Google Search Console", "Google Analytics 4", "Bing Webmaster Tools", "Google Business Profile", "Microsoft Clarity", "Schema.org"],
+    industries: ["law-firms", "dental-practices", "home-services", "med-spas"],
+    solutions: ["automated-lead-follow-up", "lead-qualification"],
+    faqs: [
+      { q: "How long does SEO take to work?", a: "Technical fixes can show effects within weeks, but meaningful growth from new content usually takes several months and depends on competition. Anyone who promises fast first-page rankings is guessing." },
+      { q: "Do you guarantee rankings?", a: "No. Nobody can guarantee rankings or AI-search citations. We commit to the work, transparent reporting and measurable improvements in the things we control." },
+      { q: "Do you use AI to write content?", a: "We may use AI to assist research and drafting, but every article is fact-checked, edited and approved by a person before publication, in line with Google's guidance." },
+      { q: "Do you do local SEO?", a: "Yes — Google Business Profile optimisation, consistent business listings and location-relevant service pages where you genuinely serve that area." },
+    ],
+  },
+  {
+    slug: "shopify-store-development",
+    title: "Shopify Store Development",
+    short: "Shopify stores built to sell — design, set-up, apps, automation and order workflows done properly.",
+    icon: "cart",
+    pillar: "web",
+    headline: "Shopify Store Development and Automation",
+    seoTitle: "Shopify Store Development Services",
+    metaDescription:
+      "Shopify store development: theme design, store set-up, product migration, apps, SEO and automated order, support and email workflows for growing brands.",
+    answer: {
+      q: "What does Shopify store development include?",
+      a: "Shopify store development covers setting up and customising a Shopify online store: choosing or designing a theme, configuring products, collections, payments, shipping and taxes, installing the right apps, migrating existing products or customers, and connecting the store to email, support and accounting tools so orders run smoothly.",
+    },
+    problem:
+      "Your store converts poorly, apps conflict and slow pages down, or your team handles orders, returns and \"where is my order?\" questions manually.",
+    explanation:
+      "We build and improve Shopify stores with a focus on conversion and operations. Alongside design and set-up, we automate the busy back office — order tagging, stock alerts, returns, review requests and customer support — so the store scales without extra admin.",
+    features: [
+      "Theme set-up or custom theme development",
+      "Product, collection and navigation structure",
+      "Payments, shipping, taxes and checkout configuration",
+      "Product and customer migration from other platforms",
+      "App selection and performance clean-up",
+      "Order, support and email automation (e.g. Shopify Flow, Klaviyo)",
+    ],
+    benefits: [
+      { title: "Higher conversion", text: "Clear product pages and a smooth path to checkout." },
+      { title: "Faster store", text: "Fewer unnecessary apps and optimised theme code." },
+      { title: "Less admin", text: "Routine order and support tasks handled automatically." },
+      { title: "Search-ready", text: "Clean URLs, structured data and indexable collections." },
+    ],
+    workflows: [
+      { title: "Order-status automation", steps: ["Customer asks 'where is my order?'", "Assistant verifies the order", "Live tracking is shared instantly", "Delivery problems are escalated to your team"] },
+    ],
+    integrations: ["Shopify", "Shopify Flow", "Klaviyo", "Gorgias", "Google Merchant Center", "Meta", "QuickBooks", "Xero"],
+    industries: ["ecommerce"],
+    solutions: ["customer-support-automation", "email-automation"],
+    faqs: [
+      { q: "Are you a Shopify Partner?", a: "Shahidex is an independent agency. We are not listed as an official Shopify Partner unless stated otherwise; we build and support stores on your own Shopify account." },
+      { q: "Can you migrate my store from WooCommerce or another platform?", a: "Yes. We plan the migration of products, customers and order history, set up URL redirects to protect search traffic, and test before switching." },
+      { q: "Which Shopify plan do I need?", a: "It depends on your sales volume and features. We'll review Shopify's current plan comparison with you before you choose." },
+    ],
+  },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);

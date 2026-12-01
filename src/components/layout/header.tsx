@@ -15,28 +15,68 @@ import { solutions } from "@/content/solutions";
 import type { IconKey } from "@/content/types";
 
 type MenuItem = { href: string; label: string; icon?: IconKey; text?: string };
-type NavEntry = { label: string; href: string; items?: MenuItem[] };
+type MenuGroup = { title?: string; items: MenuItem[] };
+type NavEntry = { label: string; href: string; groups?: MenuGroup[]; cols?: string; width?: string; extra?: MenuItem };
+
+const svc = (pillar: string) =>
+  services.filter((s) => s.pillar === pillar).map((s) => ({ href: `/services/${s.slug}`, label: s.title, icon: s.icon as IconKey, text: s.short }));
 
 const nav: NavEntry[] = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services", items: [...services.map((s) => ({ href: `/services/${s.slug}`, label: s.title, icon: s.icon as IconKey, text: s.short })), { href: "/integrations", label: "Platforms & Integrations", icon: "plug" as IconKey, text: "n8n, Zapier, Make, OpenAI, HubSpot, GoHighLevel and more." }] },
-  { label: "Industries", href: "/industries", items: industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })) },
-  { label: "Solutions", href: "/solutions", items: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name, icon: s.icon, text: s.short })) },
+  {
+    label: "Services",
+    href: "/services",
+    cols: "grid-cols-4",
+    width: "w-[1060px]",
+    groups: [
+      { title: "AI Automation", items: svc("automation") },
+      { title: "AI Chatbots & Agents", items: svc("chatbots") },
+      { title: "CRM & Sales", items: svc("crm") },
+      { title: "Websites & Growth", items: svc("web") },
+    ],
+    extra: { href: "/integrations", label: "Platforms & Integrations", icon: "plug", text: "n8n, Zapier, Make, OpenAI, HubSpot, GoHighLevel and more" },
+  },
+  { label: "Industries", href: "/industries", cols: "grid-cols-2", width: "w-[560px]", groups: [{ items: industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })) }] },
+  { label: "Solutions", href: "/solutions", cols: "grid-cols-2", width: "w-[680px]", groups: [{ items: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name, icon: s.icon, text: s.short })) }] },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   {
     label: "About",
     href: "/about",
-    items: [
-      { href: "/about", label: "About Shahidex", icon: "briefcase", text: "Who we are and how we work." },
-      { href: "/pricing", label: "Pricing", icon: "crm", text: "Clear starting prices for every service." },
-      { href: "/portfolio", label: "Portfolio", icon: "plug", text: "Systems we've designed and built." },
-      { href: "/faq", label: "FAQ", icon: "headset", text: "Answers to common questions." },
-      { href: "/contact", label: "Contact", icon: "chat", text: "Talk to our team." },
+    cols: "grid-cols-1",
+    width: "w-[340px]",
+    groups: [
+      {
+        items: [
+          { href: "/about", label: "About Shahidex", icon: "briefcase", text: "Who we are and how we work" },
+          { href: "/pricing", label: "Pricing", icon: "crm", text: "Clear starting prices" },
+          { href: "/portfolio", label: "Portfolio", icon: "plug", text: "Systems we've built" },
+          { href: "/faq", label: "FAQ", icon: "headset", text: "Answers to common questions" },
+          { href: "/contact", label: "Contact", icon: "chat", text: "Talk to our team" },
+        ],
+      },
     ],
   },
 ];
+
+const allItems = (n: NavEntry) => [...(n.groups?.flatMap((g) => g.items) ?? []), ...(n.extra ? [n.extra] : [])];
+
+function MenuLink({ it, onClick }: { it: MenuItem; onClick?: () => void }) {
+  return (
+    <Link href={it.href} onClick={onClick} className="group flex min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-white/[0.06]">
+      {it.icon && (
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-electric/15 text-sky transition-colors group-hover:bg-electric group-hover:text-white">
+          <Icon name={it.icon} className="size-4" />
+        </span>
+      )}
+      <span className="min-w-0">
+        <span className="block truncate text-[13px] font-semibold leading-tight text-ink">{it.label}</span>
+        {it.text && <span className="mt-0.5 block truncate text-[11.5px] leading-snug text-muted">{it.text}</span>}
+      </span>
+    </Link>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -71,51 +111,56 @@ export function Header() {
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:px-8">
         <Logo />
 
-        <nav aria-label="Main" className="hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1" onMouseLeave={() => setOpen(null)}>
+        <nav aria-label="Main" className="relative hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1" onMouseLeave={() => setOpen(null)}>
           {nav.map((n) => (
-            <div key={n.label} className="relative" onMouseEnter={() => setOpen(n.items ? n.label : null)}>
+            <div key={n.label} onMouseEnter={() => setOpen(n.groups ? n.label : null)}>
               <Link
                 href={n.href}
-                aria-expanded={n.items ? open === n.label : undefined}
-                onFocus={() => setOpen(n.items ? n.label : null)}
+                aria-expanded={n.groups ? open === n.label : undefined}
+                onFocus={() => setOpen(n.groups ? n.label : null)}
                 className={`relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium 2xl:px-3.5 2xl:text-sm transition-colors ${isActive(n.href) ? "text-white" : "text-muted hover:text-ink"}`}
               >
                 {isActive(n.href) && (
                   <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-electric/90 shadow-[0_0_20px_-4px_rgba(40,123,255,0.9)]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
                 )}
                 {n.label}
-                {n.items && <ChevronDown className={`size-3.5 transition-transform ${open === n.label ? "rotate-180" : ""}`} aria-hidden />}
+                {n.groups && <ChevronDown className={`size-3.5 transition-transform ${open === n.label ? "rotate-180" : ""}`} aria-hidden />}
               </Link>
 
               <AnimatePresence>
-                {n.items && open === n.label && (
+                {n.groups && open === n.label && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.2 }}
-                    className={`absolute top-full z-50 mt-3 rounded-2xl ${n.label === "About" ? "right-0" : "left-1/2 -translate-x-1/2"} border border-line bg-navy-800/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl ${n.label === "About" ? "w-[460px]" : n.items[0]?.text ? "w-[640px]" : "w-[440px]"}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 4 }}
+                    transition={{ duration: 0.18 }}
+                    className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 ${n.width} max-w-[calc(100vw-32px)]`}
                   >
-                    <div className={`grid gap-1 ${n.items[0]?.text ? "grid-cols-2" : "grid-cols-2"}`}>
-                      {n.items.map((it, i) => (
-                        <motion.div key={it.href} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.025 }}>
-                          <Link href={it.href} className="group flex gap-3 rounded-xl p-3 transition-colors hover:bg-navy-700">
-                            {it.icon && (
-                              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-electric/15 text-sky transition-colors group-hover:bg-electric group-hover:text-white">
-                                <Icon name={it.icon} className="size-4.5" />
-                              </span>
-                            )}
-                            <span>
-                              <span className="block text-sm font-semibold text-ink">{it.label}</span>
-                              {it.text && <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted">{it.text}</span>}
-                            </span>
-                          </Link>
-                        </motion.div>
-                      ))}
+                    <div className="flex max-h-[calc(100dvh-110px)] flex-col overflow-hidden rounded-2xl border border-line bg-[#0a1830] shadow-2xl shadow-black/60 ring-1 ring-white/5">
+                      <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5">
+                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{n.label}</span>
+                        <Link href={n.href} className="inline-flex items-center gap-1 rounded-full bg-electric/15 px-3 py-1 text-xs font-semibold text-sky transition-colors hover:bg-electric hover:text-white">
+                          View all {n.label.toLowerCase()} →
+                        </Link>
+                      </div>
+                      <div className={`grid gap-x-3 gap-y-1 overflow-y-auto overscroll-contain p-3 ${n.cols}`}>
+                        {n.groups.map((g, gi) =>
+                          g.title ? (
+                            <div key={gi} className="min-w-0">
+                              <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-sky/80">{g.title}</p>
+                              <div className="grid grid-cols-[minmax(0,1fr)] gap-0.5">{g.items.map((it) => <MenuLink key={it.href} it={it} />)}</div>
+                            </div>
+                          ) : (
+                            g.items.map((it) => <MenuLink key={it.href} it={it} />)
+                          ),
+                        )}
+                      </div>
+                      {n.extra && (
+                        <div className="border-t border-line p-2">
+                          <MenuLink it={n.extra} />
+                        </div>
+                      )}
                     </div>
-                    <Link href={n.href} className="mt-2 block rounded-xl border-t border-line px-3 pt-3 text-xs font-semibold text-sky hover:text-ink">
-                      View all {n.label.toLowerCase()} →
-                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -154,7 +199,7 @@ export function Header() {
             <nav aria-label="Mobile" className="container-x flex flex-col gap-1 py-6">
               {nav.map((n, i) => (
                 <motion.div key={n.label} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
-                  {n.items ? (
+                  {n.groups ? (
                     <>
                       <button
                         className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-lg font-semibold text-ink hover:bg-navy-800"
@@ -169,7 +214,7 @@ export function Header() {
                           <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
                             <div className="grid gap-1 pb-2 pl-4">
                               <Link href={n.href} className="rounded-lg px-4 py-2.5 text-sm font-semibold text-sky">All {n.label.toLowerCase()}</Link>
-                              {n.items.map((it) => (
+                              {allItems(n).map((it) => (
                                 <Link key={it.href} href={it.href} className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-muted hover:bg-navy-800 hover:text-ink">
                                   {it.icon && <Icon name={it.icon} className="size-4 text-sky" />}
                                   {it.label}

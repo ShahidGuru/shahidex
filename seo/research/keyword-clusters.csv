@@ -56,6 +56,9 @@ ai agent development,Transactional,/services/ai-agent-development,ai agent devel
 ai sales agent,Commercial,/blog/ai-agents-sales-lead-qualification,ai sdr; ai sales assistant; ai agent for lead qualification,Only this URL may target this group
 ai customer service agent,Commercial,/blog/build-ai-customer-support-agent,ai support agent; ai customer support agent; ai helpdesk agent,Only this URL may target this group
 custom ai assistant development,Transactional,/services/ai-agent-development,custom ai assistant; ai business assistant; internal ai assistant,Only this URL may target this group
+website development services,Transactional,/services/website-development,small business website development; business website design; next.js website development; wordpress website development; website developer for small business,Only this URL may target this group
+seo services,Transactional,/services/seo-services,seo services for small business; local seo services; technical seo audit; seo agency; seo consultant,Only this URL may target this group
+shopify store development,Transactional,/services/shopify-store-development,shopify developer; shopify store setup; shopify expert; shopify migration; shopify automation,Only this URL may target this group
 document processing automation,Commercial,/solutions/document-processing,ai document processing; intelligent document processing; automate data extraction from pdf; ocr automation,Only this URL may target this group
 invoice processing automation,Commercial,/solutions/invoice-processing,automate invoice processing; ai invoice processing; accounts payable automation small business; payment reminder automation,Only this URL may target this group
 crm data synchronisation,Informational,/solutions/crm-data-synchronisation,crm data sync; two way sync crm; sync crm with accounting software,Only this URL may target this group

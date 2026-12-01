@@ -27,7 +27,7 @@ export const industries: Industry[] = [
       { title: "Recall & reminder sequence", steps: ["Patient becomes due for a hygiene visit", "Consented reminder sent by text and email", "Patient picks a time from a booking link", "Unbooked patients get a second, polite nudge"] },
     ],
     integrations: ["Practice-management software (via API or partners)", "Google Business Profile", "Twilio SMS", "GoHighLevel", "Google Calendar"],
-    services: ["ai-receptionist", "ai-chatbot-development", "crm-automation", "api-integration"],
+    services: ["ai-receptionist", "ai-chatbot-development", "crm-automation", "api-integration", "seo-services"],
     solutions: ["appointment-booking-automation", "customer-support-automation"],
     faqs: [
       { q: "Can the AI handle patient health information?", a: "We design flows to collect only what's needed to book, avoid detailed clinical information in chat or voice, and use providers that support the compliance requirements in your country (for example HIPAA in the US). Your compliance advisor should confirm the setup." },
@@ -56,7 +56,7 @@ export const industries: Industry[] = [
       { title: "Consultation follow-up", steps: ["Consultation completed", "Engagement letter and next steps sent automatically", "Reminder if the agreement isn't signed", "Sequence stops when the client signs or declines"] },
     ],
     integrations: ["Clio / MyCase / Lawmatics (where API access allows)", "E-signature tools", "Calendly", "HubSpot", "n8n"],
-    services: ["ai-receptionist", "ai-chatbot-development", "business-process-automation", "crm-integration"],
+    services: ["ai-receptionist", "ai-chatbot-development", "business-process-automation", "crm-integration", "seo-services"],
     solutions: ["lead-qualification", "customer-onboarding"],
     faqs: [
       { q: "Does the AI give legal advice?", a: "No. It explains your services and collects intake details using questions you approve, and it tells prospects that an attorney will review their matter. It never provides legal advice." },
@@ -114,7 +114,7 @@ export const industries: Industry[] = [
       { title: "Estimate follow-up", steps: ["Estimate sent from your job software", "Follow-up task on day 2", "Approved reminder message on day 5", "Stops automatically when the customer accepts or declines"] },
     ],
     integrations: ["ServiceTitan / Jobber / Housecall Pro (via API or Zapier)", "GoHighLevel", "Google Calendar", "Twilio SMS", "n8n"],
-    services: ["ai-receptionist", "ai-automation", "crm-automation"],
+    services: ["ai-receptionist", "ai-automation", "crm-automation", "seo-services", "website-development"],
     solutions: ["automated-lead-follow-up", "appointment-booking-automation"],
     faqs: [
       { q: "Will the AI give technical advice?", a: "Only approved safety guidance you provide — for example, how to shut off the water main. It won't diagnose problems or quote prices you haven't approved." },
@@ -143,7 +143,7 @@ export const industries: Industry[] = [
       { title: "Rebooking & retention", steps: ["Treatment completed", "Aftercare information sent", "Rebooking reminder at the right interval", "Consented offer for complementary treatments"] },
     ],
     integrations: ["Boulevard / Zenoti / Vagaro (where supported)", "Meta lead forms", "Instagram messaging (where available)", "GoHighLevel", "Twilio SMS"],
-    services: ["ai-chatbot-development", "crm-automation"],
+    services: ["ai-chatbot-development", "crm-automation", "seo-services"],
     solutions: ["appointment-booking-automation", "automated-lead-follow-up", "customer-support-automation"],
     faqs: [
       { q: "Can the assistant recommend treatments?", a: "It shares approved, general information about your treatments and books consultations. Clinical suitability is always decided by your practitioners." },
@@ -288,7 +288,7 @@ export const industries: Industry[] = [
       { title: "Returns workflow", steps: ["Customer submits a return request", "Eligibility is checked against your policy", "Label and instructions are sent", "Refund is queued for staff approval on receipt"] },
     ],
     integrations: ["Shopify", "WooCommerce", "Gorgias", "Zendesk", "Klaviyo", "QuickBooks", "Xero", "OpenAI API", "n8n"],
-    services: ["ai-chatbot-development", "workflow-automation", "api-integration"],
+    services: ["ai-chatbot-development", "workflow-automation", "api-integration", "shopify-store-development", "seo-services"],
     solutions: ["customer-support-automation", "email-automation", "invoice-processing"],
     faqs: [
       { q: "Can the chatbot issue refunds?", a: "We recommend the assistant prepares refunds for staff approval rather than issuing them itself. Sensitive actions should always have a human check." },

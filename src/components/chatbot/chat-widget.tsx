@@ -275,6 +275,8 @@ function ChatLeadForm({ transcript }: { transcript: Msg[] }) {
           full_name: f.get("name"),
           email: f.get("email"),
           company: f.get("company") || "",
+          whatsapp: String(f.get("whatsapp") || "").trim(),
+          preferred_contact: String(f.get("whatsapp") || "").trim() ? "whatsapp" : "email",
           project_description: `Chatbot conversation:\n${summary}`,
           source: "chatbot",
           landing_page: window.location.pathname,
@@ -284,7 +286,7 @@ function ChatLeadForm({ transcript }: { transcript: Msg[] }) {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.code === "not_configured" ? `Online submissions aren't connected yet — please email ${data.fallbackEmail}.` : data.error);
+      if (!res.ok) throw new Error(data.code === "not_configured" ? `Online submissions aren't connected yet — please email ${data.fallbackEmail}.` : data.fields?.whatsapp?.[0] ?? data.error);
       setState("done");
     } catch (err) {
       setMsg(err instanceof Error ? err.message : "Something went wrong.");
@@ -306,6 +308,7 @@ function ChatLeadForm({ transcript }: { transcript: Msg[] }) {
       <input name="name" required minLength={2} placeholder="Your name" aria-label="Your name" className="h-10 w-full rounded-lg border border-line bg-navy-800 px-3 text-sm focus:border-sky focus:outline-none" />
       <input name="email" type="email" required placeholder="Business email" aria-label="Business email" className="h-10 w-full rounded-lg border border-line bg-navy-800 px-3 text-sm focus:border-sky focus:outline-none" />
       <input name="company" placeholder="Company (optional)" aria-label="Company" className="h-10 w-full rounded-lg border border-line bg-navy-800 px-3 text-sm focus:border-sky focus:outline-none" />
+      <input name="whatsapp" type="tel" placeholder="WhatsApp with country code (optional)" aria-label="WhatsApp number" className="h-10 w-full rounded-lg border border-line bg-navy-800 px-3 text-sm focus:border-sky focus:outline-none" />
       <input name="hp" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <label className="flex items-start gap-2 text-[11px] leading-snug text-muted">
         <input type="checkbox" name="consent" required className="mt-0.5 accent-electric" />

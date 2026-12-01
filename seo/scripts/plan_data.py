@@ -17,6 +17,9 @@ SERVICES = {
     "crm-integration": "CRM Integration",
     "business-process-automation": "Business Process Automation",
     "api-integration": "API & Webhook Integration",
+    "website-development": "Website Development",
+    "seo-services": "SEO Services",
+    "shopify-store-development": "Shopify Store Development",
 }
 SOLUTIONS = {
     "automated-lead-follow-up": "Automated Lead Follow-Up",
@@ -109,6 +112,10 @@ KEYWORDS = [
  ("ai sales agent", "Commercial", "/blog/ai-agents-sales-lead-qualification", "Guide", T_NM, 3, ["ai sdr", "ai sales assistant", "ai agent for lead qualification"]),
  ("ai customer service agent", "Commercial", "/blog/build-ai-customer-support-agent", "Guide", T_NM, 3, ["ai support agent", "ai customer support agent", "ai helpdesk agent"]),
  ("custom ai assistant development", "Transactional", "/services/ai-agent-development", "Service page", T_NM, 2, ["custom ai assistant", "ai business assistant", "internal ai assistant"]),
+ # H. Websites, SEO & e-commerce (added 2026-12-01)
+ ("website development services", "Transactional", "/services/website-development", "Service page", T_NM, 3, ["small business website development", "business website design", "next.js website development", "wordpress website development", "website developer for small business"]),
+ ("seo services", "Transactional", "/services/seo-services", "Service page", T_NM, 3, ["seo services for small business", "local seo services", "technical seo audit", "seo agency", "seo consultant"]),
+ ("shopify store development", "Transactional", "/services/shopify-store-development", "Service page", T_NM, 3, ["shopify developer", "shopify store setup", "shopify expert", "shopify migration", "shopify automation"]),
  # Back-office solutions
  ("document processing automation", "Commercial", "/solutions/document-processing", "Solution page", T_NM, 3, ["ai document processing", "intelligent document processing", "automate data extraction from pdf", "ocr automation"]),
  ("invoice processing automation", "Commercial", "/solutions/invoice-processing", "Solution page", T_NM, 3, ["automate invoice processing", "ai invoice processing", "accounts payable automation small business", "payment reminder automation"]),

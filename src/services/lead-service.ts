@@ -68,6 +68,11 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
           utm_content: input.utm_content ?? null,
           conversion_page: input.landing_page ?? null,
           current_tools: input.current_tools || null,
+          whatsapp: input.whatsapp || null,
+          preferred_contact: input.preferred_contact ?? null,
+          company_size: input.company_size || null,
+          timeline: input.timeline || null,
+          services_needed: input.services_needed?.length ? input.services_needed : null,
         },
       }).catch(() => undefined);
     }

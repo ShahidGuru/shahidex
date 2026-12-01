@@ -2,7 +2,8 @@ export type IconKey =
   | "bot" | "chat" | "agent" | "crm" | "ghl" | "hubspot" | "process" | "plug"
   | "home" | "wrench" | "thermo" | "roof" | "bolt" | "scissors" | "spa" | "briefcase"
   | "phone" | "calendar" | "filter" | "repeat" | "headset" | "clipboard"
-  | "tooth" | "law" | "building" | "sparkle" | "car" | "shield";
+  | "tooth" | "law" | "building" | "sparkle" | "car" | "shield"
+  | "code" | "search" | "cart";
 
 export type FAQ = { q: string; a: string };
 
@@ -27,7 +28,7 @@ export type Service = {
   faqs: FAQ[];
   /** Direct 40–80 word answer shown near the top (AEO). */
   answer?: FAQ;
-  pillar: "automation" | "chatbots" | "crm";
+  pillar: "automation" | "chatbots" | "crm" | "web";
 };
 
 export type Insight = { stat: string; source: string; url: string };

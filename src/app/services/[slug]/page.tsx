@@ -28,7 +28,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const s = getService((await params).slug);
   if (!s) notFound();
   const path = `/services/${s.slug}`;
-  const pillarCategory = { automation: "AI Business Automation", chatbots: "AI Chatbot Development", crm: "CRM Automation" }[s.pillar];
+  const pillarCategory = { automation: "AI Business Automation", chatbots: "AI Chatbot Development", crm: "CRM Automation", web: "Websites & SEO" }[s.pillar];
   const posts = publishedArticles().filter((p) => p.service === s.slug || (!p.service && p.category === pillarCategory)).slice(0, 6);
   const platformLinks = integrations
     .filter((x) => s.integrations.some((name) => name.toLowerCase().startsWith(x.name.toLowerCase().split(" ")[0].toLowerCase())))

@@ -1,8 +1,8 @@
 {
  "base": "http://localhost:3100",
- "crawled": 61,
- "sitemapUrls": 61,
- "ok": 61,
+ "crawled": 64,
+ "sitemapUrls": 64,
+ "ok": 64,
  "broken": [],
  "orphans": [],
  "duplicateTitles": {},
@@ -27,7 +27,7 @@
    "status": 200,
    "loc": null,
    "title": "AI Automation, Chatbot &amp; CRM Services | Shahidex",
-   "desc": "AI automation, workflow automation, AI chatbots, AI receptionists, AI agents, CRM automation and integration services for small and medium businesses.",
+   "desc": "AI automation, chatbots, AI receptionists, AI agents, CRM automation, website development, SEO and Shopify store development for small and medium businesses.",
    "canonical": "http://localhost:3000/services",
    "h1": 1,
    "ld": [
@@ -35,7 +35,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 472
+   "words": 530
   },
   "/industries": {
    "status": 200,
@@ -162,7 +162,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 706
+   "words": 860
   },
   "/contact": {
    "status": 200,
@@ -176,7 +176,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 288
+   "words": 260
   },
   "/book-a-call": {
    "status": 200,
@@ -190,7 +190,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 314
+   "words": 286
   },
   "/privacy-policy": {
    "status": 200,
@@ -369,6 +369,51 @@
    "inSitemap": true,
    "words": 876
   },
+  "/services/website-development": {
+   "status": 200,
+   "loc": null,
+   "title": "Website Development Services | Shahidex",
+   "desc": "Business website development in Next.js or WordPress: fast, mobile-first, SEO-ready sites with lead forms, booking and CRM integration built in.",
+   "canonical": "http://localhost:3000/services/website-development",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 780
+  },
+  "/services/seo-services": {
+   "status": 200,
+   "loc": null,
+   "title": "SEO Services for Small Businesses | Shahidex",
+   "desc": "SEO services for small businesses: technical audits, keyword research, on-page optimisation, helpful content and local SEO — reported in leads, not vanity…",
+   "canonical": "http://localhost:3000/services/seo-services",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 746
+  },
+  "/services/shopify-store-development": {
+   "status": 200,
+   "loc": null,
+   "title": "Shopify Store Development Services | Shahidex",
+   "desc": "Shopify store development: theme design, store set-up, product migration, apps, SEO and automated order, support and email workflows for growing brands.",
+   "canonical": "http://localhost:3000/services/shopify-store-development",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "Service,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 643
+  },
   "/industries/dental-practices": {
    "status": 200,
    "loc": null,
@@ -382,7 +427,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 558
+   "words": 576
   },
   "/industries/law-firms": {
    "status": 200,
@@ -397,7 +442,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 535
+   "words": 553
   },
   "/industries/real-estate": {
    "status": 200,
@@ -427,7 +472,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 529
+   "words": 564
   },
   "/industries/med-spas": {
    "status": 200,
@@ -442,7 +487,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 505
+   "words": 523
   },
   "/industries/auto-repair": {
    "status": 200,
@@ -517,7 +562,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 512
+   "words": 548
   },
   "/solutions/appointment-booking-automation": {
    "status": 200,

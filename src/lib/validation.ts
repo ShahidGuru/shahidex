@@ -2,14 +2,39 @@ import { z } from "zod";
 
 export const budgetRanges = ["Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 – $5,000", "$5,000+", "Not sure yet"] as const;
 export const countries = ["United States", "United Kingdom", "Canada", "Australia", "Ireland", "New Zealand", "Germany", "France", "Netherlands", "Switzerland", "Sweden", "Denmark", "Norway", "United Arab Emirates", "Singapore", "Other"] as const;
+const trimmed = (max: number) => z.string().trim().max(max);
+
+export const companySizes = ["Just me", "2–10", "11–50", "51–200", "200+"] as const;
+export const timelines = ["As soon as possible", "Within 1 month", "1–3 months", "3+ months", "Just exploring"] as const;
+export const contactMethods = ["email", "phone", "whatsapp"] as const;
+
+/** Normalise a phone/WhatsApp number to +E.164-style digits. Returns "" if empty, null if invalid. */
+export function normalisePhone(v: string | undefined | null): string | null {
+  const raw = (v ?? "").trim();
+  if (!raw) return "";
+  const digits = raw.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+  const withPlus = digits.startsWith("+") ? digits : digits.startsWith("00") ? `+${digits.slice(2)}` : `+${digits}`;
+  return /^\+[1-9]\d{6,14}$/.test(withPlus) ? withPlus : null;
+}
+
+const phoneField = trimmed(40)
+  .optional()
+  .or(z.literal(""))
+  .refine((v) => normalisePhone(v) !== null, "Please enter a valid number with country code, e.g. +44 7700 900123")
+  .transform((v) => normalisePhone(v) || undefined);
+
 export const leadSources = ["contact_form", "chatbot", "automation_audit", "discovery_booking"] as const;
 
-const trimmed = (max: number) => z.string().trim().max(max);
 
 export const leadSchema = z.object({
   full_name: trimmed(120).min(2, "Please enter your name"),
   email: z.string().trim().toLowerCase().email("Please enter a valid email").max(200),
-  phone: trimmed(40).optional().or(z.literal("")),
+  phone: phoneField,
+  whatsapp: phoneField,
+  preferred_contact: z.enum(contactMethods).optional(),
+  company_size: z.enum(companySizes).optional().or(z.literal("")),
+  timeline: z.enum(timelines).optional().or(z.literal("")),
+  services_needed: z.array(trimmed(120)).max(20).optional(),
   company: trimmed(160).optional().or(z.literal("")),
   website: trimmed(200)
     .optional()

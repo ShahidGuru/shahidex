@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Automation, Chatbot & CRM Services",
-  description: "AI automation, workflow automation, AI chatbots, AI receptionists, AI agents, CRM automation and integration services for small and medium businesses.",
+  description: "AI automation, chatbots, AI receptionists, AI agents, CRM automation, website development, SEO and Shopify store development for small and medium businesses.",
   path: "/services",
 });
 
@@ -15,6 +15,7 @@ const pillars = [
   { id: "automation", title: "AI Business Automation" },
   { id: "chatbots", title: "AI Chatbots & Agents" },
   { id: "crm", title: "CRM & Sales Automation" },
+  { id: "web", title: "Websites, SEO & E-commerce" },
 ] as const;
 
 export default function ServicesPage() {
@@ -25,7 +26,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         icon="bot"
         title={<>Services built around <span className="text-gradient">how you actually work</span></>}
-        text="Three core disciplines, nine focused services. Every engagement starts with understanding your process — not selling you a tool."
+        text="Four core disciplines, twelve focused services. Every engagement starts with understanding your process — not selling you a tool."
       />
       {pillars.map((p) => (
         <Section key={p.id} eyebrow="Pillar" title={p.title}>

@@ -48,17 +48,36 @@ await d.waitForTimeout(1500);
 ok("pricing: tab switch shows chatbot packages", await d.locator("text=Lead Generation").first().isVisible());
 await d.screenshot({ path: "test-results/d-pricing.png" });
 
-// Contact form validation
+// Contact form validation (3-step form)
+const SUBMIT = 'form:has(#hp-field) button[type="submit"]';
 await d.goto(B + "/contact", { waitUntil: "networkidle" });
-await d.click('button[type="submit"]');
+await d.click(SUBMIT);
 await d.waitForTimeout(400);
 ok("contact: empty submit shows errors", await d.locator("#full_name-err").isVisible());
 ok("contact: focus moved to first invalid field", await d.evaluate(() => document.activeElement?.id === "full_name"));
 await d.fill("#full_name", "Jane Tester");
 await d.fill("#email", "jane@acme.io");
+await d.selectOption("#country", "United Kingdom");
+await d.fill("#whatsapp", "12");
+await d.click(SUBMIT);
+await d.waitForTimeout(400);
+ok("contact: invalid WhatsApp number rejected", await d.locator("#whatsapp-err").isVisible());
+await d.fill("#whatsapp", "07700 900123");
+await d.click('label:has-text("WhatsApp") >> input[type=radio]', { force: true });
+await d.click(SUBMIT); // → step 2
+await d.waitForSelector("#company");
+ok("contact: step 2 reached", true);
+await d.click('button[aria-pressed]:has-text("HubSpot")');
+await d.click(SUBMIT); // → step 3
+await d.waitForSelector("#project_description");
+await d.click(SUBMIT);
+await d.waitForTimeout(300);
+ok("contact: step 3 requires a service", await d.locator("#services-err").isVisible());
+await d.click('button[aria-pressed]:has-text("SEO Services")');
+await d.fill("#project_description", "We want more enquiries from Google and faster follow-up.");
 await d.check("#consent");
 await d.waitForTimeout(2600); // pass the anti-bot timer
-await d.click('button[type="submit"]');
+await d.click(SUBMIT);
 await d.waitForSelector("text=Online submissions aren't connected yet", { timeout: 8000 });
 ok("contact: honest 'not connected' message when Supabase/n8n missing", true);
 await d.screenshot({ path: "test-results/d-contact.png", fullPage: true });
