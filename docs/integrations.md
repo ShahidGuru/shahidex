@@ -62,3 +62,11 @@ Contact-form enquiries trigger the same owner email + WhatsApp alerts.
 | *(none)* | Without Resend, owner alerts use FormSubmit — the first alert sends an **activation email**; click it once |
 | `CALLMEBOT_PHONE` | Owner WhatsApp digits (set: 923021855995) |
 | `CALLMEBOT_APIKEY` | From CallMeBot: save +34 644 66 32 62 in contacts, WhatsApp it "I allow callmebot to send me messages", it replies with your key |
+
+### Live configuration (2026-12-01)
+- Resend domain **shahidex.com** verified (us-east-1), sending + receiving. DNS records added in Vercel DNS.
+- `RESEND_API_KEY` (sending-only, restricted to shahidex.com), `EMAIL_FROM=Shahidex <orders@shahidex.com>`.
+- Inbound: any `@shahidex.com` address (e.g. hello@) → Resend webhook `/api/inbound-email` → forwarded to `NOTIFY_EMAIL_TO` with Reply-To = sender. Uses `RESEND_READ_KEY` + `RESEND_WEBHOOK_SECRET`.
+- Email verification codes are active on orders and contact forms (Resend configured).
+- Bot protection: Vercel BotID on all form/chat endpoints.
+- Contra: connected via Claude (MCP). A scheduled task creates Contra **invoice drafts** for new orders and emails the owner the links; the owner reviews and sends in Contra.
