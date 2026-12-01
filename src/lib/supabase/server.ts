@@ -20,14 +20,26 @@ export const supabaseConfigured = () => Boolean(url && key && rpcSecret);
 
 export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   if (!url || !key || !rpcSecret) throw new Error("Supabase is not configured");
-  const res = await fetch(`${url}/rest/v1/rpc/${fn}`, {
-    method: "POST",
-    cache: "no-store",
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ p_secret: rpcSecret, ...args }),
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!res.ok) throw new Error(`Supabase ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const text = await res.text();
-  return (text ? JSON.parse(text) : null) as T;
+  // PostgREST answers 503 (e.g. PGRST002 while its schema cache reloads) for
+  // brief periods; retry those a few times before giving up.
+  const delays = [400, 1200, 2500];
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+      method: "POST",
+      cache: "no-store",
+      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_secret: rpcSecret, ...args }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (res.ok) {
+      const text = await res.text();
+      return (text ? JSON.parse(text) : null) as T;
+    }
+    const body = (await res.text()).slice(0, 300);
+    if ((res.status === 503 || res.status === 502) && attempt < delays.length) {
+      await new Promise((r) => setTimeout(r, delays[attempt]));
+      continue;
+    }
+    throw new Error(`Supabase ${res.status}: ${body}`);
+  }
 }
