@@ -18,13 +18,18 @@ class OpenAIProvider implements AIProvider {
   }
   async reply(system: string, turns: ChatTurn[]) {
     this.client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY, timeout: 20_000, maxRetries: 1 });
+    const model = process.env.OPENAI_MODEL || "gpt-5-mini";
+    // Reasoning models (gpt-5*, o*) spend output tokens on hidden reasoning first; keep effort minimal for fast chat
+    // replies and leave enough budget for the visible answer.
+    const reasoning = /^(gpt-5|o\d)/.test(model);
     const res = await this.client.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-5-mini",
+      model,
       instructions: system,
       input: turns.map((t) => ({ role: t.role, content: t.content })),
-      max_output_tokens: Number(process.env.OPENAI_MAX_OUTPUT_TOKENS ?? 600),
+      max_output_tokens: Number(process.env.OPENAI_MAX_OUTPUT_TOKENS ?? (reasoning ? 2000 : 600)),
+      ...(reasoning ? { reasoning: { effort: "minimal" as const }, text: { verbosity: "low" as const } } : {}),
     });
-    return res.output_text.trim();
+    return (res.output_text ?? "").trim();
   }
 }
 

@@ -30,8 +30,9 @@ export async function POST(req: Request) {
     try {
       const raw = await provider.reply(systemPrompt(), turns);
       const showLeadForm = raw.includes(LEAD_TOKEN);
-      const reply = raw.replaceAll(LEAD_TOKEN, "").trim() || "Sorry, I didn't catch that. Could you rephrase?";
-      return NextResponse.json({ reply, showLeadForm, mode: "ai" });
+      const reply = raw.replaceAll(LEAD_TOKEN, "").trim();
+      if (reply) return NextResponse.json({ reply, showLeadForm, mode: "ai" });
+      console.error("[chat] provider returned empty output — using fallback");
     } catch (e) {
       console.error("[chat] provider error:", e instanceof Error ? e.message : "unknown");
       // fall through to deterministic fallback
