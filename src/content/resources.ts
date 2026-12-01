@@ -50,7 +50,7 @@ export const resourceTopics: ResourceTopic[] = [
     intro: "Answering every call, booking appointments by phone and choosing between AI and human receptionists.",
     service: { slug: "ai-receptionist", label: "AI Receptionist" },
     problems: ["Missed calls", "Manual appointment booking", "No-shows"],
-    articles: ["what-is-an-ai-receptionist", "ai-receptionist-for-small-business", "virtual-receptionist-vs-ai-receptionist"],
+    articles: ["what-is-an-ai-receptionist", "ai-receptionist-for-small-business", "automate-appointment-booking-with-ai", "virtual-receptionist-vs-ai-receptionist"],
   },
   {
     id: "crm-automation",

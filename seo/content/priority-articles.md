@@ -13,7 +13,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 29 | How Much Does Custom AI Chatbot Development Cost? | ai chatbot development cost | 2026-12-15 | ✅ Published 2026-12-02 (owner approved) |
 | 31 | What Is an AI Receptionist and How Does It Work? | what is an ai receptionist | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 32 | AI Receptionist for Small Businesses: Benefits, Costs and Use Cases | ai receptionist for small business | 2026-12-15 | ✅ Published 2026-12-02 (owner approved) |
-| 33 | How to Automate Appointment Booking With AI | automate appointment booking | 2026-12-15 | Brief approved — to draft |
+| 33 | How to Automate Appointment Booking With AI | automate appointment booking | 2026-12-15 | 📝 Drafted — Editorial Review (needs human approval) |
 | 35 | Virtual Receptionist vs AI Receptionist: Which Should You Choose? | virtual receptionist vs ai receptionist | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 41 | What Is CRM Automation? A Complete Guide for Businesses | what is crm automation | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 52 | Automated Lead Follow-Up: A Complete Business Guide | automated lead follow-up | 2026-12-22 | ✅ Published 2026-12-01 (owner approved) |
