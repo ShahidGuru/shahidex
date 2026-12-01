@@ -5,7 +5,7 @@ import { FinalCta } from "@/components/home/sections-b";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Portfolio",
+  title: "Portfolio — AI Automation & Chatbot Projects",
   description: "A selection of AI automation, chatbot and CRM systems we've built, including clearly labelled demonstration projects.",
   path: "/portfolio",
 });

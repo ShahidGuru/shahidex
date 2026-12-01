@@ -8,7 +8,7 @@ import { Reveal, SpotlightCard, Stagger, StaggerItem } from "@/components/ui/mot
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us — International AI Automation Agency",
   description: `${site.name} is an international AI automation agency helping growing service businesses worldwide — with a focus on the US, UK, Canada, Australia, Germany and France — work smarter.`,
   path: "/about",
 });

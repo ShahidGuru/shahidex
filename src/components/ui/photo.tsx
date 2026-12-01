@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { Icon } from "./icon";
 import type { IconKey } from "@/content/types";
+import { stockPhoto } from "@/content/stock-photos";
 
 /**
  * Renders /public{src} when the file exists (checked at build time),
@@ -15,6 +16,10 @@ export function Photo({
   const exists = existsSync(path.join(process.cwd(), "public", src));
   if (exists) {
     return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`object-cover ${className}`} />;
+  }
+  const stock = stockPhoto(src);
+  if (stock) {
+    return <Image src={`${stock.url}?auto=format&fit=crop&w=1600&q=70`} alt={alt || stock.alt} fill sizes={sizes} priority={priority} className={`object-cover ${className}`} />;
   }
   const [c1, c2] = palette[hash(src) % palette.length];
   return (
@@ -39,4 +44,4 @@ const palette: [string, string][] = [
 ];
 const hash = (s: string) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
 
-export const hasImage = (src: string) => existsSync(path.join(process.cwd(), "public", src));
+export const hasImage = (src: string) => existsSync(path.join(process.cwd(), "public", src)) || Boolean(stockPhoto(src));

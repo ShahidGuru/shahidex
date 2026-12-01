@@ -7,8 +7,8 @@ import { Reveal, SpotlightCard } from "@/components/ui/motion";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
-  description: `Tell us about your business and what you'd like to automate. ${site.name} replies within an hour.`,
+  title: "Contact Us — Get a Reply Within an Hour",
+  description: `Tell us what you'd like to automate — AI chatbots, CRM, workflows, websites, SEO or Shopify. ${site.name} replies within an hour by email or WhatsApp.`,
   path: "/contact",
 });
 

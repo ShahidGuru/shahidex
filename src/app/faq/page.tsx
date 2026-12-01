@@ -8,8 +8,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Frequently Asked Questions",
-  description: "Answers about AI automation, chatbots, CRM automation, pricing, timelines, support and integrations.",
+  title: "AI Automation FAQ — Pricing, Timelines & Support",
+  description: "Straight answers about AI automation, chatbots, AI receptionists, CRM automation, websites and SEO — pricing, timelines, support, data security and integrations.",
   path: "/faq",
 });
 

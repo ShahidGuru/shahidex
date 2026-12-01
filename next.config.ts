@@ -12,7 +12,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*", search: "?auto=format&fit=crop&w=1600&q=70" }],
+  },
   async redirects() {
     // Industries consolidated after research (Dec 2026).
     const toHome = ["plumbing", "hvac", "roofing", "electrical-contractors"];

@@ -5,7 +5,7 @@ import { FinalCta } from "@/components/home/sections-b";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Case Studies",
+  title: "AI Automation Case Studies & Demo Builds",
   description: "How we approach AI automation, chatbot and CRM projects — demonstration builds today, verified client case studies as they are approved.",
   path: "/case-studies",
 });
