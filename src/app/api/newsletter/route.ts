@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isBotRequest } from "@/lib/security/bot";
 import { z } from "zod";
 import { clientIp, rateLimit, sameOrigin } from "@/lib/security/rate-limit";
 import { rpc, supabaseConfigured } from "@/lib/supabase/server";
@@ -13,6 +14,7 @@ const schema = z.object({
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (await isBotRequest()) return NextResponse.json({ error: "Automated submissions are blocked. If you are a person, please message us on WhatsApp." }, { status: 403 });
   const rl = rateLimit(`nl:${clientIp(req)}`, 5, 10 * 60_000);
   if (!rl.ok) return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429 });
 

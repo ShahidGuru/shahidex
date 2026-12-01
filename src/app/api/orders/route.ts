@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isBotRequest } from "@/lib/security/bot";
 import { orderSchema } from "@/lib/validation";
 import { clientIp, rateLimit, sameOrigin } from "@/lib/security/rate-limit";
 import { rpc, supabaseConfigured } from "@/lib/supabase/server";
@@ -6,10 +7,12 @@ import { services } from "@/content/services";
 import { servicePricing, priceLabel } from "@/content/service-pricing";
 import { customerEmailHtml, notifyOwnerAndCustomer } from "@/lib/notify";
 import { sendAutomationEvent } from "@/lib/automation/n8n";
+import { checkChallenge, verificationEnabled } from "@/lib/verify";
 import { site } from "@/config/site";
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (await isBotRequest()) return NextResponse.json({ error: "Automated submissions are blocked. If you are a person, please message us on WhatsApp." }, { status: 403 });
   const rl = rateLimit(`order:${clientIp(req)}`, 5, 10 * 60_000);
   if (!rl.ok) return NextResponse.json({ error: "Too many submissions. Please try again later." }, { status: 429 });
 
@@ -23,6 +26,11 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Please check the highlighted fields.", fields: parsed.error.flatten().fieldErrors }, { status: 422 });
   const o = parsed.data;
   if (o.hp || (o.started_at && Date.now() - o.started_at < 2000)) return NextResponse.json({ ok: true, ref: "SHX-RECEIVED" });
+
+  if (verificationEnabled() && o.verify_token && !checkChallenge(o.email, o.verify_code, o.verify_token)) {
+    return NextResponse.json({ error: "That code is incorrect or has expired.", fields: { verify_code: ["That code is incorrect or has expired"] } }, { status: 422 });
+  }
+  if (verificationEnabled() && !o.verify_token) return NextResponse.json({ error: "Please verify your email first.", code: "verify_required" }, { status: 422 });
 
   // Price and package come from the server-side catalogue, never from the client.
   const svc = services.find((s) => s.slug === o.service_slug);

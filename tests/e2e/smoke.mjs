@@ -43,9 +43,13 @@ await d.screenshot({ path: "test-results/d-chat.png" });
 await d.click('button[aria-label="Minimise chat"]');
 
 // Pricing tabs
-await d.click('button[role="tab"]:has-text("AI Chatbots")');
+await d.click('button[role="tab"]:has-text("AI Chatbot Development")');
 await d.waitForTimeout(1500);
-ok("pricing: tab switch shows chatbot packages", await d.locator("text=Lead Generation").first().isVisible());
+ok("pricing: service switch shows chatbot packages", await d.locator('button:has-text("Order Lead Generation")').isVisible());
+await d.click('button:has-text("Order Lead Generation")');
+await d.waitForSelector("#o-full_name");
+ok("pricing: order dialog opens with package", await d.locator("#order-title").textContent().then((t) => t.includes("Lead Generation")));
+await d.click('button[aria-label="Close"]');
 await d.screenshot({ path: "test-results/d-pricing.png" });
 
 // Contact form validation (3-step form)

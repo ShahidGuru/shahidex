@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isBotRequest } from "@/lib/security/bot";
 import { chatSchema } from "@/lib/validation";
 import { clientIp, rateLimit, sameOrigin } from "@/lib/security/rate-limit";
 import { getProvider } from "@/lib/ai/provider";
@@ -9,6 +10,7 @@ const LEAD_TOKEN = "[[LEAD_FORM]]";
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (await isBotRequest()) return NextResponse.json({ error: "Automated submissions are blocked. If you are a person, please message us on WhatsApp." }, { status: 403 });
   const rl = rateLimit(`chat:${clientIp(req)}`, 20, 5 * 60_000);
   if (!rl.ok) return NextResponse.json({ error: "You're sending messages quickly — please wait a moment." }, { status: 429 });
 

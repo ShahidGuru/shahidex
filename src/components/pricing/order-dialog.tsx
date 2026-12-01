@@ -10,6 +10,7 @@ import { dialCodes, withDialCode } from "@/lib/dial-codes";
 import { getAttribution, track } from "@/lib/attribution";
 import { site } from "@/config/site";
 import { priceLabel, type ServicePackage } from "@/content/service-pricing";
+import { CodeField, useEmailVerification } from "@/components/forms/email-verification";
 
 export type OrderTarget = { serviceSlug: string; serviceTitle: string; pkg: ServicePackage };
 type Errors = Partial<Record<string, string>>;
@@ -44,6 +45,7 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
   const [waUrl, setWaUrl] = useState("");
   const started = useRef(0);
   const firstRef = useRef<HTMLInputElement>(null);
+  const verify = useEmailVerification();
 
   useEffect(() => {
     if (!target) return;
@@ -87,6 +89,13 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
       document.getElementById(`o-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
+    // Email verification (only when enabled on the server): first click sends a code, second click submits.
+    const step = await verify.ensure(v.email.trim());
+    if (step !== "ready") {
+      if (step === "error") { setMsg(verify.error || "Couldn't send the verification code."); setStatus("error"); }
+      else setStatus("idle");
+      return;
+    }
     // Open the WhatsApp tab synchronously (inside the click) so pop-up blockers allow it; we point it at wa.me after saving.
     const waWindow = sendWa ? window.open("about:blank", "_blank") : null;
     setStatus("sending");
@@ -108,10 +117,13 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
           attribution: Object.fromEntries(Object.entries(getAttribution()).filter(([, x]) => typeof x === "string")) as Record<string, string>,
           hp: v.hp,
           started_at: started.current || undefined,
+          ...verify.payload(),
         }),
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.fields?.verify_code) verify.setError(data.fields.verify_code[0]);
+        if (data.code === "verify_required") verify.reset();
         if (data.fields) setErrors(Object.fromEntries(Object.entries(data.fields as Record<string, string[]>).map(([k, m]) => [k, m[0]])));
         throw new Error(data.error || "Something went wrong.");
       }
@@ -213,6 +225,7 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
                   <span>I agree to be contacted about this order by email and WhatsApp, and accept the <Link href="/privacy-policy" className="text-sky underline">privacy policy</Link>. <span className="text-sky">*</span></span>
                 </label>
                 {err("consent")}
+                <CodeField v={verify} idPrefix="o-" />
               </div>
 
               {status === "error" && (
@@ -220,8 +233,8 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
                   <AlertCircle className="mt-0.5 size-4 shrink-0" /> {msg}
                 </div>
               )}
-              <Button type="submit" size="lg" disabled={status === "sending"} arrow={status !== "sending"} className="mt-6 w-full">
-                {status === "sending" ? <><LoaderCircle className="size-4 animate-spin" /> Sending…</> : "Submit order"}
+              <Button type="submit" size="lg" disabled={status === "sending" || verify.sending} arrow={status !== "sending" && !verify.sending} className="mt-6 w-full">
+                {status === "sending" || verify.sending ? <><LoaderCircle className="size-4 animate-spin" /> {verify.sending ? "Sending code…" : "Sending…"}</> : verify.awaitingCode ? "Verify & submit order" : "Submit order"}
               </Button>
               <p className="mt-3 text-center text-xs text-muted">One click: we receive your order by email{sendWa ? " and WhatsApp" : ""}. Reply within an hour.</p>
             </form>

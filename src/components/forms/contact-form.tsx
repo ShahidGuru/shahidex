@@ -10,6 +10,7 @@ import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { getAttribution, track } from "@/lib/attribution";
 import { dialCodes, withDialCode } from "@/lib/dial-codes";
+import { CodeField, useEmailVerification } from "./email-verification";
 
 type Errors = Partial<Record<string, string>>;
 type Method = "email" | "phone" | "whatsapp";
@@ -79,6 +80,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
   const [marketing, setMarketing] = useState(false);
   const started = useRef(0);
   const topRef = useRef<HTMLDivElement>(null);
+  const verify = useEmailVerification();
   useEffect(() => {
     started.current = Date.now();
   }, []);
@@ -134,6 +136,11 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
       document.getElementById(Object.keys(errs)[0])?.focus();
       return;
     }
+    const vstep = await verify.ensure(v.email.trim());
+    if (vstep !== "ready") {
+      if (vstep === "error") { setMessage(verify.error || "Couldn't send the verification code."); setStatus("error"); }
+      return;
+    }
     const utm = new URLSearchParams(window.location.search);
     const first = getAttribution();
     const currentTools = [...tools, ...(v.other_tools.trim() ? [v.other_tools.trim()] : [])].join(", ").slice(0, 500);
@@ -172,11 +179,14 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
           marketing_consent: marketing,
           hp: v.hp,
           started_at: started.current || undefined,
+          ...verify.payload(),
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        if (data.fields) {
+        if (data.fields?.verify_code) verify.setError(data.fields.verify_code[0]);
+        if (data.code === "verify_required") verify.reset();
+        if (data.fields && !data.fields.verify_code) {
           const fe = Object.fromEntries(Object.entries(data.fields as Record<string, string[]>).map(([k, m]) => [k, m[0]]));
           setErrors(fe);
           const firstStep = ["full_name", "email", "phone", "whatsapp", "country"].some((k) => k in fe) ? 0 : ["company", "website", "industry", "company_size"].some((k) => k in fe) ? 1 : 2;
@@ -374,6 +384,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
                   </span>
                 </label>
                 {errors.consent && <p id="consent-err" className="flex items-center gap-1 text-xs text-danger"><AlertCircle className="size-3.5" /> {errors.consent}</p>}
+                <CodeField v={verify} />
                 <label className="flex items-start gap-3 text-sm text-muted">
                   <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1 size-4 accent-electric" />
                   <span>Send me occasional automation tips and updates. You can unsubscribe any time.</span>
@@ -404,7 +415,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
           <span className="text-xs text-muted">Takes about a minute · we reply within an hour</span>
         )}
         <Button type="submit" size="lg" disabled={status === "sending"} arrow={status !== "sending"}>
-          {status === "sending" ? <><LoaderCircle className="size-4 animate-spin" /> Sending…</> : step < 2 ? "Continue" : "Send enquiry"}
+          {status === "sending" || verify.sending ? <><LoaderCircle className="size-4 animate-spin" /> {verify.sending ? "Sending code…" : "Sending…"}</> : step < 2 ? "Continue" : verify.awaitingCode ? "Verify & send enquiry" : "Send enquiry"}
         </Button>
       </div>
     </form>

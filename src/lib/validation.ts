@@ -56,6 +56,8 @@ export const leadSchema = z.object({
   referrer: trimmed(300).optional(),
   current_tools: trimmed(500).optional().or(z.literal("")),
   conversation_id: z.string().uuid().optional(),
+  verify_code: z.string().max(10).optional(),
+  verify_token: z.string().max(200).optional(),
   consent: z.literal(true, { message: "Please confirm you agree to be contacted" }),
   marketing_consent: z.boolean().optional(),
   // anti-spam
@@ -78,6 +80,8 @@ export const orderSchema = z.object({
   consent: z.literal(true, { message: "Please confirm you agree to be contacted" }),
   landing_page: trimmed(300).optional(),
   attribution: z.record(z.string(), z.string().max(500)).optional(),
+  verify_code: z.string().max(10).optional(),
+  verify_token: z.string().max(200).optional(),
   hp: z.string().max(500).optional(),
   started_at: z.number().optional(),
 });
