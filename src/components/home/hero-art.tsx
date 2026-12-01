@@ -7,7 +7,6 @@ import type { MouseEvent } from "react";
 import { HeroToasts } from "./hero-toasts";
 
 const HAND = { src: "/images/shahidex-ai-robot-hand.png", w: 1609, h: 941 };
-const EARTH = { src: "/images/earth-network.png", w: 1672, h: 941 };
 
 /* Geometry measured on the hand image (percent of its box). */
 const CUBE = { cx: 41.5, cy: 28, left: 26.5, top: 2, width: 30, height: 53 };
@@ -23,10 +22,6 @@ const tiles = [
   { Icon: Settings, x: 82, y: 26, d: 2.7 },
 ];
 
-/* Bright network nodes on the Earth image (percent of its box). */
-const nodes = [
-  [61, 52], [44.6, 63], [31, 58], [21.5, 58], [35, 82], [52.3, 68], [65.8, 84], [80, 68], [85.2, 60], [57.8, 46], [69.4, 49], [79.5, 55], [11.5, 88],
-];
 
 const TILE = 8.5; // tile size in % of hand-box width
 
@@ -35,8 +30,6 @@ export function HeroArt() {
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 45, damping: 16 });
   const sy = useSpring(my, { stiffness: 45, damping: 16 });
-  const earthX = useTransform(sx, (v) => v * -14);
-  const earthY = useTransform(sy, (v) => v * -8);
   const handX = useTransform(sx, (v) => v * 16);
   const handY = useTransform(sy, (v) => v * 12);
   const tileX = useTransform(sx, (v) => v * 30);
@@ -50,36 +43,6 @@ export function HeroArt() {
 
   return (
     <div onMouseMove={onMove} onMouseLeave={() => { mx.set(0); my.set(0); }} className="relative h-full w-full select-none" aria-hidden>
-      {/* ── Earth ── */}
-      <motion.div
-        style={{ x: earthX, y: earthY }}
-        initial={{ opacity: 0, y: 120 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute -bottom-[26%] -right-[20%] w-[130%] lg:-bottom-[4%] lg:-right-[14%] lg:w-[118%]"
-      >
-        <div className="relative" style={{ aspectRatio: `${EARTH.w} / ${EARTH.h}` }}>
-          {/* atmosphere pulse */}
-          <motion.div
-            className="absolute inset-x-[4%] top-[28%] h-[40%] rounded-[50%] bg-electric/40 blur-[60px]"
-            animate={{ opacity: [0.45, 0.85, 0.45] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <Image src={EARTH.src} alt="" fill priority sizes="(min-width: 1024px) 70vw, 120vw" className="object-contain" />
-          {/* network node pings */}
-          {nodes.map(([x, y], i) => (
-            <span key={i} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
-              <span className="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan/70 [animation:node-ping_3.6s_ease-out_infinite]" style={{ animationDelay: `${(i * 0.53) % 3.6}s` }} />
-              <span className="block size-1.5 rounded-full bg-white shadow-[0_0_10px_3px_rgba(120,200,255,0.9)]" />
-            </span>
-          ))}
-          {/* slow light sweep across the globe */}
-          <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_30%,#000_45%)]">
-            <span className="absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-sky/15 to-transparent [animation:sheen_9s_ease-in-out_infinite]" />
-          </div>
-        </div>
-      </motion.div>
-
       <HeroToasts />
 
       {/* ── Robot hand + AI cube ── */}
