@@ -1,13 +1,18 @@
 {
  "base": "http://localhost:3100",
- "crawled": 64,
- "sitemapUrls": 64,
- "ok": 64,
+ "crawled": 72,
+ "sitemapUrls": 72,
+ "ok": 72,
  "broken": [],
  "orphans": [],
  "duplicateTitles": {},
  "duplicateDescriptions": {},
- "issues": [],
+ "issues": [
+  [
+   "/blog/virtual-receptionist-vs-ai-receptionist",
+   "title 68 chars"
+  ]
+ ],
  "pages": {
   "/": {
    "status": 200,
@@ -21,7 +26,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1329
+   "words": 1336
   },
   "/services": {
    "status": 200,
@@ -96,7 +101,7 @@
   "/about": {
    "status": 200,
    "loc": null,
-   "title": "About Us | Shahidex",
+   "title": "About Us — International AI Automation Agency | Shahidex",
    "desc": "Shahidex is an international AI automation agency helping growing service businesses worldwide — with a focus on the US, UK, Canada, Australia, Germany and…",
    "canonical": "http://localhost:3000/about",
    "h1": 1,
@@ -105,12 +110,12 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 465
+   "words": 470
   },
   "/case-studies": {
    "status": 200,
    "loc": null,
-   "title": "Case Studies | Shahidex",
+   "title": "AI Automation Case Studies &amp; Demo Builds | Shahidex",
    "desc": "How we approach AI automation, chatbot and CRM projects — demonstration builds today, verified client case studies as they are approved.",
    "canonical": "http://localhost:3000/case-studies",
    "h1": 1,
@@ -119,12 +124,12 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 394
+   "words": 399
   },
   "/portfolio": {
    "status": 200,
    "loc": null,
-   "title": "Portfolio | Shahidex",
+   "title": "Portfolio — AI Automation &amp; Chatbot Projects | Shahidex",
    "desc": "A selection of AI automation, chatbot and CRM systems we&#x27;ve built, including clearly labelled demonstration projects.",
    "canonical": "http://localhost:3000/portfolio",
    "h1": 1,
@@ -133,7 +138,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 250
+   "words": 256
   },
   "/blog": {
    "status": 200,
@@ -147,13 +152,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 331
+   "words": 621
   },
   "/faq": {
    "status": 200,
    "loc": null,
-   "title": "Frequently Asked Questions | Shahidex",
-   "desc": "Answers about AI automation, chatbots, CRM automation, pricing, timelines, support and integrations.",
+   "title": "AI Automation FAQ — Pricing, Timelines &amp; Support | Shahidex",
+   "desc": "Straight answers about AI automation, chatbots, AI receptionists, CRM automation, websites and SEO — pricing, timelines, support, data security and…",
    "canonical": "http://localhost:3000/faq",
    "h1": 1,
    "ld": [
@@ -162,13 +167,13 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 870
+   "words": 875
   },
   "/contact": {
    "status": 200,
    "loc": null,
-   "title": "Contact Us | Shahidex",
-   "desc": "Tell us about your business and what you&#x27;d like to automate. Shahidex replies within an hour.",
+   "title": "Contact Us — Get a Reply Within an Hour | Shahidex",
+   "desc": "Tell us what you&#x27;d like to automate — AI chatbots, CRM, workflows, websites, SEO or Shopify. Shahidex replies within an hour by email or WhatsApp.",
    "canonical": "http://localhost:3000/contact",
    "h1": 1,
    "ld": [
@@ -176,7 +181,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 281
+   "words": 288
   },
   "/book-a-call": {
    "status": 200,
@@ -247,7 +252,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1031
+   "words": 1063
   },
   "/services/ai-chatbot-development": {
    "status": 200,
@@ -277,7 +282,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 889
+   "words": 920
   },
   "/services/crm-automation": {
    "status": 200,
@@ -292,7 +297,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 938
+   "words": 991
   },
   "/services/business-process-automation": {
    "status": 200,
@@ -337,7 +342,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 997
+   "words": 1065
   },
   "/services/ai-receptionist": {
    "status": 200,
@@ -352,7 +357,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 1052
+   "words": 1117
   },
   "/services/crm-integration": {
    "status": 200,
@@ -727,7 +732,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 533
+   "words": 570
   },
   "/integrations/zapier": {
    "status": 200,
@@ -742,7 +747,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 470
+   "words": 507
   },
   "/integrations/make": {
    "status": 200,
@@ -772,7 +777,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 508
+   "words": 532
   },
   "/integrations/openai": {
    "status": 200,
@@ -832,7 +837,7 @@
     "Organization,WebSite"
    ],
    "inSitemap": true,
-   "words": 496
+   "words": 525
   },
   "/integrations/salesforce": {
    "status": 200,
@@ -863,6 +868,126 @@
    ],
    "inSitemap": true,
    "words": 448
+  },
+  "/blog/ai-automation-cost": {
+   "status": 200,
+   "loc": null,
+   "title": "AI Automation Cost in 2026: Real Prices Explained | Shahidex",
+   "desc": "What AI automation really costs a small business: one-off build prices, monthly platform and AI usage fees, maintenance, and how to estimate payback.",
+   "canonical": "http://localhost:3000/blog/ai-automation-cost",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1405
+  },
+  "/blog/n8n-vs-zapier": {
+   "status": 200,
+   "loc": null,
+   "title": "n8n vs Zapier (2026): Which Should Your Business Use? | Shahidex",
+   "desc": "n8n vs Zapier compared for small businesses: pricing models, ease of use, AI features, integrations, hosting and when each one is the better choice.",
+   "canonical": "http://localhost:3000/blog/n8n-vs-zapier",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1302
+  },
+  "/blog/what-is-an-ai-receptionist": {
+   "status": 200,
+   "loc": null,
+   "title": "What Is an AI Receptionist? How It Works (2026) | Shahidex",
+   "desc": "An AI receptionist answers calls and chats with conversational AI, books appointments and escalates urgent calls. How it works, costs, limits and set-up.",
+   "canonical": "http://localhost:3000/blog/what-is-an-ai-receptionist",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1353
+  },
+  "/blog/what-is-crm-automation": {
+   "status": 200,
+   "loc": null,
+   "title": "What Is CRM Automation? Examples &amp; How to Start | Shahidex",
+   "desc": "CRM automation explained: what it is, what to automate first, real workflow examples, common mistakes and how to choose tools for a small business.",
+   "canonical": "http://localhost:3000/blog/what-is-crm-automation",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1188
+  },
+  "/blog/what-are-ai-agents": {
+   "status": 200,
+   "loc": null,
+   "title": "What Are AI Agents? A Plain-English Business Guide | Shahidex",
+   "desc": "AI agents explained for business owners: how they differ from chatbots and automations, practical use cases, risks, and how to start safely.",
+   "canonical": "http://localhost:3000/blog/what-are-ai-agents",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1126
+  },
+  "/blog/virtual-receptionist-vs-ai-receptionist": {
+   "status": 200,
+   "loc": null,
+   "title": "Virtual Receptionist vs AI Receptionist: Which Is Better? | Shahidex",
+   "desc": "Virtual receptionist vs AI receptionist compared: who answers, cost model, availability, call quality, compliance and when a hybrid set-up is best.",
+   "canonical": "http://localhost:3000/blog/virtual-receptionist-vs-ai-receptionist",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1023
+  },
+  "/blog/automated-lead-follow-up-guide": {
+   "status": 200,
+   "loc": null,
+   "title": "Automated Lead Follow-Up: How to Set It Up Right | Shahidex",
+   "desc": "How to automate lead follow-up: the first-response rule, follow-up cadences by channel, stop rules, consent, templates and the metrics to track.",
+   "canonical": "http://localhost:3000/blog/automated-lead-follow-up-guide",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1279
+  },
+  "/blog/what-is-workflow-automation": {
+   "status": 200,
+   "loc": null,
+   "title": "What Is Workflow Automation? Meaning &amp; Examples | Shahidex",
+   "desc": "Workflow automation explained for business owners: how triggers and actions work, examples, tool costs (Zapier, Make, n8n, Power Automate) and how to start.",
+   "canonical": "http://localhost:3000/blog/what-is-workflow-automation",
+   "h1": 1,
+   "ld": [
+    "BreadcrumbList",
+    "BlogPosting,FAQPage",
+    "Organization,WebSite"
+   ],
+   "inSitemap": true,
+   "words": 1750
   },
   "/blog/top-crm-integrations-small-business": {
    "status": 200,

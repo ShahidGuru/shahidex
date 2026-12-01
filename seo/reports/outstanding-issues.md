@@ -9,7 +9,7 @@
 | 5 | ~~Search Console & Bing not verified~~ | ✅ Done 2026-12-01 | GSC domain property verified by DNS TXT (keep the record); sitemap read OK (64 URLs); indexing requested for home, pricing + 7 service pages. Bing verified by DNS CNAME; sitemap submitted |
 | 6 | GA4 / Clarity IDs not set → conversion events can't fire | Requires external account | Set `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`; mark `generate_lead` and `consultation_booked` as key events in GA4 |
 | 7 | Sanity not connected (schema files ready in `sanity/schemaTypes/`) | Requires external account | Create Sanity project, add schema + guarded publish action, migrate articles |
-| 8 | 8 priority drafts await human review; 12 more first-wave briefs to draft | Requires human approval | Review in `/admin/preview/<slug>` and approve per editorial guidelines |
+| 8 | ✅ 8 priority articles approved by owner and published 2026-12-01; 12 more first-wave briefs to draft | Requires human approval | Review in `/admin/preview/<slug>` and approve per editorial guidelines |
 | 9 | 6 legacy blog posts are live but were never human-reviewed | Requires human approval | Review before domain launch; edit or unpublish |
 | 10 | ~~Admin calendar disabled~~ | ✅ Done | ADMIN_USER/ADMIN_PASSWORD set in Vercel |
 | 11 | No real named author/reviewer; social profile URLs empty | Requires owner | Add genuine person + LinkedIn to `authors.ts`; socials to `site.ts` |
