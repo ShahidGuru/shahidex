@@ -40,6 +40,7 @@ export const stockPhotos: Record<string, StockPhoto> = {
   "/images/blog/what-is-crm-automation.jpg": { url: u("photo-1519389950473-47ba0277781c"), alt: "Team at a table with laptops", credit: "Marvin Meyer / Unsplash" },
   "/images/blog/what-is-workflow-automation.jpg": { url: u("photo-1676276374803-36e48196d5ac"), alt: "Whiteboard covered with sticky notes", credit: "Walls.io / Unsplash" },
   "/images/blog/ai-automation-for-small-business.jpg": { url: u("photo-1522071820081-009f0129c71c"), alt: "Small team working together on laptops", credit: "Annie Spratt / Unsplash" },
+  "/images/blog/ai-chatbot-for-business.jpg": { url: u("photo-1626863905121-3b0c0ed7b94c"), alt: "Support team with headsets helping customers", credit: "Charanjeet Dhiman / Unsplash" },
 };
 
 export const stockPhoto = (src: string): StockPhoto | undefined => stockPhotos[src];
