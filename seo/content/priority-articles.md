@@ -10,7 +10,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 11 | What Is Workflow Automation? A Business Owner's Guide | what is workflow automation | 2026-12-08 | ✅ Published 2026-12-01 (owner approved) |
 | 17 | Business Process Automation: Benefits, Examples and Tools | business process automation | 2026-12-08 | Brief approved — to draft |
 | 21 | AI Chatbot for Business: The Complete Guide | ai chatbot for business | 2026-12-08 | ✅ Published 2026-12-02 (owner approved) |
-| 29 | How Much Does Custom AI Chatbot Development Cost? | ai chatbot development cost | 2026-12-15 | 📝 Drafted — Editorial Review (needs human approval) |
+| 29 | How Much Does Custom AI Chatbot Development Cost? | ai chatbot development cost | 2026-12-15 | ✅ Published 2026-12-02 (owner approved) |
 | 31 | What Is an AI Receptionist and How Does It Work? | what is an ai receptionist | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 32 | AI Receptionist for Small Businesses: Benefits, Costs and Use Cases | ai receptionist for small business | 2026-12-15 | Brief approved — to draft |
 | 33 | How to Automate Appointment Booking With AI | automate appointment booking | 2026-12-15 | Brief approved — to draft |
