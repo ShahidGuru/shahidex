@@ -20,6 +20,11 @@ const known: Record<string, Set<string>> = {
   blog: new Set(publishedArticles().map((s) => s.slug)),
 };
 
+/** Paginated blog index: /blog/page/2 … /blog/page/<last> (24 per page, see components/blog/blog-list.tsx). */
+const blogPages = Math.max(1, Math.ceil(publishedArticles().length / 24));
+const isBlogPage = (slug: string, extra: string | undefined, rest: string[]) =>
+  slug === "page" && extra !== undefined && rest.length === 0 && /^[0-9]+$/.test(extra) && Number(extra) >= 2 && Number(extra) <= blogPages;
+
 const notFound = (req: NextRequest) => NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
 
 function adminGate(req: NextRequest) {
@@ -39,8 +44,9 @@ function adminGate(req: NextRequest) {
 }
 
 export function proxy(req: NextRequest) {
-  const [, section, slug, extra] = req.nextUrl.pathname.split("/");
+  const [, section, slug, extra, ...rest] = req.nextUrl.pathname.split("/");
   if (section === "admin") return adminGate(req);
+  if (section === "blog" && isBlogPage(slug, extra, rest)) return NextResponse.next();
   if (section && slug && known[section] && (extra !== undefined || !known[section].has(slug))) return notFound(req);
   return NextResponse.next();
 }
