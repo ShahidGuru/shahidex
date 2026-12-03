@@ -35,9 +35,31 @@ import { buildAiCustomerSupportAgent } from "./build-ai-customer-support-agent";
 import { monitorMaintainAutomation } from "./monitor-maintain-automation";
 import { n8nVsMakeVsZapier } from "./n8n-vs-make-vs-zapier";
 import { aiAutomationPricingModels } from "./ai-automation-pricing-models";
+import { isAiAutomationWorthIt } from "./is-ai-automation-worth-it";
+import { n8nVsMake } from "./n8n-vs-make";
+import { crmAutomationStrategies } from "./crm-automation-strategies";
+import { aiAgentDevelopmentCost } from "./ai-agent-development-cost";
+import { aiReceptionistSalonsClinics } from "./ai-receptionist-salons-clinics";
+import { bestWorkflowAutomationTools } from "./best-workflow-automation-tools";
+import { bestAiAutomationAgencies } from "./best-ai-automation-agencies";
+import { automateLeadGeneration } from "./automate-lead-generation";
+import { powerAutomateUseCases } from "./power-automate-use-cases";
+import { typesOfAiAutomationServices } from "./types-of-ai-automation-services";
+import { ecommerceCustomerSupportAutomation } from "./ecommerce-customer-support-automation";
+import { questionsToAskAiAutomationCompany } from "./questions-to-ask-ai-automation-company";
+import { aiAgentsSalesLeadQualification } from "./ai-agents-sales-lead-qualification";
+import { workflowAutomationAccountingFirms } from "./workflow-automation-accounting-firms";
+import { automatedSalesFunnel } from "./automated-sales-funnel";
+import { aiAutomationConsultantVsAgency } from "./ai-automation-consultant-vs-agency";
+import { customVsReadyMadeChatbot } from "./custom-vs-ready-made-chatbot";
+import { crmAutomationMarketingAgencies } from "./crm-automation-marketing-agencies";
+import { whenToHireWorkflowAutomationAgency } from "./when-to-hire-workflow-automation-agency";
+import { buildVsBuyAutomation } from "./build-vs-buy-automation";
+import { chooseCrmAutomationConsultant } from "./choose-crm-automation-consultant";
+import { automationConsultationWhatToExpect } from "./automation-consultation-what-to-expect";
 
 /**
  * Drafted articles. They stay private (admin preview only) until status is "Published"
  * AND review.humanApproved === true (set by a real reviewer). See seo/content/editorial-guidelines.md.
  */
-export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide, whatIsWorkflowAutomation, aiAutomationForSmallBusiness, aiChatbotForBusiness, aiChatbotDevelopmentCost, aiReceptionistForSmallBusiness, automateAppointmentBookingWithAi, whatDoesAnAiAutomationAgencyDo, speedToLead, businessProcessAutomationGuide, makeVsZapier, aiChatbotsLeadGenerationQualification, automateCustomerOnboarding, crmIntegrationGuide, aiAutomationHealthcarePractices, businessAutomationRoi, automateWorkflowsWithN8n, aiChatbotForLawFirms, automateSalesPipeline, aiChatbotVsLiveChat, automateInvoiceProcessing, aiAutomationHomeServices, aiAgentUseCases, leadCaptureAutomation, aiAutomationRealEstate, aiVsManualLeadQualification, buildAiCustomerSupportAgent, monitorMaintainAutomation, n8nVsMakeVsZapier, aiAutomationPricingModels];
+export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide, whatIsWorkflowAutomation, aiAutomationForSmallBusiness, aiChatbotForBusiness, aiChatbotDevelopmentCost, aiReceptionistForSmallBusiness, automateAppointmentBookingWithAi, whatDoesAnAiAutomationAgencyDo, speedToLead, businessProcessAutomationGuide, makeVsZapier, aiChatbotsLeadGenerationQualification, automateCustomerOnboarding, crmIntegrationGuide, aiAutomationHealthcarePractices, businessAutomationRoi, automateWorkflowsWithN8n, aiChatbotForLawFirms, automateSalesPipeline, aiChatbotVsLiveChat, automateInvoiceProcessing, aiAutomationHomeServices, aiAgentUseCases, leadCaptureAutomation, aiAutomationRealEstate, aiVsManualLeadQualification, buildAiCustomerSupportAgent, monitorMaintainAutomation, n8nVsMakeVsZapier, aiAutomationPricingModels, isAiAutomationWorthIt, n8nVsMake, crmAutomationStrategies, aiAgentDevelopmentCost, aiReceptionistSalonsClinics, bestWorkflowAutomationTools, bestAiAutomationAgencies, automateLeadGeneration, powerAutomateUseCases, typesOfAiAutomationServices, ecommerceCustomerSupportAutomation, questionsToAskAiAutomationCompany, aiAgentsSalesLeadQualification, workflowAutomationAccountingFirms, automatedSalesFunnel, aiAutomationConsultantVsAgency, customVsReadyMadeChatbot, crmAutomationMarketingAgencies, whenToHireWorkflowAutomationAgency, buildVsBuyAutomation, chooseCrmAutomationConsultant, automationConsultationWhatToExpect];
