@@ -11,7 +11,7 @@ export const site = {
   tagline: "Intelligent Systems. Smarter Businesses.",
   category: "International AI Automation & Digital Systems Agency",
   description:
-    "Shahidex designs intelligent AI systems that help growing businesses capture more leads, automate repetitive operations and manage their sales processes.",
+    "Shahidex is an AI automation agency for small and mid-sized service businesses: AI chatbots, AI receptionists, CRM and workflow automation that win more leads.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   logo: {
     mark: "/brand/logo-mark.png",

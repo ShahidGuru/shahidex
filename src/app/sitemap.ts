@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industries.map((s) => ({ url: absoluteUrl(`/industries/${s.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...solutions.map((s) => ({ url: absoluteUrl(`/solutions/${s.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...integrations.map((s) => ({ url: absoluteUrl(`/integrations/${s.slug}`), changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...Array.from({ length: Math.max(0, Math.ceil(publishedArticles().length / 24) - 1) }, (_, i) => ({ url: absoluteUrl(`/blog/page/${i + 2}`), changeFrequency: "weekly" as const, priority: 0.4 })),
     ...publishedArticles().map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: p.updated ?? p.date, changeFrequency: "yearly" as const, priority: 0.6 })),
   ];
 }
