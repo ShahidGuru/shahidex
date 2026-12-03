@@ -28,8 +28,20 @@ const legacy: Article[] = blogPosts.map((p) => ({
 
 export const allArticles: Article[] = [...legacy, ...drafts];
 
-/** Publish gate: status Published AND (legacy or human-approved). */
-export const isPublic = (a: Article) => a.status === "Published" && (legacy.includes(a) || a.review?.humanApproved === true);
+/**
+ * Build date (YYYY-MM-DD, UTC), inlined at build time by next.config.ts.
+ * Approved articles with a future `date` stay hidden until a build on/after that date —
+ * a daily scheduled redeploy publishes them on schedule (drip publishing).
+ */
+const BUILD_DATE = process.env.BUILD_DATE ?? "9999-12-31";
+
+/** Publish gate: status Published AND (legacy or human-approved) AND publish date reached. */
+export const isPublic = (a: Article) =>
+  a.status === "Published" && (legacy.includes(a) || a.review?.humanApproved === true) && a.date <= BUILD_DATE;
+
+/** Approved and waiting for their publish date (for the admin calendar). */
+export const isScheduled = (a: Article) =>
+  a.status === "Published" && a.review?.humanApproved === true && a.date > BUILD_DATE;
 
 export const publishedArticles = () => allArticles.filter(isPublic).sort((a, b) => b.date.localeCompare(a.date));
 export const getArticle = (slug: string) => allArticles.find((a) => a.slug === slug);

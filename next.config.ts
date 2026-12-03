@@ -9,6 +9,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Inlined into the build: approved articles dated after this stay hidden until a later build (drip publishing).
+  env: { BUILD_DATE: new Date().toISOString().slice(0, 10) },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
