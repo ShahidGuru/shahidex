@@ -8,7 +8,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 5 | AI Automation Agency: What Does an AI Automation Company Do? | ai automation agency | 2026-12-08 | ✅ Published 2026-12-03 (owner approved) |
 | 8 | How Much Does AI Business Automation Cost in 2026? | ai automation cost | 2026-12-08 | ✅ Published 2026-12-01 (owner approved) |
 | 11 | What Is Workflow Automation? A Business Owner's Guide | what is workflow automation | 2026-12-08 | ✅ Published 2026-12-01 (owner approved) |
-| 17 | Business Process Automation: Benefits, Examples and Tools | business process automation | 2026-12-08 | Brief approved — to draft |
+| 17 | Business Process Automation: Benefits, Examples and Tools | business process automation | 2026-12-08 | 📝 Drafted — awaiting owner review (slot 2026-12-05) |
 | 21 | AI Chatbot for Business: The Complete Guide | ai chatbot for business | 2026-12-08 | ✅ Published 2026-12-02 (owner approved) |
 | 29 | How Much Does Custom AI Chatbot Development Cost? | ai chatbot development cost | 2026-12-15 | ✅ Published 2026-12-02 (owner approved) |
 | 31 | What Is an AI Receptionist and How Does It Work? | what is an ai receptionist | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
@@ -17,10 +17,31 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 35 | Virtual Receptionist vs AI Receptionist: Which Should You Choose? | virtual receptionist vs ai receptionist | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 41 | What Is CRM Automation? A Complete Guide for Businesses | what is crm automation | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 52 | Automated Lead Follow-Up: A Complete Business Guide | automated lead follow-up | 2026-12-22 | ✅ Published 2026-12-01 (owner approved) |
-| 55 | Speed to Lead: How to Stop Losing Leads Through Slow Follow-Up | speed to lead | 2026-12-22 | Brief approved — to draft |
+| 55 | Speed to Lead: How to Stop Losing Leads Through Slow Follow-Up | speed to lead | 2026-12-22 | 📝 Drafted — awaiting owner review (slot 2026-12-04) |
 | 61 | n8n vs Zapier: Which Automation Platform Should You Choose? | n8n vs zapier | 2026-12-22 | ✅ Published 2026-12-01 (owner approved) |
-| 62 | Make vs Zapier: Features, Differences and Use Cases | make vs zapier | 2026-12-22 | Brief approved — to draft |
-| 64 | How to Automate Business Workflows With n8n | n8n automation | 2026-12-22 | Brief approved — to draft |
+| 62 | Make vs Zapier: Features, Differences and Use Cases | make vs zapier | 2026-12-22 | 📝 Drafted — awaiting owner review (slot 2026-12-06) |
+| 64 | How to Automate Business Workflows With n8n | n8n automation | 2026-12-22 | 📝 Drafted — awaiting owner review (slot 2026-12-12) |
 | 71 | What Are AI Agents? A Business Owner's Guide | what are ai agents | 2026-12-22 | ✅ Published 2026-12-01 (owner approved) |
-| 100 | How to Calculate the ROI of Business Automation | business automation roi | 2026-12-29 | Brief approved — to draft |
-| 117 | n8n vs Make vs Zapier: How to Choose for Your Business | n8n vs make vs zapier | 2026-12-29 | Brief approved — to draft |
+| 100 | How to Calculate the ROI of Business Automation | business automation roi | 2026-12-29 | 📝 Drafted — awaiting owner review (slot 2026-12-11) |
+| 117 | n8n vs Make vs Zapier: How to Choose for Your Business | n8n vs make vs zapier | 2026-12-29 | 📝 Drafted — awaiting owner review (slot 2026-12-24) |
+
+## Batch 2 drafts (drafted 2026-12-03 — awaiting owner review; one per day)
+
+| # | Slug | Slot |
+|---|---|---|
+| 24 | ai-chatbots-lead-generation-qualification | 2026-12-07 |
+| 94 | automate-customer-onboarding | 2026-12-08 |
+| 46 | crm-integration-guide | 2026-12-09 |
+| 85 | ai-automation-healthcare-practices | 2026-12-10 |
+| 83 | ai-chatbot-for-law-firms | 2026-12-13 |
+| 49 | automate-sales-pipeline | 2026-12-14 |
+| 26 | ai-chatbot-vs-live-chat | 2026-12-15 |
+| 95 | automate-invoice-processing | 2026-12-16 |
+| 88 | ai-automation-home-services | 2026-12-17 |
+| 74 | ai-agent-use-cases | 2026-12-18 |
+| 54 | lead-capture-automation | 2026-12-19 |
+| 81 | ai-automation-real-estate | 2026-12-20 |
+| 59 | ai-vs-manual-lead-qualification | 2026-12-21 |
+| 79 | build-ai-customer-support-agent | 2026-12-22 |
+| 114 | monitor-maintain-automation | 2026-12-23 |
+| 104 | ai-automation-pricing-models | 2026-12-25 |
