@@ -111,6 +111,20 @@ export const stockPhotos: Record<string, StockPhoto> = {
   "/images/blog/reduce-manual-data-entry.jpg": { url: u("photo-1674027444485-cec3da58eef4"), alt: "Reduce manual data entry", credit: "Unsplash" },
   "/images/blog/connect-openai-business-apps.jpg": { url: u("photo-1479142506502-19b3a3b7ff33"), alt: "Connect openai business apps", credit: "Unsplash" },
   "/images/blog/build-custom-ai-agent.jpg": { url: u("photo-1707902665498-a202981fb5ac"), alt: "Build custom ai agent", credit: "Unsplash" },
+  "/images/blog/ai-automation-examples.jpg": { url: u("photo-1551288049-bebda4e38f71"), alt: "Ai automation examples", credit: "Unsplash" },
+  "/images/blog/connect-website-forms-to-crm.jpg": { url: u("photo-1460925895917-afdab827c52f"), alt: "Connect website forms to crm", credit: "Unsplash" },
+  "/images/blog/ai-chatbot-use-cases.jpg": { url: u("photo-1676210134190-3f2c0d5cf58d"), alt: "Ai chatbot use cases", credit: "Unsplash" },
+  "/images/blog/zapier-automation-examples.jpg": { url: u("photo-1709880945165-d2208c6ad2ec"), alt: "Zapier automation examples", credit: "Unsplash" },
+  "/images/blog/lead-management-system-small-business.jpg": { url: u("photo-1557804506-669a67965ba0"), alt: "Lead management system small business", credit: "Unsplash" },
+  "/images/blog/automate-business-emails.jpg": { url: u("photo-1497366754035-f200968a6e72"), alt: "Automate business emails", credit: "Unsplash" },
+  "/images/blog/connect-ai-chatbot-to-crm.jpg": { url: u("photo-1626863905121-3b0c0ed7b94c"), alt: "Connect ai chatbot to crm", credit: "Unsplash" },
+  "/images/blog/make-automation-examples.jpg": { url: u("photo-1519389950473-47ba0277781c"), alt: "Make automation examples", credit: "Unsplash" },
+  "/images/blog/connect-booking-with-crm.jpg": { url: u("photo-1600334089648-b0d9d3028eb2"), alt: "Connect booking with crm", credit: "Unsplash" },
+  "/images/blog/design-reliable-ai-workflow.jpg": { url: u("photo-1677442135703-1787eea5ce01"), alt: "Design reliable ai workflow", credit: "Unsplash" },
+  "/images/blog/workflow-automation-examples.jpg": { url: u("photo-1522071820081-009f0129c71c"), alt: "Workflow automation examples", credit: "Unsplash" },
+  "/images/blog/automate-sales-appointment-scheduling.jpg": { url: u("photo-1531403009284-440f080d1e12"), alt: "Automate sales appointment scheduling", credit: "Unsplash" },
+  "/images/blog/build-custom-ai-chatbot-openai.jpg": { url: u("photo-1676276374803-36e48196d5ac"), alt: "Build custom ai chatbot openai", credit: "Unsplash" },
+  "/images/blog/connect-ai-agents-business-apps.jpg": { url: u("photo-1697577418970-95d99b5a55cf"), alt: "Connect ai agents business apps", credit: "Unsplash" },
 };
 
 export const stockPhoto = (src: string): StockPhoto | undefined => stockPhotos[src];

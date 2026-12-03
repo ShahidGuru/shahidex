@@ -74,7 +74,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 109 | automation-consultation-what-to-expect | 2027-01-16 |
 
 
-## Batch 4 drafts (drafted 2026-12-03 — awaiting owner review; one per day)
+## Batch 4 (approved 2026-12-03 — drip-published one per day)
 
 | Slug | Slot |
 |---|---|
@@ -100,3 +100,25 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | reduce-manual-data-entry | 2027-02-05 |
 | connect-openai-business-apps | 2027-02-06 |
 | build-custom-ai-agent | 2027-02-07 |
+
+
+## Batch 5 drafts (drafted 2026-12-03 — awaiting owner review; final batch from the 120-brief plan)
+
+| Slug | Slot |
+|---|---|
+| ai-automation-examples | 2027-02-08 |
+| connect-website-forms-to-crm | 2027-02-09 |
+| ai-chatbot-use-cases | 2027-02-10 |
+| zapier-automation-examples | 2027-02-11 |
+| lead-management-system-small-business | 2027-02-12 |
+| automate-business-emails | 2027-02-13 |
+| connect-ai-chatbot-to-crm | 2027-02-14 |
+| make-automation-examples | 2027-02-15 |
+| connect-booking-with-crm | 2027-02-16 |
+| design-reliable-ai-workflow | 2027-02-17 |
+| workflow-automation-examples | 2027-02-18 |
+| automate-sales-appointment-scheduling | 2027-02-19 |
+| build-custom-ai-chatbot-openai | 2027-02-20 |
+| connect-ai-agents-business-apps | 2027-02-21 |
+
+26 remaining briefs were merged into existing articles to avoid keyword cannibalisation (see article-briefs.csv Status column).
