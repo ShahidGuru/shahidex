@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import sitemap from "@/app/sitemap";
 import { site } from "@/config/site";
+import { allArticles, isPublic } from "@/content/articles";
 
 /**
  * IndexNow: tell participating search engines (Bing and partners) which URLs were added or updated.
@@ -19,6 +20,39 @@ function authorised(req: Request) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+function cronAuthorised(req: Request) {
+  const secret = process.env.CRON_SECRET;
+  const given = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!secret || !given) return false;
+  const a = Buffer.from(secret), b = Buffer.from(given);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+async function submit(urls: string[]) {
+  const host = new URL(site.url).host;
+  const res = await fetch("https://api.indexnow.org/indexnow", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({ host, key: KEY, keyLocation: `${site.url}/${KEY}.txt`, urlList: urls }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  return res;
+}
+
+/**
+ * Daily Vercel Cron (see vercel.json): submits articles whose drip date is today (UTC) and are live,
+ * plus the blog index. Runs after the daily production redeploy. Auth: Bearer <CRON_SECRET> (sent by Vercel Cron).
+ */
+export async function GET(req: Request) {
+  if (!cronAuthorised(req)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
+  const today = new Date().toISOString().slice(0, 10);
+  const fresh = allArticles.filter((a) => isPublic(a) && a.date === today);
+  if (!fresh.length) return NextResponse.json({ submitted: 0, note: `No articles dated ${today} are live in this build` });
+  const urls = [...fresh.map((a) => `${site.url}/blog/${a.slug}`), `${site.url}/blog`, `${site.url}/resources`];
+  const res = await submit(urls);
+  return NextResponse.json({ submitted: urls.length, urls, status: res.status }, { status: res.ok ? 200 : 502 });
+}
+
 export async function POST(req: Request) {
   if (!authorised(req)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   const host = new URL(site.url).host;
@@ -33,11 +67,6 @@ export async function POST(req: Request) {
   }).slice(0, 10000);
   if (!urls.length) return NextResponse.json({ error: "No valid URLs for this host" }, { status: 422 });
 
-  const res = await fetch("https://api.indexnow.org/indexnow", {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({ host, key: KEY, keyLocation: `${site.url}/${KEY}.txt`, urlList: urls }),
-    signal: AbortSignal.timeout(10_000),
-  });
+  const res = await submit(urls);
   return NextResponse.json({ submitted: urls.length, status: res.status }, { status: res.ok ? 200 : 502 });
 }
