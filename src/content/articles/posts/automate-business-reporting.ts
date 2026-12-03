@@ -10,7 +10,7 @@ export const automateBusinessReporting: Article = {
   category: "Business Process Automation",
   tags: ["reporting", "dashboards", "KPIs"],
   icon: "process",
-  date: "2027-02-02",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

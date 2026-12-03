@@ -10,7 +10,7 @@ export const aiAutomationConsultantVsAgency: Article = {
   category: "AI Automation",
   tags: ["AI automation consultant", "agency", "hiring"],
   icon: "briefcase",
-  date: "2027-01-10",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

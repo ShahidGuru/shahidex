@@ -10,7 +10,7 @@ export const makeAutomationExamples: Article = {
   category: "Workflow Automation",
   tags: ["Make", "examples", "workflow automation"],
   icon: "plug",
-  date: "2027-02-15",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

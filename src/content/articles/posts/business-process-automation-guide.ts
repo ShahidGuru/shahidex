@@ -10,7 +10,7 @@ export const businessProcessAutomationGuide: Article = {
   category: "Workflow Automation",
   tags: ["business process automation", "BPA", "operations"],
   icon: "process",
-  date: "2026-12-05",
+  date: "2026-12-03",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

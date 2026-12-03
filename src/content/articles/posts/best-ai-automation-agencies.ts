@@ -10,7 +10,7 @@ export const bestAiAutomationAgencies: Article = {
   category: "AI Automation",
   tags: ["AI automation agency", "hiring", "buying guide"],
   icon: "briefcase",
-  date: "2027-01-01",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

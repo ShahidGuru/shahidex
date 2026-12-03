@@ -10,7 +10,7 @@ export const addAiChatbotToWebsite: Article = {
   category: "AI Chatbots",
   tags: ["AI chatbot", "website", "how-to"],
   icon: "chat",
-  date: "2027-01-21",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

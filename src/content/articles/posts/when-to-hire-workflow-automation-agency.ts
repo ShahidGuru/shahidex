@@ -10,7 +10,7 @@ export const whenToHireWorkflowAutomationAgency: Article = {
   category: "Workflow Automation",
   tags: ["workflow automation", "agency", "DIY"],
   icon: "repeat",
-  date: "2027-01-13",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

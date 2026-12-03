@@ -10,7 +10,7 @@ export const makeVsZapier: Article = {
   category: "Workflow Automation",
   tags: ["Make", "Zapier", "comparison", "no-code"],
   icon: "plug",
-  date: "2026-12-06",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

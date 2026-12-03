@@ -10,7 +10,7 @@ export const automationConsultationWhatToExpect: Article = {
   category: "AI Automation",
   tags: ["consultation", "automation", "getting started"],
   icon: "calendar",
-  date: "2027-01-16",
+  date: "2026-12-03",
   readMins: 6,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

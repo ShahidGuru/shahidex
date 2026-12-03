@@ -8,7 +8,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 5 | AI Automation Agency: What Does an AI Automation Company Do? | ai automation agency | 2026-12-08 | ✅ Published 2026-12-03 (owner approved) |
 | 8 | How Much Does AI Business Automation Cost in 2026? | ai automation cost | 2026-12-08 | ✅ Published 2026-12-01 (owner approved) |
 | 11 | What Is Workflow Automation? A Business Owner's Guide | what is workflow automation | 2026-12-08 | ✅ Published 2026-12-01 (owner approved) |
-| 17 | Business Process Automation: Benefits, Examples and Tools | business process automation | 2026-12-08 | ✅ Approved 2026-12-03 — goes live 2026-12-05 |
+| 17 | Business Process Automation: Benefits, Examples and Tools | business process automation | 2026-12-08 | ✅ Published 2026-12-03 (owner requested immediate publication) |
 | 21 | AI Chatbot for Business: The Complete Guide | ai chatbot for business | 2026-12-08 | ✅ Published 2026-12-02 (owner approved) |
 | 29 | How Much Does Custom AI Chatbot Development Cost? | ai chatbot development cost | 2026-12-15 | ✅ Published 2026-12-02 (owner approved) |
 | 31 | What Is an AI Receptionist and How Does It Work? | what is an ai receptionist | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
@@ -17,13 +17,13 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 35 | Virtual Receptionist vs AI Receptionist: Which Should You Choose? | virtual receptionist vs ai receptionist | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 41 | What Is CRM Automation? A Complete Guide for Businesses | what is crm automation | 2026-12-15 | ✅ Published 2026-12-01 (owner approved) |
 | 52 | Automated Lead Follow-Up: A Complete Business Guide | automated lead follow-up | 2026-12-22 | ✅ Published 2026-12-01 (owner approved) |
-| 55 | Speed to Lead: How to Stop Losing Leads Through Slow Follow-Up | speed to lead | 2026-12-22 | ✅ Approved 2026-12-03 — goes live 2026-12-04 |
+| 55 | Speed to Lead: How to Stop Losing Leads Through Slow Follow-Up | speed to lead | 2026-12-22 | ✅ Published 2026-12-03 (owner requested immediate publication) |
 | 61 | n8n vs Zapier: Which Automation Platform Should You Choose? | n8n vs zapier | 2026-12-22 | ✅ Published 2026-12-01 (owner approved) |
-| 62 | Make vs Zapier: Features, Differences and Use Cases | make vs zapier | 2026-12-22 | ✅ Approved 2026-12-03 — goes live 2026-12-06 |
-| 64 | How to Automate Business Workflows With n8n | n8n automation | 2026-12-22 | ✅ Approved 2026-12-03 — goes live 2026-12-12 |
+| 62 | Make vs Zapier: Features, Differences and Use Cases | make vs zapier | 2026-12-22 | ✅ Published 2026-12-03 (owner requested immediate publication) |
+| 64 | How to Automate Business Workflows With n8n | n8n automation | 2026-12-22 | ✅ Published 2026-12-03 (owner requested immediate publication) |
 | 71 | What Are AI Agents? A Business Owner's Guide | what are ai agents | 2026-12-22 | ✅ Published 2026-12-01 (owner approved) |
-| 100 | How to Calculate the ROI of Business Automation | business automation roi | 2026-12-29 | ✅ Approved 2026-12-03 — goes live 2026-12-11 |
-| 117 | n8n vs Make vs Zapier: How to Choose for Your Business | n8n vs make vs zapier | 2026-12-29 | ✅ Approved 2026-12-03 — goes live 2026-12-24 |
+| 100 | How to Calculate the ROI of Business Automation | business automation roi | 2026-12-29 | ✅ Published 2026-12-03 (owner requested immediate publication) |
+| 117 | n8n vs Make vs Zapier: How to Choose for Your Business | n8n vs make vs zapier | 2026-12-29 | ✅ Published 2026-12-03 (owner requested immediate publication) |
 
 ## Batch 2 (approved 2026-12-03 — drip-published one per day)
 
@@ -122,3 +122,5 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | connect-ai-agents-business-apps | 2027-02-21 |
 
 26 remaining briefs were merged into existing articles to avoid keyword cannibalisation (see article-briefs.csv Status column).
+
+> **2026-12-03:** At the owner's request, all approved batch 2–5 articles were re-dated to 2026-12-03 and published immediately (drip schedule cancelled). Slot dates above are historical.

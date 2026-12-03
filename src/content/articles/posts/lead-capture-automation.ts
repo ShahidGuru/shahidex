@@ -10,7 +10,7 @@ export const leadCaptureAutomation: Article = {
   category: "CRM Automation",
   tags: ["lead capture", "lead management", "CRM automation"],
   icon: "filter",
-  date: "2026-12-19",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

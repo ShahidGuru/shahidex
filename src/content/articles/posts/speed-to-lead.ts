@@ -10,7 +10,7 @@ export const speedToLead: Article = {
   category: "CRM Automation",
   tags: ["speed to lead", "lead response time", "follow-up"],
   icon: "bolt",
-  date: "2026-12-04",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

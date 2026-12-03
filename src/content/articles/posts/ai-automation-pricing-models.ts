@@ -10,7 +10,7 @@ export const aiAutomationPricingModels: Article = {
   category: "AI Automation",
   tags: ["pricing", "AI automation", "buying guide"],
   icon: "briefcase",
-  date: "2026-12-25",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

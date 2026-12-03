@@ -40,14 +40,15 @@ async function submit(urls: string[]) {
 }
 
 /**
- * Daily Vercel Cron (see vercel.json): submits articles whose drip date is today (UTC) and are live,
+ * Daily Vercel Cron (see vercel.json): submits live articles published or updated in the last 2 days (UTC),
  * plus the blog index. Runs after the daily production redeploy. Auth: Bearer <CRON_SECRET> (sent by Vercel Cron).
  */
 export async function GET(req: Request) {
   if (!cronAuthorised(req)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
-  const today = new Date().toISOString().slice(0, 10);
-  const fresh = allArticles.filter((a) => isPublic(a) && a.date === today);
-  if (!fresh.length) return NextResponse.json({ submitted: 0, note: `No articles dated ${today} are live in this build` });
+  // Articles published or updated in the last 2 days (UTC) — covers the daily drip and bulk publishes.
+  const since = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
+  const fresh = allArticles.filter((a) => isPublic(a) && (a.date >= since || (a.updated ?? "") >= since));
+  if (!fresh.length) return NextResponse.json({ submitted: 0, note: `No articles published or updated since ${since}` });
   const urls = [...fresh.map((a) => `${site.url}/blog/${a.slug}`), `${site.url}/blog`, `${site.url}/resources`];
   const res = await submit(urls);
   return NextResponse.json({ submitted: urls.length, urls, status: res.status }, { status: res.ok ? 200 : 502 });

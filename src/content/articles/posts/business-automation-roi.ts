@@ -10,7 +10,7 @@ export const businessAutomationRoi: Article = {
   category: "AI Automation",
   tags: ["ROI", "automation", "business case"],
   icon: "repeat",
-  date: "2026-12-11",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

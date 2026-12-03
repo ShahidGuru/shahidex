@@ -10,7 +10,7 @@ export const bestWorkflowAutomationTools: Article = {
   category: "Workflow Automation",
   tags: ["workflow automation", "tools", "comparison"],
   icon: "plug",
-  date: "2026-12-31",
+  date: "2026-12-03",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

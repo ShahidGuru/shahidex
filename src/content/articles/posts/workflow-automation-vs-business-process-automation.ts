@@ -10,7 +10,7 @@ export const workflowAutomationVsBusinessProcessAutomation: Article = {
   category: "Business Process Automation",
   tags: ["workflow automation", "BPA", "comparison"],
   icon: "process",
-  date: "2027-01-30",
+  date: "2026-12-03",
   readMins: 6,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

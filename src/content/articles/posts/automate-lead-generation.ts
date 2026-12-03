@@ -10,7 +10,7 @@ export const automateLeadGeneration: Article = {
   category: "CRM Automation",
   tags: ["lead generation", "automation", "small business"],
   icon: "filter",
-  date: "2027-01-02",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

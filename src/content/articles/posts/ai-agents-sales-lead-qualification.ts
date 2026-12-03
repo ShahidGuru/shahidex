@@ -10,7 +10,7 @@ export const aiAgentsSalesLeadQualification: Article = {
   category: "AI Agents",
   tags: ["AI agents", "sales", "lead qualification"],
   icon: "agent",
-  date: "2027-01-07",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

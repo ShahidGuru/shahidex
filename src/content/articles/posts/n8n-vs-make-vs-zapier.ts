@@ -10,7 +10,7 @@ export const n8nVsMakeVsZapier: Article = {
   category: "Workflow Automation",
   tags: ["n8n", "Make", "Zapier", "comparison"],
   icon: "plug",
-  date: "2026-12-24",
+  date: "2026-12-03",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

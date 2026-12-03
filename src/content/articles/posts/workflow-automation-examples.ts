@@ -10,7 +10,7 @@ export const workflowAutomationExamples: Article = {
   category: "Workflow Automation",
   tags: ["workflow automation", "industries", "examples"],
   icon: "repeat",
-  date: "2027-02-18",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

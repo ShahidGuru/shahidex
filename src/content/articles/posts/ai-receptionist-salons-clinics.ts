@@ -10,7 +10,7 @@ export const aiReceptionistSalonsClinics: Article = {
   category: "AI Receptionist",
   tags: ["AI receptionist", "salons", "med spas", "clinics"],
   icon: "scissors",
-  date: "2026-12-30",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

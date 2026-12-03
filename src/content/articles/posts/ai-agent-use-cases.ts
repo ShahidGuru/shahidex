@@ -10,7 +10,7 @@ export const aiAgentUseCases: Article = {
   category: "AI Agents",
   tags: ["AI agents", "use cases", "automation"],
   icon: "agent",
-  date: "2026-12-18",
+  date: "2026-12-03",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

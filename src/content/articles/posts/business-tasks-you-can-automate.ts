@@ -10,7 +10,7 @@ export const businessTasksYouCanAutomate: Article = {
   category: "Business Process Automation",
   tags: ["automation ideas", "small business", "productivity"],
   icon: "repeat",
-  date: "2027-01-22",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

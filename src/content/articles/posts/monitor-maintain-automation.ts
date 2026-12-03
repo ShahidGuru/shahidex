@@ -10,7 +10,7 @@ export const monitorMaintainAutomation: Article = {
   category: "Workflow Automation",
   tags: ["automation maintenance", "monitoring", "reliability"],
   icon: "wrench",
-  date: "2026-12-23",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

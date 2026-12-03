@@ -10,7 +10,7 @@ export const buildCustomAiChatbotOpenai: Article = {
   category: "AI Chatbots",
   tags: ["OpenAI", "custom chatbot", "development"],
   icon: "code",
-  date: "2027-02-20",
+  date: "2026-12-03",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

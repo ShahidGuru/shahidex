@@ -10,7 +10,7 @@ export const reduceManualDataEntry: Article = {
   category: "Business Process Automation",
   tags: ["data entry", "automation", "document AI"],
   icon: "clipboard",
-  date: "2027-02-05",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

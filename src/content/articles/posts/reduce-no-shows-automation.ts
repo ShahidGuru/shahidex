@@ -10,7 +10,7 @@ export const reduceNoShowsAutomation: Article = {
   category: "AI Receptionist",
   tags: ["no-shows", "appointment reminders", "automation"],
   icon: "calendar",
-  date: "2027-01-19",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

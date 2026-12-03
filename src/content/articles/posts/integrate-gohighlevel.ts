@@ -10,7 +10,7 @@ export const integrateGohighlevel: Article = {
   category: "CRM Automation",
   tags: ["GoHighLevel", "integrations", "CRM"],
   icon: "ghl",
-  date: "2027-01-29",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

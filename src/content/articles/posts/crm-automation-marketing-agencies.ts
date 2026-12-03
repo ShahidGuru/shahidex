@@ -10,7 +10,7 @@ export const crmAutomationMarketingAgencies: Article = {
   category: "Industry Guides",
   tags: ["marketing agencies", "CRM automation", "GoHighLevel", "HubSpot"],
   icon: "ghl",
-  date: "2027-01-12",
+  date: "2026-12-03",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

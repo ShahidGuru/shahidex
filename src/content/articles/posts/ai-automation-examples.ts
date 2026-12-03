@@ -10,7 +10,7 @@ export const aiAutomationExamples: Article = {
   category: "AI Automation",
   tags: ["AI automation", "examples", "workflows"],
   icon: "sparkle",
-  date: "2027-02-08",
+  date: "2026-12-03",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

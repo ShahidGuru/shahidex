@@ -10,7 +10,7 @@ export const typesOfAiAutomationServices: Article = {
   category: "AI Automation",
   tags: ["AI automation services", "buying guide"],
   icon: "sparkle",
-  date: "2027-01-04",
+  date: "2026-12-03",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
