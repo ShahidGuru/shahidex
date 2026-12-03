@@ -12,9 +12,10 @@ import { aiChatbotForBusiness } from "./ai-chatbot-for-business";
 import { aiChatbotDevelopmentCost } from "./ai-chatbot-development-cost";
 import { aiReceptionistForSmallBusiness } from "./ai-receptionist-for-small-business";
 import { automateAppointmentBookingWithAi } from "./automate-appointment-booking-with-ai";
+import { whatDoesAnAiAutomationAgencyDo } from "./what-does-an-ai-automation-agency-do";
 
 /**
  * Drafted articles. They stay private (admin preview only) until status is "Published"
  * AND review.humanApproved === true (set by a real reviewer). See seo/content/editorial-guidelines.md.
  */
-export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide, whatIsWorkflowAutomation, aiAutomationForSmallBusiness, aiChatbotForBusiness, aiChatbotDevelopmentCost, aiReceptionistForSmallBusiness, automateAppointmentBookingWithAi];
+export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide, whatIsWorkflowAutomation, aiAutomationForSmallBusiness, aiChatbotForBusiness, aiChatbotDevelopmentCost, aiReceptionistForSmallBusiness, automateAppointmentBookingWithAi, whatDoesAnAiAutomationAgencyDo];

@@ -23,7 +23,7 @@ export const resourceTopics: ResourceTopic[] = [
     intro: "What AI automation is, where it pays off for small businesses, and what it costs.",
     service: { slug: "ai-automation", label: "AI Automation Services" },
     problems: ["Repetitive admin", "Manual data entry", "Not sure what to automate first"],
-    articles: ["ai-automation-for-small-business", "what-to-automate-first", "ai-automation-cost", "future-of-business-automation"],
+    articles: ["ai-automation-for-small-business", "what-does-an-ai-automation-agency-do", "what-to-automate-first", "ai-automation-cost", "future-of-business-automation"],
   },
   {
     id: "workflow-automation",
