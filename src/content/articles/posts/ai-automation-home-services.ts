@@ -65,7 +65,7 @@ export const aiAutomationHomeServices: Article = {
     { h2: "Quote follow-up" },
     { p: "Many quotes go unanswered simply because nobody followed up. A short automated sequence — a check-in after two days, another after a week, a final note — recovers jobs that would otherwise be lost. It stops as soon as the customer replies." },
     { h2: "Reviews on autopilot" },
-    { p: "Send a review request by text shortly after the job is marked complete, while the experience is fresh. Route unhappy responses to the owner first so problems get fixed." },
+    { p: "Send a review request by text to every customer shortly after the job is marked complete, while the experience is fresh. Ask everyone the same way — don't filter out unhappy customers (Google's review policies prohibit selective solicitation) — and alert the owner to any negative review so they can respond and fix the problem." },
     { callout: "Emergencies always go to a person. Configure the AI to transfer urgent calls immediately.", tone: "warn" },
     { h2: "Where to begin" },
     { ol: [

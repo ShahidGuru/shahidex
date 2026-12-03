@@ -46,7 +46,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 114 | monitor-maintain-automation | 2026-12-23 |
 | 104 | ai-automation-pricing-models | 2026-12-25 |
 
-## Batch 3 drafts (drafted 2026-12-03 — awaiting owner review; one per day)
+## Batch 3 (approved 2026-12-03 — drip-published one per day)
 
 | # | Slug | Slot |
 |---|---|---|
@@ -72,3 +72,31 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | 105 | build-vs-buy-automation | 2027-01-14 |
 | 47 | choose-crm-automation-consultant | 2027-01-15 |
 | 109 | automation-consultation-what-to-expect | 2027-01-16 |
+
+
+## Batch 4 drafts (drafted 2026-12-03 — awaiting owner review; one per day)
+
+| Slug | Slot |
+|---|---|
+| what-is-ai-automation | 2027-01-17 |
+| ai-agents-vs-chatbots | 2027-01-18 |
+| reduce-no-shows-automation | 2027-01-19 |
+| webhooks-explained | 2027-01-20 |
+| add-ai-chatbot-to-website | 2027-01-21 |
+| business-tasks-you-can-automate | 2027-01-22 |
+| api-integration-explained | 2027-01-23 |
+| train-ai-chatbot-on-business-knowledge | 2027-01-24 |
+| automate-review-requests | 2027-01-25 |
+| secure-business-data-ai-automation | 2027-01-26 |
+| crm-automation-vs-marketing-automation | 2027-01-27 |
+| connect-hubspot-other-apps | 2027-01-28 |
+| integrate-gohighlevel | 2027-01-29 |
+| workflow-automation-vs-business-process-automation | 2027-01-30 |
+| add-human-approval-to-ai-workflows | 2027-01-31 |
+| crm-automation-mistakes | 2027-02-01 |
+| automate-business-reporting | 2027-02-02 |
+| measure-ai-chatbot-performance | 2027-02-03 |
+| ai-chatbot-errors | 2027-02-04 |
+| reduce-manual-data-entry | 2027-02-05 |
+| connect-openai-business-apps | 2027-02-06 |
+| build-custom-ai-agent | 2027-02-07 |

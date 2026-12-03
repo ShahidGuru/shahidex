@@ -57,9 +57,31 @@ import { whenToHireWorkflowAutomationAgency } from "./when-to-hire-workflow-auto
 import { buildVsBuyAutomation } from "./build-vs-buy-automation";
 import { chooseCrmAutomationConsultant } from "./choose-crm-automation-consultant";
 import { automationConsultationWhatToExpect } from "./automation-consultation-what-to-expect";
+import { whatIsAiAutomation } from "./what-is-ai-automation";
+import { aiAgentsVsChatbots } from "./ai-agents-vs-chatbots";
+import { reduceNoShowsAutomation } from "./reduce-no-shows-automation";
+import { webhooksExplained } from "./webhooks-explained";
+import { addAiChatbotToWebsite } from "./add-ai-chatbot-to-website";
+import { businessTasksYouCanAutomate } from "./business-tasks-you-can-automate";
+import { apiIntegrationExplained } from "./api-integration-explained";
+import { trainAiChatbotOnBusinessKnowledge } from "./train-ai-chatbot-on-business-knowledge";
+import { automateReviewRequests } from "./automate-review-requests";
+import { secureBusinessDataAiAutomation } from "./secure-business-data-ai-automation";
+import { crmAutomationVsMarketingAutomation } from "./crm-automation-vs-marketing-automation";
+import { connectHubspotOtherApps } from "./connect-hubspot-other-apps";
+import { integrateGohighlevel } from "./integrate-gohighlevel";
+import { workflowAutomationVsBusinessProcessAutomation } from "./workflow-automation-vs-business-process-automation";
+import { addHumanApprovalToAiWorkflows } from "./add-human-approval-to-ai-workflows";
+import { crmAutomationMistakes } from "./crm-automation-mistakes";
+import { automateBusinessReporting } from "./automate-business-reporting";
+import { measureAiChatbotPerformance } from "./measure-ai-chatbot-performance";
+import { aiChatbotErrors } from "./ai-chatbot-errors";
+import { reduceManualDataEntry } from "./reduce-manual-data-entry";
+import { connectOpenaiBusinessApps } from "./connect-openai-business-apps";
+import { buildCustomAiAgent } from "./build-custom-ai-agent";
 
 /**
  * Drafted articles. They stay private (admin preview only) until status is "Published"
  * AND review.humanApproved === true (set by a real reviewer). See seo/content/editorial-guidelines.md.
  */
-export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide, whatIsWorkflowAutomation, aiAutomationForSmallBusiness, aiChatbotForBusiness, aiChatbotDevelopmentCost, aiReceptionistForSmallBusiness, automateAppointmentBookingWithAi, whatDoesAnAiAutomationAgencyDo, speedToLead, businessProcessAutomationGuide, makeVsZapier, aiChatbotsLeadGenerationQualification, automateCustomerOnboarding, crmIntegrationGuide, aiAutomationHealthcarePractices, businessAutomationRoi, automateWorkflowsWithN8n, aiChatbotForLawFirms, automateSalesPipeline, aiChatbotVsLiveChat, automateInvoiceProcessing, aiAutomationHomeServices, aiAgentUseCases, leadCaptureAutomation, aiAutomationRealEstate, aiVsManualLeadQualification, buildAiCustomerSupportAgent, monitorMaintainAutomation, n8nVsMakeVsZapier, aiAutomationPricingModels, isAiAutomationWorthIt, n8nVsMake, crmAutomationStrategies, aiAgentDevelopmentCost, aiReceptionistSalonsClinics, bestWorkflowAutomationTools, bestAiAutomationAgencies, automateLeadGeneration, powerAutomateUseCases, typesOfAiAutomationServices, ecommerceCustomerSupportAutomation, questionsToAskAiAutomationCompany, aiAgentsSalesLeadQualification, workflowAutomationAccountingFirms, automatedSalesFunnel, aiAutomationConsultantVsAgency, customVsReadyMadeChatbot, crmAutomationMarketingAgencies, whenToHireWorkflowAutomationAgency, buildVsBuyAutomation, chooseCrmAutomationConsultant, automationConsultationWhatToExpect];
+export const drafts: Article[] = [aiAutomationCost, n8nVsZapier, whatIsAnAiReceptionist, whatIsCrmAutomation, whatAreAiAgents, virtualVsAiReceptionist, automatedLeadFollowUpGuide, whatIsWorkflowAutomation, aiAutomationForSmallBusiness, aiChatbotForBusiness, aiChatbotDevelopmentCost, aiReceptionistForSmallBusiness, automateAppointmentBookingWithAi, whatDoesAnAiAutomationAgencyDo, speedToLead, businessProcessAutomationGuide, makeVsZapier, aiChatbotsLeadGenerationQualification, automateCustomerOnboarding, crmIntegrationGuide, aiAutomationHealthcarePractices, businessAutomationRoi, automateWorkflowsWithN8n, aiChatbotForLawFirms, automateSalesPipeline, aiChatbotVsLiveChat, automateInvoiceProcessing, aiAutomationHomeServices, aiAgentUseCases, leadCaptureAutomation, aiAutomationRealEstate, aiVsManualLeadQualification, buildAiCustomerSupportAgent, monitorMaintainAutomation, n8nVsMakeVsZapier, aiAutomationPricingModels, isAiAutomationWorthIt, n8nVsMake, crmAutomationStrategies, aiAgentDevelopmentCost, aiReceptionistSalonsClinics, bestWorkflowAutomationTools, bestAiAutomationAgencies, automateLeadGeneration, powerAutomateUseCases, typesOfAiAutomationServices, ecommerceCustomerSupportAutomation, questionsToAskAiAutomationCompany, aiAgentsSalesLeadQualification, workflowAutomationAccountingFirms, automatedSalesFunnel, aiAutomationConsultantVsAgency, customVsReadyMadeChatbot, crmAutomationMarketingAgencies, whenToHireWorkflowAutomationAgency, buildVsBuyAutomation, chooseCrmAutomationConsultant, automationConsultationWhatToExpect, whatIsAiAutomation, aiAgentsVsChatbots, reduceNoShowsAutomation, webhooksExplained, addAiChatbotToWebsite, businessTasksYouCanAutomate, apiIntegrationExplained, trainAiChatbotOnBusinessKnowledge, automateReviewRequests, secureBusinessDataAiAutomation, crmAutomationVsMarketingAutomation, connectHubspotOtherApps, integrateGohighlevel, workflowAutomationVsBusinessProcessAutomation, addHumanApprovalToAiWorkflows, crmAutomationMistakes, automateBusinessReporting, measureAiChatbotPerformance, aiChatbotErrors, reduceManualDataEntry, connectOpenaiBusinessApps, buildCustomAiAgent];
