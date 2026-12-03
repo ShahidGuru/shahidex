@@ -102,7 +102,7 @@ Selected per master prompt §17 (AI automation for SMB, chatbots, CRM, workflow,
 | build-custom-ai-agent | 2027-02-07 |
 
 
-## Batch 5 drafts (drafted 2026-12-03 — awaiting owner review; final batch from the 120-brief plan)
+## Batch 5 (approved 2026-12-03 — drip-published one per day; final batch from the 120-brief plan)
 
 | Slug | Slot |
 |---|---|

@@ -1,6 +1,7 @@
 import { blogPosts } from "../site-content";
 import type { Article } from "./types";
 import { drafts } from "./posts";
+import { legacyUpgrades } from "./legacy-upgrades";
 
 export * from "./types";
 export { authors } from "./authors";
@@ -17,14 +18,19 @@ const categoryService: Record<string, string> = {
  */
 const seoTitles: Record<string, string> = { "ai-chatbot-vs-ai-receptionist": "AI Chatbot vs AI Receptionist: Which Do You Need?" };
 
-const legacy: Article[] = blogPosts.map((p) => ({
-  ...p,
-  seoTitle: seoTitles[p.slug],
-  status: "Published" as const,
-  author: "editorial",
-  service: categoryService[p.category],
-  review: { humanApproved: false, notes: "Legacy post — needs human review" },
-}));
+const legacy: Article[] = blogPosts.map((p) => {
+  const { appendBody, ...up } = legacyUpgrades[p.slug] ?? {};
+  return {
+    ...p,
+    seoTitle: seoTitles[p.slug],
+    status: "Published" as const,
+    author: "editorial",
+    service: categoryService[p.category],
+    review: { humanApproved: false, notes: up.updated ? "Legacy post — upgraded 2026-12-03, awaiting owner review" : "Legacy post — needs human review" },
+    ...up,
+    body: [...p.body, ...(appendBody ?? [])],
+  };
+});
 
 export const allArticles: Article[] = [...legacy, ...drafts];
 
