@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { SpotlightCard, Stagger, StaggerItem } from "@/components/ui/motion";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqSchema, pageMetadata } from "@/lib/seo";
+import { articlesForIndustry } from "@/content/articles";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -67,6 +68,12 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       <Section eyebrow="Services" title="Relevant services">
         <LinkCards items={services.filter((s) => ind.services.includes(s.slug)).map((s) => ({ href: `/services/${s.slug}`, title: s.title, text: s.short, icon: s.icon }))} />
       </Section>
+
+      {articlesForIndustry(ind.slug).length > 0 && (
+        <Section eyebrow="Guides" title="Guides for your industry">
+          <LinkCards items={articlesForIndustry(ind.slug).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.excerpt, icon: p.icon }))} />
+        </Section>
+      )}
 
       <Section eyebrow="Integrations" title="Typical integrations">
         <Pills items={ind.integrations} />

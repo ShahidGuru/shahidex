@@ -54,3 +54,13 @@ export const isScheduled = (a: Article) =>
 export const publishedArticles = () => allArticles.filter(isPublic).sort((a, b) => b.date.localeCompare(a.date));
 export const getArticle = (slug: string) => allArticles.find((a) => a.slug === slug);
 export const getPublishedArticle = (slug: string) => publishedArticles().find((a) => a.slug === slug);
+
+/** Published guides for a solution page (articles tagged with that solution), newest first. */
+export const articlesForSolution = (slug: string, limit = 6) =>
+  publishedArticles().filter((a) => a.solutions?.includes(slug)).slice(0, limit);
+
+/** Published guides for an industry page: tagged with the industry or linking to its page. */
+export const articlesForIndustry = (slug: string, limit = 6) =>
+  publishedArticles()
+    .filter((a) => a.industries?.includes(slug) || JSON.stringify(a.body).includes(`/industries/${slug})`))
+    .slice(0, limit);

@@ -10,6 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Reveal, SpotlightCard } from "@/components/ui/motion";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata, serviceSchema } from "@/lib/seo";
+import { articlesForSolution } from "@/content/articles";
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
@@ -65,6 +66,11 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       <Section eyebrow="Industries" title="Popular with">
         <LinkCards items={industries.filter((x) => s.industries.includes(x.slug)).map((x) => ({ href: `/industries/${x.slug}`, title: x.name, text: x.short, icon: x.icon }))} />
       </Section>
+      {articlesForSolution(s.slug).length > 0 && (
+        <Section eyebrow="Guides" title="Related guides">
+          <LinkCards items={articlesForSolution(s.slug).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.excerpt, icon: p.icon }))} />
+        </Section>
+      )}
       <FinalCta />
       <JsonLd data={serviceSchema({ name: s.name, description: s.short, path })} />
     </>
