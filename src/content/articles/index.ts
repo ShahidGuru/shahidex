@@ -26,7 +26,9 @@ const legacy: Article[] = blogPosts.map((p) => {
     status: "Published" as const,
     author: "editorial",
     service: categoryService[p.category],
-    review: { humanApproved: false, notes: up.updated ? "Legacy post — upgraded 2026-12-03, awaiting owner review" : "Legacy post — needs human review" },
+    review: up.updated
+      ? { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Legacy post upgraded and approved by the owner" }
+      : { humanApproved: false, notes: "Legacy post — needs human review" },
     ...up,
     body: [...p.body, ...(appendBody ?? [])],
   };

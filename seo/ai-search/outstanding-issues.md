@@ -8,7 +8,7 @@
 | 4 | No Shahidex LinkedIn company page / socials → thin `sameAs` | Requires owner | Create page, add URL to `site.socials` |
 | 5 | Founder bio wording on /about | Requires human review | Owner confirms or edits |
 | 6 | Case studies are demonstrations | Requires real evidence | One permission-cleared client story |
-| 7 | 6 legacy blog posts upgraded 2026-12-03 (answers, FAQs, takeaways, references, internal links) | Requires human review | Owner reviews at /blog/<slug>; then mark humanApproved |
+| 7 | ✅ 6 legacy blog posts upgraded and owner-approved 2026-12-03 | Done | — |
 | 8 | German/French content | Deferred by design | Only after native keyword research + translation |
 | 9 | Sanity Studio not created (schema ready, AI-search fields added) | Requires account | Create Sanity project when ready |
 | 10 | Benchmark prompts not yet run | Not completed | First run week 1 of January |
