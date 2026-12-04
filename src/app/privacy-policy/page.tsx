@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Enquiry details</strong> you provide: name, business email, company, website, country, service interest, budget range and project details.</li>
         <li><strong>Chat conversations</strong> with our website assistant. Please don&apos;t share sensitive information in chat.</li>
-        <li><strong>Usage data</strong> through analytics tools, only if you accept analytics cookies.</li>
+        <li><strong>Usage data</strong>: anonymous, cookieless page-view statistics through Vercel Web Analytics (no personal data, no cross-site tracking), and further analytics tools only if you accept analytics cookies.</li>
         <li><strong>Consent records</strong>: what you agreed to, when, and the version of the consent text.</li>
       </ul>
       <h2>How we use it</h2>

@@ -11,6 +11,8 @@ export default function CookiePage() {
     <LegalPage title="Cookie Policy" path="/cookie-policy" updated="November 2026">
       <h2>Essential storage</h2>
       <p>We store your cookie choice and your current chat session in your browser (session storage is cleared when you close the tab). These are needed for the site to work.</p>
+      <h2>Cookieless statistics</h2>
+      <p>We use Vercel Web Analytics to count page views. It sets no cookies and collects no personal data, so it runs without a consent choice.</p>
       <h2>Optional analytics</h2>
       <p>If you accept, we load Google Analytics 4 and Microsoft Clarity to understand how the site is used. They are not loaded unless you accept.</p>
       <h2>Embedded scheduling</h2>

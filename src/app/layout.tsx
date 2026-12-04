@@ -11,6 +11,7 @@ import { AttributionCapture } from "@/components/layout/attribution-capture";
 import { ChatWidget } from "@/components/chatbot/chat-widget";
 import { CursorGlow, MobileCta } from "@/components/home/attract";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Analytics } from "@vercel/analytics/next";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 // Fonts are self-hosted (no request to Google at runtime).
@@ -47,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AttributionCapture />
         </Providers>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        {/* Vercel Web Analytics: cookieless, no personal data — no consent banner needed */}
+        <Analytics />
       </body>
     </html>
   );
