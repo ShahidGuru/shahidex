@@ -11,6 +11,7 @@ export const whatIsAnAiReceptionist: Article = {
   tags: ["AI receptionist", "phone automation"],
   icon: "phone",
   date: "2026-12-01",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-01", notes: "Approved by the owner for publication" },
@@ -97,5 +98,6 @@ export const whatIsAnAiReceptionist: Article = {
     { p: "Businesses where a missed call means a lost customer: [dental practices](/industries/dental-practices), [home-service contractors](/industries/home-services), [law firms](/industries/law-firms), [auto repair shops](/industries/auto-repair) and [med spas](/industries/med-spas). Each industry page shows a sourced statistic on the size of the problem and an example workflow." },
     { h2: "Summary" },
     { p: "An AI receptionist is a practical way to answer every call without hiring extra cover, provided it's limited to approved information and hands off anything sensitive. Start small, measure, and keep humans in charge of the conversations that matter most." },
+    { p: "Read more for your market and sector: [AI receptionist UK](/blog/ai-receptionist-uk-small-business), [US dental offices](/blog/ai-receptionist-dental-office-us) and [HVAC and plumbing companies](/blog/ai-answering-service-hvac-plumbing-us)." },
   ],
 };

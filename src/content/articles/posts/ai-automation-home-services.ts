@@ -11,6 +11,7 @@ export const aiAutomationHomeServices: Article = {
   tags: ["home services", "HVAC", "plumbing", "AI receptionist"],
   icon: "wrench",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -76,5 +77,6 @@ export const aiAutomationHomeServices: Article = {
       "Maintenance reminders.",
     ] },
     { p: "See how we help [home service businesses](/industries/home-services), how [AI appointment booking](/blog/automate-appointment-booking-with-ai) works, or explore our [AI receptionist service](/services/ai-receptionist)." },
+    { p: "Trade-specific guides: [AI answering service for HVAC and plumbing companies (US)](/blog/ai-answering-service-hvac-plumbing-us) and [automation for UK tradespeople](/blog/automation-for-tradespeople-uk)." },
   ],
 };

@@ -11,6 +11,7 @@ export const workflowAutomationAccountingFirms: Article = {
   tags: ["accounting firms", "bookkeeping", "workflow automation"],
   icon: "building",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -72,5 +73,6 @@ export const workflowAutomationAccountingFirms: Article = {
     { h2: "Where to start" },
     { p: "Begin with document requests and reminders before your busiest season. Then add onboarding and recurring task creation. See our guides to [customer onboarding automation](/blog/automate-customer-onboarding), [invoice processing](/blog/automate-invoice-processing) and [business process automation](/blog/business-process-automation-guide)." },
     { p: "See how we work with [accounting firms](/industries/accounting-firms), or explore our [workflow automation service](/services/workflow-automation) and [document processing](/solutions/document-processing) solution." },
+    { p: "UK practices: see [Making Tax Digital for Income Tax automation](/blog/making-tax-digital-automation-accountants-uk) for quarterly-update reminders and record chasing." },
   ],
 };

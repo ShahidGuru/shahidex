@@ -11,6 +11,7 @@ export const aiChatbotForLawFirms: Article = {
   tags: ["law firms", "legal intake", "AI chatbot"],
   icon: "law",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -80,5 +81,6 @@ export const aiChatbotForLawFirms: Article = {
     { h2: "Measuring results" },
     { p: "Track response time, consultations booked, after-hours enquiries captured and intake completeness. Many firms pair a chatbot with an [AI receptionist](/blog/ai-receptionist-for-small-business) for phone calls and [automated follow-up](/blog/automated-lead-follow-up-guide) for enquiries that don't book straight away." },
     { p: "See how we work with [law firms](/industries/law-firms), or explore [AI chatbot development](/services/ai-chatbot-development) and the [lead qualification](/solutions/lead-qualification) solution." },
+    { p: "Country guides: [legal intake automation for US law firms](/blog/law-firm-intake-automation-us) and [AI chatbots for UK solicitors](/blog/ai-chatbot-solicitors-uk)." },
   ],
 };

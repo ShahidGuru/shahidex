@@ -11,6 +11,7 @@ export const aiAutomationHealthcarePractices: Article = {
   tags: ["healthcare", "HIPAA", "practice automation"],
   icon: "shield",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -82,5 +83,6 @@ export const aiAutomationHealthcarePractices: Article = {
       "What happens when the AI is unsure?",
     ] },
     { p: "We build these workflows for [dental practices](/industries/dental-practices) and [med spas](/industries/med-spas) as well as other clinics. Explore our [AI automation service](/services/ai-automation) or the [appointment booking automation](/solutions/appointment-booking-automation) solution." },
+    { p: "Dental practices: see [AI receptionist for dental offices](/blog/ai-receptionist-dental-office-us), including the HIPAA business associate agreement checklist." },
   ],
 };

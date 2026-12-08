@@ -11,6 +11,7 @@ export const speedToLead: Article = {
   tags: ["speed to lead", "lead response time", "follow-up"],
   icon: "bolt",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -83,5 +84,6 @@ export const speedToLead: Article = {
     { p: "Automation should make your response faster, not robotic. Keep the first real conversation with a person, write replies in your own voice, and make sure urgent enquiries reach someone immediately. For calls you can't answer, an [AI receptionist](/blog/ai-receptionist-for-small-business) can take details and book, while flagging urgent issues." },
     { h2: "Track it every month" },
     { p: "Report three numbers: median time to first human response, percentage answered within an hour, and enquiries with no response. If they improve, your conversion rate usually follows. Our [CRM automation service](/services/crm-automation) and [automated lead follow-up](/solutions/automated-lead-follow-up) solution set this up end to end." },
+    { p: "Sector example: [insurance agency automation](/blog/insurance-agency-automation-us) applies speed-to-lead to quotes and renewals." },
   ],
 };

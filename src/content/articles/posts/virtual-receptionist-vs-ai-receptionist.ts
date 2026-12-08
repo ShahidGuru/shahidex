@@ -11,6 +11,7 @@ export const virtualVsAiReceptionist: Article = {
   tags: ["AI receptionist", "virtual receptionist", "comparison"],
   icon: "phone",
   date: "2026-12-01",
+  updated: "2026-12-09",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-01", notes: "Approved by the owner for publication" },
@@ -88,5 +89,6 @@ export const virtualVsAiReceptionist: Article = {
     ] },
     { h2: "Our take" },
     { p: "For most small service businesses, the biggest win is answering the calls you currently miss. An AI receptionist does that affordably; humans remain essential for the conversations that need judgement. Learn more in [what is an AI receptionist](/blog/what-is-an-ai-receptionist), or see how our [AI receptionist service](/services/ai-receptionist) handles escalation for [law firms](/industries/law-firms) and [dental practices](/industries/dental-practices)." },
+    { p: "By market: [AI receptionist UK guide](/blog/ai-receptionist-uk-small-business) · [AI receptionist for US dental offices](/blog/ai-receptionist-dental-office-us)." },
   ],
 };
