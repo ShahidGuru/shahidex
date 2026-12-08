@@ -11,7 +11,7 @@ export const typesOfAiAutomationServices: Article = {
   tags: ["AI automation services", "buying guide"],
   icon: "sparkle",
   date: "2026-12-03",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   readMins: 11,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -107,5 +107,6 @@ export const typesOfAiAutomationServices: Article = {
       "Agree what happens when something fails: alerts, logs and support period.",
     ] },
     { p: "More questions to ask: [10 questions before hiring an AI automation company](/blog/questions-to-ask-ai-automation-company) and [consultant vs agency](/blog/ai-automation-consultant-vs-agency)." },
+    { p: "Related reading: [the future of business automation](/blog/future-of-business-automation)." },
   ],
 };

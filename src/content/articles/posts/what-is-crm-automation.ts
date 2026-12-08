@@ -11,7 +11,7 @@ export const whatIsCrmAutomation: Article = {
   tags: ["CRM", "sales automation"],
   icon: "crm",
   date: "2026-12-01",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   readMins: 12,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-01", notes: "Approved by the owner for publication" },
@@ -124,5 +124,6 @@ export const whatIsCrmAutomation: Article = {
     { p: "CRM automation manages individual contacts and deals — assignment, tasks, stage changes and one-to-one follow-up. Marketing automation nurtures groups of people with campaigns and segments. Most growing businesses need both, connected so that marketing hands a lead to sales at the right moment. Read the full comparison: [CRM automation vs marketing automation](/blog/crm-automation-vs-marketing-automation)." },
     { h2: "CRM automation tools and services" },
     { p: "You can build CRM automations with the CRM's own workflow builder (HubSpot Workflows, GoHighLevel Workflows, Salesforce Flow, Zoho Workflow Rules) or connect it to other apps with [n8n](/integrations/n8n), [Make](/integrations/make) or [Zapier](/integrations/zapier). If you'd rather not build it yourself, a CRM automation service maps your process, builds and tests the automations, and hands over documentation — see [how to choose a CRM automation consultant](/blog/choose-crm-automation-consultant)." },
+    { p: "Related reading: [CRM pipeline stages for service businesses](/blog/crm-pipeline-stages-service-business)." },
   ],
 };

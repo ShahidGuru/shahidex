@@ -11,6 +11,7 @@ export const aiAutomationConsultantVsAgency: Article = {
   tags: ["AI automation consultant", "agency", "hiring"],
   icon: "briefcase",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -66,5 +67,6 @@ export const aiAutomationConsultantVsAgency: Article = {
     ] },
     { callout: "Whoever you hire, insist the work is built in your accounts and documented. That keeps every option open later.", tone: "info" },
     { p: "Use our [questions to ask an AI automation company](/blog/questions-to-ask-ai-automation-company) and [agency scorecard](/blog/best-ai-automation-agencies) whichever route you choose. Learn [what an AI automation agency does](/blog/what-does-an-ai-automation-agency-do)." },
+    { p: "Related reading: [when to hire a workflow automation agency](/blog/when-to-hire-workflow-automation-agency) and [what to expect from an automation consultation](/blog/automation-consultation-what-to-expect)." },
   ],
 };

@@ -11,7 +11,7 @@ export const whatIsAiAutomation: Article = {
   tags: ["AI automation", "guide", "basics"],
   icon: "sparkle",
   date: "2026-12-03",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   readMins: 12,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -116,5 +116,6 @@ export const whatIsAiAutomation: Article = {
     { p: "AI can be wrong, data must be handled carefully, and automations need monitoring. Frameworks like NIST's AI Risk Management Framework encourage mapping and managing these risks; for a small business that usually means human review for important decisions, approved vendors, minimum data and error alerts." },
     { callout: "Adoption is still early: U.S. Census Bureau data showed about one in five firms using AI in 2026. Starting with one well-chosen workflow is still an advantage.", tone: "info" },
     { p: "Wondering if it pays off? Read [is AI automation worth it?](/blog/is-ai-automation-worth-it) or explore our [AI automation service](/services/ai-automation)." },
+    { p: "Related reading: [how to design a reliable AI workflow](/blog/design-reliable-ai-workflow), [the future of business automation](/blog/future-of-business-automation) and [how to reduce manual data entry](/blog/reduce-manual-data-entry)." },
   ],
 };

@@ -11,6 +11,7 @@ export const automateAppointmentBookingWithAi: Article = {
   tags: ["appointment booking", "scheduling", "reminders", "AI receptionist"],
   icon: "calendar",
   date: "2026-12-02",
+  updated: "2026-12-09",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-02", notes: "Approved by the owner for publication" },
@@ -109,5 +110,6 @@ export const automateAppointmentBookingWithAi: Article = {
       "**Auto repair:** service booking with vehicle details, 'car ready' notifications. See [auto repair](/industries/auto-repair).",
     ] },
     { p: "Want the full set-up done for you — calendar, phone, website and reminders? See our [appointment booking automation](/solutions/appointment-booking-automation) solution or the [AI receptionist packages](/services/ai-receptionist#pricing). The [workflow examples](/resources/workflow-examples#chatbot-booking) page shows the chatbot booking flow step by step." },
+    { p: "Related reading: [automating appointment scheduling for sales teams](/blog/automate-sales-appointment-scheduling)." },
   ],
 };

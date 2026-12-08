@@ -3,7 +3,7 @@ import type { Article } from "../types";
 export const aiAutomationIsrael: Article = {
   slug: "ai-automation-israel",
   title: "AI Automation for Israeli Businesses: Workflows, CRM and Amendment 13",
-  seoTitle: "AI Automation for Israeli Businesses: Amendment 13 Guide",
+  seoTitle: "AI Automation in Israel: Amendment 13 Guide",
   metaDescription: "How Israeli SMEs and startups automate sales, support and operations with AI, n8n, Make and monday.com — and what Privacy Protection Law Amendment 13 requires.",
   excerpt: "AI and workflow automation for Israeli SMEs and startups, with the August 2025 Amendment 13 privacy reform explained for automation projects.",
   category: "AI Automation",

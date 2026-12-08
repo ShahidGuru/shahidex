@@ -11,6 +11,7 @@ export const chooseCrmAutomationConsultant: Article = {
   tags: ["CRM consultant", "hiring", "CRM automation"],
   icon: "hubspot",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -72,5 +73,6 @@ export const chooseCrmAutomationConsultant: Article = {
     ] },
     { callout: "A consultant who says \"your CRM already does that\" is saving you money. That's a good sign.", tone: "info" },
     { p: "Know what to ask for: read [CRM automation strategies](/blog/crm-automation-strategies) and [what CRM automation is](/blog/what-is-crm-automation). For a broader list, see [questions to ask an AI automation company](/blog/questions-to-ask-ai-automation-company)." },
+    { p: "Related reading: [what to expect from an automation consultation](/blog/automation-consultation-what-to-expect) and [CRM pipeline stages for service businesses](/blog/crm-pipeline-stages-service-business)." },
   ],
 };

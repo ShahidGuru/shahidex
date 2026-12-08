@@ -3,7 +3,7 @@ import type { Article } from "../types";
 export const insuranceAgencyAutomationUs: Article = {
   slug: "insurance-agency-automation-us",
   title: "Insurance Agency Automation: 8 Workflows for US Independent Agencies",
-  seoTitle: "Insurance Agency Automation: 8 Workflows That Save Time",
+  seoTitle: "Insurance Agency Automation: 8 Time-Saving Workflows",
   metaDescription: "Insurance agency automation for US independent agents: quote follow-up, renewals, certificates, claims updates, cross-sell and AI phone answering — with compliance tips.",
   excerpt: "Eight automations that save independent insurance agencies hours every week, with the guardrails licensed agents should keep in place.",
   category: "Industry Guides",

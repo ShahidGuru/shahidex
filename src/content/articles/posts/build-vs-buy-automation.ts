@@ -11,6 +11,7 @@ export const buildVsBuyAutomation: Article = {
   tags: ["build vs buy", "automation strategy", "software"],
   icon: "process",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -69,5 +70,6 @@ export const buildVsBuyAutomation: Article = {
     ] },
     { callout: "Before building, search for a product that already does it. Before buying, check you can export your data.", tone: "info" },
     { p: "See the same question for chatbots in [custom vs ready-made chatbots](/blog/custom-vs-ready-made-chatbot), and our [business process automation guide](/blog/business-process-automation-guide)." },
+    { p: "Related reading: [how to design a reliable AI automation workflow](/blog/design-reliable-ai-workflow)." },
   ],
 };

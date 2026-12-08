@@ -11,7 +11,7 @@ export const automateCustomerOnboarding: Article = {
   tags: ["customer onboarding", "client onboarding", "automation"],
   icon: "clipboard",
   date: "2026-12-03",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   readMins: 10,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -111,5 +111,6 @@ export const automateCustomerOnboarding: Article = {
       "**SaaS and e-commerce:** welcome sequence, setup guide, first-value check-in after a week.",
     ] },
     { p: "Need it built? [Business process automation](/services/business-process-automation) maps and automates onboarding end to end." },
+    { p: "Related reading: [improving customer engagement with AI](/blog/improve-customer-engagement-with-ai)." },
   ],
 };

@@ -11,7 +11,7 @@ export const automateSalesPipeline: Article = {
   tags: ["sales pipeline", "CRM automation", "sales automation"],
   icon: "filter",
   date: "2026-12-03",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   readMins: 10,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -90,5 +90,6 @@ export const automateSalesPipeline: Article = {
     } },
     { h2: "Sales pipeline automation tools" },
     { p: "Your CRM's workflow builder does most of the work: [HubSpot](/integrations/hubspot), [GoHighLevel](/integrations/gohighlevel), [Pipedrive](/integrations/pipedrive), [Salesforce](/integrations/salesforce) or [Zoho CRM](/integrations/zoho-crm). Use [n8n](/integrations/n8n), [Make](/integrations/make) or [Zapier](/integrations/zapier) to connect forms, calendars, e-signature and invoicing. Our [CRM automation](/services/crm-automation) packages build this for you, starting at $299." },
+    { p: "Related reading: [appointment scheduling for sales teams](/blog/automate-sales-appointment-scheduling) and [CRM pipeline stages for service businesses](/blog/crm-pipeline-stages-service-business)." },
   ],
 };

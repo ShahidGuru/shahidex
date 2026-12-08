@@ -11,6 +11,7 @@ export const connectWebsiteFormsToCrm: Article = {
   tags: ["website forms", "CRM integration", "lead capture"],
   icon: "plug",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -80,5 +81,6 @@ export const connectWebsiteFormsToCrm: Article = {
     ] },
     { callout: "Submit a test lead from every form monthly. Broken form integrations are silent.", tone: "warn" },
     { p: "See the full picture in [lead capture automation](/blog/lead-capture-automation), [CRM integration](/blog/crm-integration-guide) and [webhooks explained](/blog/webhooks-explained)." },
+    { p: "Related reading: [how to reduce manual data entry](/blog/reduce-manual-data-entry)." },
   ],
 };

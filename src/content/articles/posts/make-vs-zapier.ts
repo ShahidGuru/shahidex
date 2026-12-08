@@ -11,6 +11,7 @@ export const makeVsZapier: Article = {
   tags: ["Make", "Zapier", "comparison", "no-code"],
   icon: "plug",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -87,5 +88,6 @@ export const makeVsZapier: Article = {
     { p: "If your workflows are long, high-volume or need self-hosting for data control, n8n is worth considering — it charges per execution rather than per step. See our detailed [n8n vs Zapier](/blog/n8n-vs-zapier) comparison." },
     { h2: "Our recommendation" },
     { p: "Build your most important workflow as a quick prototype on both free plans, run it with real data for a week, and compare usage and ease of maintenance. If you'd rather skip the trial and error, our [workflow automation service](/services/workflow-automation) recommends a platform based on your workflows and builds them with documentation. See [what workflow automation is](/blog/what-is-workflow-automation) for the basics." },
+    { p: "Related reading: [Make.com automation examples](/blog/make-automation-examples)." },
   ],
 };

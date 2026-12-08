@@ -130,5 +130,6 @@ export const whatIsWorkflowAutomation: Article = {
     ] },
     { p: "If you'd rather have it built and documented for you, our [workflow automation service](/services/workflow-automation) starts with a short assessment and comes with fixed-price packages on the [pricing page](/pricing)." },
     { p: "Regional guides: [business automation in Qatar](/blog/business-automation-qatar) and [workflow and CRM automation in Israel](/blog/ai-automation-israel)." },
+    { p: "Related reading: [when to hire a workflow automation agency](/blog/when-to-hire-workflow-automation-agency) and [how to reduce manual data entry](/blog/reduce-manual-data-entry)." },
   ],
 };

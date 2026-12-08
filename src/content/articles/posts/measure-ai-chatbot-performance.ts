@@ -11,6 +11,7 @@ export const measureAiChatbotPerformance: Article = {
   tags: ["AI chatbot", "metrics", "analytics"],
   icon: "chat",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -69,5 +70,6 @@ export const measureAiChatbotPerformance: Article = {
     ] },
     { callout: "Quality first: Gartner found only 27% of customers would try a chatbot again after a bad experience.", tone: "warn" },
     { p: "Most fixes are content fixes — see [training a chatbot on your business knowledge](/blog/train-ai-chatbot-on-business-knowledge). New to chatbots? Start with [adding one to your website](/blog/add-ai-chatbot-to-website)." },
+    { p: "Related reading: [common AI chatbot errors and how to prevent them](/blog/ai-chatbot-errors)." },
   ],
 };

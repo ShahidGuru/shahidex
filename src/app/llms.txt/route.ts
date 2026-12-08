@@ -20,6 +20,8 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
+    `Full reference with every direct answer, FAQ and price: ${u("/llms-full.txt")}`,
+    "",
     `${site.name} is founded and run by ${site.founder.name}. Remote-first, serving clients in ${site.markets.slice(0, -1).join(", ")} and worldwide. Prices are published per service on the pricing page.`,
     "",
     "## Company facts",

@@ -11,7 +11,7 @@ export const aiChatbotUseCases: Article = {
   tags: ["AI chatbot", "use cases", "small business"],
   icon: "chat",
   date: "2026-12-03",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   readMins: 11,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -109,5 +109,6 @@ export const aiChatbotUseCases: Article = {
       caption: "Where chatbots usually pay off first",
     } },
     { p: "Want one built for your business? Our [AI chatbot development](/services/ai-chatbot-development) packages start at $299." },
+    { p: "Related reading: [common AI chatbot errors](/blog/ai-chatbot-errors) and [improving customer engagement with AI](/blog/improve-customer-engagement-with-ai)." },
   ],
 };

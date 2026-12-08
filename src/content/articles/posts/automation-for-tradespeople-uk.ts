@@ -3,7 +3,7 @@ import type { Article } from "../types";
 export const automationForTradespeopleUk: Article = {
   slug: "automation-for-tradespeople-uk",
   title: "Automation for UK Tradespeople: Win More Jobs Without More Admin",
-  seoTitle: "Automation for UK Tradespeople: Calls, Quotes & Invoices",
+  seoTitle: "Automation for UK Trades: Calls, Quotes & Invoices",
   metaDescription: "Practical automation for UK plumbers, electricians, builders and other trades: never miss a call, faster quotes, booking, invoicing, reviews and follow-ups.",
   excerpt: "Seven automations UK tradespeople use to answer every enquiry, quote faster, get paid sooner and collect reviews — without spending evenings on admin.",
   category: "Industry Guides",

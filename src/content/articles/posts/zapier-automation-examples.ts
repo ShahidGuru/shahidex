@@ -11,6 +11,7 @@ export const zapierAutomationExamples: Article = {
   tags: ["Zapier", "examples", "workflow automation"],
   icon: "plug",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -71,5 +72,6 @@ export const zapierAutomationExamples: Article = {
     ] },
     { callout: "Zapier can turn a Zap off if nearly all of its recent runs fail. Turn on error notifications for anything important.", tone: "warn" },
     { p: "Comparing tools? See [Make vs Zapier](/blog/make-vs-zapier), [n8n vs Make vs Zapier](/blog/n8n-vs-make-vs-zapier) and [best workflow automation tools](/blog/best-workflow-automation-tools)." },
+    { p: "Related reading: [Make.com automation examples](/blog/make-automation-examples)." },
   ],
 };
