@@ -16,6 +16,7 @@ const agenda = ["Understand your business and current tools", "Identify where ti
 
 export default function BookPage() {
   const calendly = site.booking.calendlyUrl;
+  const google = site.booking.googleBookingUrl;
   return (
     <>
       <PageHero crumbs={[{ name: "Book a Call", path: "/book-a-call" }]} eyebrow="Free discovery call" icon="calendar" title={<>Book your <span className="text-gradient">free discovery call</span></>} text="30 minutes, no obligation. You'll leave with a clearer picture of what to automate first." />
@@ -29,7 +30,17 @@ export default function BookPage() {
           </SpotlightCard>
         </Reveal>
         <Reveal delay={0.1}>
-          {calendly ? (
+          {google ? (
+            <SpotlightCard tilt={false} className="overflow-hidden p-2">
+              {/* Real availability from Google Calendar — times shown in the visitor's time zone; a Google Meet link is sent on booking. */}
+              <div className="rounded-xl bg-white">
+                <iframe title="Book a discovery call" src={`${google}?gv=true`} className="h-[760px] w-full rounded-xl" loading="lazy" />
+              </div>
+              <p className="px-3 py-2 text-center text-xs text-muted">
+                Trouble seeing the calendar? <a href={site.booking.googleBookingShortUrl} target="_blank" rel="noopener noreferrer" className="text-sky underline">Open the booking page</a>.
+              </p>
+            </SpotlightCard>
+          ) : calendly ? (
             <SpotlightCard tilt={false} className="overflow-hidden p-2">
               {/* Real availability from Calendly — times shown in the visitor's time zone. */}
               <iframe title="Book a discovery call" src={`${calendly}?hide_gdpr_banner=1&background_color=0d1d35&text_color=f5f8ff&primary_color=287bff`} className="h-[720px] w-full rounded-xl" loading="lazy" />

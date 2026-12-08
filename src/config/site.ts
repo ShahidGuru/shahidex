@@ -27,6 +27,9 @@ export const site = {
   booking: {
     // Set NEXT_PUBLIC_CALENDLY_URL to embed real availability on /book-a-call.
     calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
+    /** Google Calendar appointment schedule (30-min discovery call, Mon–Fri 2–10pm PKT). */
+    googleBookingUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2kKZRqiAFWXImZHlOGOfZpEchZicGef01h--IBqQqRXzgs7OC1oelp5cAR5sSPKPHsZjy1kRkn",
+    googleBookingShortUrl: "https://calendar.app.google/UMpGcDF43i38f4bk8",
   },
   socials: [
     // TODO(owner): add real profile URLs. Empty URLs are hidden.

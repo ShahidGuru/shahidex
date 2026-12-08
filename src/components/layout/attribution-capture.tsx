@@ -11,7 +11,7 @@ export function AttributionCapture() {
       if (!a) return;
       const href = a.getAttribute("href") ?? "";
       if (href.startsWith("/book-a-call")) track("book_call_click", { page: location.pathname });
-      else if (href.includes("calendly.com")) track("calendly_click", { page: location.pathname });
+      else if (href.includes("calendly.com") || href.includes("calendar.app.google") || href.includes("appointments/schedules")) track("calendly_click", { page: location.pathname });
       else if (href.includes("contra.com")) track("begin_checkout", { page: location.pathname, link: href });
       else if (href.startsWith("mailto:")) track("email_click", { page: location.pathname });
       else if (href.startsWith("tel:")) track("phone_click", { page: location.pathname });
