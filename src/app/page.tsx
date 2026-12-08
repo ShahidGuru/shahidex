@@ -7,6 +7,7 @@ import {
 } from "@/components/home/design-sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqSchema, pageMetadata } from "@/lib/seo";
+import { languageAlternates } from "@/content/i18n";
 import { homeFaqs } from "@/content/site-content";
 import { site } from "@/config/site";
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     title: `${site.name} — AI Automation, Chatbots & CRM Solutions`,
     description: site.description,
     path: "/",
+    languages: languageAlternates("/", (c) => `/${c}`),
   }),
   title: { absolute: `${site.name} — AI Automation, Chatbots & CRM Solutions` },
 };

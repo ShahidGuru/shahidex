@@ -15,6 +15,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Reveal, SpotlightCard, Stagger, StaggerItem } from "@/components/ui/motion";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import { isLocalizedService, languageAlternates } from "@/content/i18n";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const s = getService((await params).slug);
   if (!s) return {};
-  return pageMetadata({ title: s.seoTitle, description: s.metaDescription, path: `/services/${s.slug}` });
+  return pageMetadata({ title: s.seoTitle, description: s.metaDescription, path: `/services/${s.slug}`, languages: isLocalizedService(s.slug) ? languageAlternates(`/services/${s.slug}`, (c) => `/${c}/services/${s.slug}`) : undefined });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {

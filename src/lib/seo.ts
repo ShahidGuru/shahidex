@@ -9,17 +9,17 @@ export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();
 
 /** Build consistent page metadata with canonical + Open Graph + Twitter cards. */
 export function pageMetadata({
-  title, description, path, noindex = false, type = "website", image, publishedTime, modifiedTime,
-}: { title: string; description: string; path: string; noindex?: boolean; type?: "website" | "article"; image?: { url: string; alt: string }; publishedTime?: string; modifiedTime?: string }): Metadata {
+  title, description, path, noindex = false, type = "website", image, publishedTime, modifiedTime, languages, locale,
+}: { title: string; description: string; path: string; noindex?: boolean; type?: "website" | "article"; image?: { url: string; alt: string }; publishedTime?: string; modifiedTime?: string; languages?: Record<string, string>; locale?: string }): Metadata {
   const url = absoluteUrl(path);
   description = clampText(description);
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages: Object.fromEntries(Object.entries(languages).map(([k, v]) => [k, absoluteUrl(v)])) } : {}) },
     robots: noindex ? { index: false, follow: true } : undefined,
     openGraph: {
-      title, description, url, type, siteName: site.name,
+      title, description, url, type, siteName: site.name, ...(locale ? { locale } : {}),
       images: [image ? { url: image.url, width: 1200, height: 630, alt: image.alt } : { url: absoluteUrl(site.logo.full), width: 1672, height: 941, alt: site.name }],
       ...(type === "article" && publishedTime ? { publishedTime, modifiedTime: modifiedTime ?? publishedTime } : {}),
     },

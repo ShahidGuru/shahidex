@@ -4,6 +4,7 @@ import { industries } from "@/content/industries";
 import { solutions } from "@/content/solutions";
 import { integrations } from "@/content/integrations";
 import { publishedArticles } from "@/content/articles";
+import { LOCALIZED_SERVICES } from "@/content/i18n/types";
 
 /**
  * 1. Return a real HTTP 404 for unknown slugs. With Cache Components, pages
@@ -46,11 +47,17 @@ function adminGate(req: NextRequest) {
 export function proxy(req: NextRequest) {
   const [, section, slug, extra, ...rest] = req.nextUrl.pathname.split("/");
   if (section === "admin") return adminGate(req);
+  // Translated pages: /de, /de/services/<localized slug> (same for fr, it); anything else is a 404.
+  if (section === "de" || section === "fr" || section === "it") {
+    if (!slug) return NextResponse.next();
+    if (slug === "services" && extra && rest.length === 0 && (LOCALIZED_SERVICES as readonly string[]).includes(extra)) return NextResponse.next();
+    return notFound(req);
+  }
   if (section === "blog" && isBlogPage(slug, extra, rest)) return NextResponse.next();
   if (section && slug && known[section] && (extra !== undefined || !known[section].has(slug))) return notFound(req);
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/services/:path+", "/industries/:path+", "/solutions/:path+", "/integrations/:path+", "/blog/:path+", "/admin", "/admin/:path*"],
+  matcher: ["/services/:path+", "/industries/:path+", "/solutions/:path+", "/integrations/:path+", "/blog/:path+", "/admin", "/admin/:path*", "/de/:path+", "/fr/:path+", "/it/:path+"],
 };

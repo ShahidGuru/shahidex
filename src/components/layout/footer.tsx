@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { reviewedLocales } from "@/content/i18n";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./logo";
 import { site } from "@/config/site";
@@ -76,6 +77,14 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted md:flex-row">
           <p>© <CurrentYear /> {site.name}. All rights reserved.</p>
+          {reviewedLocales().length > 0 && (
+            <nav aria-label="Languages" className="flex items-center gap-3">
+              <span>English</span>
+              {reviewedLocales().map((l) => (
+                <Link key={l.code} href={`/${l.code}`} hrefLang={l.hrefLang} lang={l.code} className="hover:text-sky">{l.languageName}</Link>
+              ))}
+            </nav>
+          )}
           <nav aria-label="Legal" className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-sky">Privacy Policy</Link>
             <span className="text-line">|</span>
