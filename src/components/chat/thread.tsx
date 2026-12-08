@@ -15,7 +15,7 @@ export type Message = {
   created_at: string;
 };
 
-const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_BYTES = 50 * 1024 * 1024;
 const fmtSize = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const fmtTime = (iso: string) => {
   const d = new Date(iso);
@@ -102,7 +102,7 @@ export function Thread({ conversationId, role, userId, peerName }: { conversatio
     const next = [...files];
     for (const f of Array.from(list)) {
       if (f.size > MAX_BYTES) {
-        setError(`${f.name} is larger than 10 MB.`);
+        setError(`${f.name} is larger than 50 MB.`);
         continue;
       }
       if (next.length < 5) next.push(f);
@@ -219,7 +219,7 @@ export function Thread({ conversationId, role, userId, peerName }: { conversatio
             {sending ? <Loader2 className="size-5 animate-spin" /> : <Send className="size-5" />}
           </button>
         </div>
-        <p className="mt-1.5 hidden text-[11px] text-muted md:block">Enter to send · Shift+Enter for a new line · Files up to 10 MB</p>
+        <p className="mt-1.5 hidden text-[11px] text-muted md:block">Enter to send · Shift+Enter for a new line · Files up to 50 MB</p>
       </form>
     </div>
   );
