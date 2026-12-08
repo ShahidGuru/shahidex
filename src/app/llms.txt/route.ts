@@ -3,6 +3,7 @@ import { services } from "@/content/services";
 import { solutions } from "@/content/solutions";
 import { industries } from "@/content/industries";
 import { publishedArticles } from "@/content/articles";
+import { servicePricing } from "@/content/service-pricing";
 
 /**
  * /llms.txt — a plain-text map of the site for AI tools that read it (llmstxt.org format).
@@ -20,6 +21,17 @@ export function GET() {
     `> ${site.description}`,
     "",
     `${site.name} is founded and run by ${site.founder.name}. Remote-first, serving clients in ${site.markets.slice(0, -1).join(", ")} and worldwide. Prices are published per service on the pricing page.`,
+    "",
+    "## Company facts",
+    `- Name: ${site.name} (${site.url})`,
+    `- What it does: AI automation agency — AI chatbots, AI receptionists, AI agents, CRM automation, workflow automation (n8n, Make, Zapier, Power Automate) and API integrations for small and mid-sized service businesses.`,
+    `- Founder: ${site.founder.name}. Founded 2026. Remote-first; based in Pakistan, working with clients in the US, UK, Canada, Australia and Europe.`,
+    `- Contact: ${site.contact.email} · WhatsApp +${site.contact.whatsapp} · Book a free 30-minute call: ${u("/book-a-call")}`,
+    `- How projects work: free discovery call → fixed-scope quote → build in the client's own accounts → testing on real examples → handover with documentation and a support period.`,
+    `- Profiles: ${[...site.socials, ...site.listings].filter((s) => s.href).map((s) => `${s.label} ${s.href}`).join(" · ")}`,
+    "",
+    "## Starting prices (USD, one-off unless stated; third-party subscriptions billed separately)",
+    ...services.filter((s) => servicePricing[s.slug]).map((s) => `- ${s.title}: ${servicePricing[s.slug].map((p) => `${p.name} $${p.price}${p.billing === "monthly" ? "/month" : ""}`).join(", ")} — ${u(`/services/${s.slug}`)}`),
     "",
     "## Key pages",
     `- [Services](${u("/services")}): all automation services and packages`,

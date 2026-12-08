@@ -8,7 +8,7 @@ export const services: Service[] = [
     icon: "bot",
     pillar: "automation",
     headline: "AI Automation Services for Growing Businesses",
-    seoTitle: "AI Automation Services & Agency",
+    seoTitle: "AI Automation Services for Small Businesses",
     metaDescription:
       "We design AI-powered workflows that remove repetitive admin, connect your tools and keep your team focused on customers. Serving clients worldwide.",
     answer: {
@@ -77,7 +77,7 @@ export const services: Service[] = [
     icon: "chat",
     pillar: "chatbots",
     headline: "Custom AI Chatbot Development for Business Websites",
-    seoTitle: "AI Chatbot Development Services",
+    seoTitle: "AI Chatbot Development Services for Business",
     metaDescription:
       "Custom AI chatbots grounded in your own content. Answer approved questions, qualify visitors and send enquiries to your CRM — with clear hand-off to humans.",
     answer: {
@@ -195,7 +195,7 @@ export const services: Service[] = [
     icon: "crm",
     pillar: "crm",
     headline: "CRM & Sales Automation That Your Team Will Actually Use",
-    seoTitle: "CRM Automation Services",
+    seoTitle: "CRM Automation Services: HubSpot, GHL & More",
     metaDescription:
       "CRM setup and sales automation: lead capture, assignment, pipeline stages, reminders and follow-ups. HubSpot, GoHighLevel, Zoho and more.",
     answer: {
@@ -355,7 +355,7 @@ export const services: Service[] = [
     icon: "process",
     pillar: "automation",
     headline: "Workflow Automation Services for Small and Medium Businesses",
-    seoTitle: "Workflow Automation Services",
+    seoTitle: "Workflow Automation Services: n8n, Make, Zapier",
     metaDescription:
       "Workflow automation services that connect your apps with n8n, Make, Zapier or Power Automate — with error handling, logging and documentation.",
     answer: {

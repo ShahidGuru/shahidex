@@ -80,7 +80,7 @@ export const integrations: Integration[] = [
   {
     slug: "power-automate", name: "Microsoft Power Automate", kind: "automation", icon: "process",
     short: "Automation inside Microsoft 365 — Outlook, Teams, SharePoint, Excel and beyond.",
-    seoTitle: "Microsoft Power Automate Consulting & Flows",
+    seoTitle: "Power Automate Consulting Services for Microsoft 365",
     metaDescription: "Power Automate consulting for businesses on Microsoft 365: cloud flows, approvals, SharePoint and Teams automation with governance.",
     answer: { q: "What is Microsoft Power Automate?", a: "Power Automate is Microsoft's workflow automation service. It builds 'flows' that automate tasks across Microsoft 365 apps such as Outlook, Teams, SharePoint and Excel, plus many third-party services, and includes approvals and desktop automation. Licensing depends on your Microsoft plan and the connectors used." },
     goodFit: ["Businesses standardised on Microsoft 365", "Approval workflows in Teams or Outlook", "SharePoint document processes"],

@@ -37,6 +37,9 @@ export const organizationSchema = () => ({
   slogan: site.tagline,
   description: site.description,
   email: site.contact.email,
+  telephone: `+${site.contact.whatsapp}`,
+  foundingDate: "2026",
+  address: { "@type": "PostalAddress", addressLocality: "Bhakkar", addressRegion: "Punjab", postalCode: "30000", addressCountry: "PK" },
   areaServed: site.markets,
   knowsAbout: site.expertise,
   founder: {
@@ -46,7 +49,7 @@ export const organizationSchema = () => ({
     sameAs: site.founder.profiles.map((p) => p.href),
   },
   contactPoint: [
-    { "@type": "ContactPoint", contactType: "sales", email: site.contact.email, availableLanguage: ["English"] },
+    { "@type": "ContactPoint", contactType: "sales", email: site.contact.email, telephone: `+${site.contact.whatsapp}`, url: absoluteUrl("/contact"), availableLanguage: ["English", "Urdu"] },
   ],
   sameAs: [...site.socials, ...site.listings].filter((s) => s.href).map((s) => s.href),
 });
