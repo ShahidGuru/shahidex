@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { emailButton, escHtml, p, renderEmail } from "@/lib/email-template";
 
 /**
  * POST /api/chat/alert  { conversationId }   Authorization: Bearer <user access token>
@@ -9,7 +10,6 @@ import { NextResponse } from "next/server";
  * returns who to email. Customer → owner alert to CHAT_ALERT_TO (hello@shahidex.com);
  * owner → "new reply" email to the customer.
  */
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 type Claim = { to: "admin" | "customer"; email: string | null; name: string | null; preview?: string } | null;
 
@@ -38,32 +38,36 @@ export async function POST(req: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return NextResponse.json({ ok: true, sent: false, reason: "email not configured" });
 
-  let to: string, subject: string, html: string, replyTo: string | undefined;
+  let to: string, subject: string, html: string;
   if (claim.to === "admin") {
     to = process.env.CHAT_ALERT_TO || "hello@shahidex.com";
     const who = claim.name || claim.email || "A customer";
-    subject = `💬 New message from ${who}`;
-    replyTo = undefined; // replies must go through the site chat so they stay in the thread
-    html = `<div style="font:15px/1.5 Arial,sans-serif;color:#111">
-      <p><b>${esc(who)}</b>${claim.email ? ` (${esc(claim.email)})` : ""} sent you a message on shahidex.com:</p>
-      <blockquote style="margin:12px 0;padding:10px 14px;border-left:3px solid #287bff;background:#f4f7ff">${esc(claim.preview || "📎 Attachment").replace(/\n/g, "<br>")}</blockquote>
-      <p><a href="${site}/messages" style="display:inline-block;background:#287bff;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">Reply in your inbox</a></p>
-      <p style="color:#777;font-size:12px">You'll get at most one alert per conversation every 10 minutes.</p></div>`;
+    subject = `New message from ${who} on shahidex.com`;
+    html = renderEmail({
+      audience: "owner",
+      preheader: (claim.preview || "Sent you a file").slice(0, 120),
+      heading: `New message from ${who}`,
+      body: `${p(`<strong>${escHtml(who)}</strong>${claim.email ? ` (${escHtml(claim.email)})` : ""} sent you a message:`)}
+        <div style="margin:0 0 6px;padding:14px 16px;border-left:3px solid #287bff;background:#f2f6ff;border-radius:0 10px 10px 0;color:#0b1b33">${escHtml(claim.preview || "📎 Attachment").replace(/\n/g, "<br>")}</div>
+        ${emailButton("Reply in your inbox", `${site}/messages`)}`,
+      footerNote: "Replies must be sent from the website so they stay in the customer's chat. You'll get at most one alert per conversation every 10 minutes.",
+    });
   } else {
     if (!claim.email) return NextResponse.json({ ok: true, sent: false });
     to = claim.email;
-    subject = "Shahid replied to your message";
-    html = `<div style="font:15px/1.5 Arial,sans-serif;color:#111">
-      <p>Hi ${esc(claim.name?.split(" ")[0] || "there")},</p>
-      <p>You have a new reply from Shahid at Shahidex.</p>
-      <p><a href="${site}/messages" style="display:inline-block;background:#287bff;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">Read and reply</a></p>
-      <p style="color:#777;font-size:12px">You're receiving this because you have an open conversation on shahidex.com.</p></div>`;
+    subject = "Shahid from Shahidex replied to your message";
+    html = renderEmail({
+      preheader: "You have a new reply in your Shahidex chat.",
+      heading: "You have a new reply",
+      body: `${p(`Hi ${escHtml(claim.name?.split(" ")[0] || "there")},`)}${p("Shahid has replied to your message on shahidex.com. Open your chat to read it and continue the conversation.")}${emailButton("Read and reply", `${site}/messages`)}${p('Kind regards,<br><strong>The Shahidex team</strong>')}`,
+      footerNote: "You're receiving this because you have an open conversation on shahidex.com. For your privacy, message contents are only shown after you sign in.",
+    });
   }
 
   const sent = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    body: JSON.stringify({ from, to: [to], subject, html }),
     signal: AbortSignal.timeout(8000),
   }).catch(() => null);
   return NextResponse.json({ ok: true, sent: Boolean(sent?.ok) });

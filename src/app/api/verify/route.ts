@@ -1,3 +1,4 @@
+import { emailCode, p as para, renderEmail } from "@/lib/email-template";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isBotRequest } from "@/lib/security/bot";
@@ -24,8 +25,8 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       from: process.env.EMAIL_FROM || "Shahidex <onboarding@resend.dev>",
       to: [email],
-      subject: `${code} is your Shahidex verification code`,
-      html: `<div style="font:15px/1.6 Arial,sans-serif;color:#111"><p>Your verification code is:</p><p style="font:700 30px/1 Arial;letter-spacing:6px">${code}</p><p style="color:#666">It expires in 10 minutes. If you didn't request it, you can ignore this email.</p><p>— Shahidex</p></div>`,
+      subject: `Your Shahidex verification code: ${code}`,
+      html: renderEmail({ preheader: `Your code is ${code}. It expires in 10 minutes.`, heading: "Confirm your email address", body: `${para("Use this code to confirm your email address on shahidex.com:")}${emailCode(code)}${para("The code expires in 10 minutes.")}`, footerNote: "If you didn't request this code, you can safely ignore this email." }),
     }),
     signal: AbortSignal.timeout(8000),
   }).catch(() => null);

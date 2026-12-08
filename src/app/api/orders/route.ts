@@ -60,7 +60,7 @@ export async function POST(req: Request) {
   const whatsappText = `🛒 New order ${ref}\n${svc.title} — ${pkg.name} (${price})\n${o.full_name} · ${o.email}${o.whatsapp ? ` · ${o.whatsapp}` : ""}${o.country ? `\nCountry: ${o.country}` : ""}${o.notes ? `\nNotes: ${o.notes}` : ""}`;
 
   const notified = await notifyOwnerAndCustomer({
-    subject: `New order ${ref}: ${svc.title} — ${pkg.name} (${price})`,
+    subject: `New order ${ref} · ${svc.title} — ${pkg.name} (${price})`,
     rows,
     whatsappText,
     ownerExtraHtml: quickInvoiceHtml({
@@ -71,8 +71,8 @@ export async function POST(req: Request) {
     customer: {
       email: o.email,
       name: o.full_name,
-      subject: `We've received your order ${ref} — ${svc.title}`,
-      html: customerEmailHtml(o.full_name, `Thanks for choosing the ${pkg.name} package for ${svc.title}. We'll confirm the scope and send your invoice via Contra.`, rows.slice(0, 3), site.contact.whatsapp),
+      subject: `Order ${ref} confirmed — ${svc.title} (${pkg.name})`,
+      html: customerEmailHtml(o.full_name, `Thank you for choosing the ${pkg.name} package for ${svc.title}. Next, we'll confirm the scope with you and send your invoice securely via Contra.`, rows.slice(0, 3), site.contact.whatsapp, { heading: `Your order ${ref} is confirmed`, preheader: `We've received your ${pkg.name} order — here's what happens next.` }),
     },
   });
   await Promise.allSettled([

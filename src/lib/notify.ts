@@ -1,4 +1,5 @@
 import "server-only";
+import { emailButton, emailRows, escHtml, p as para, renderEmail } from "./email-template";
 
 /**
  * Owner/customer notifications for new orders and enquiries. Every channel is best-effort:
@@ -16,12 +17,6 @@ export type Notified = { email_owner?: string; email_customer?: string; whatsapp
 const ownerEmail = () => process.env.NOTIFY_EMAIL_TO || "";
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function table(rows: [string, string | undefined | null][]) {
-  return `<table cellpadding="6" style="border-collapse:collapse;font:14px/1.4 Arial,sans-serif">${rows
-    .filter(([, v]) => v)
-    .map(([k, v]) => `<tr><td style="color:#555;border-bottom:1px solid #eee"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #eee">${esc(String(v)).replace(/\n/g, "<br>")}</td></tr>`)
-    .join("")}</table>`;
-}
 
 async function resend(to: string, subject: string, html: string, replyTo?: string) {
   const res = await fetch("https://api.resend.com/emails", {
@@ -75,7 +70,12 @@ export async function notifyOwnerAndCustomer(opts: {
   customer?: { email: string; name: string; subject: string; html: string };
 }): Promise<Notified> {
   const owner = ownerEmail();
-  const ownerHtml = `<h2 style="font:600 18px Arial">${esc(opts.subject)}</h2>${table(opts.rows)}${opts.ownerExtraHtml ?? ""}`;
+  const ownerHtml = renderEmail({
+    audience: "owner",
+    preheader: opts.subject,
+    heading: opts.subject,
+    body: `${emailRows(opts.rows)}${opts.customer?.email ? para(`Reply to this email to answer ${escHtml(opts.customer.name || "the customer")} directly.`) : ""}${opts.ownerExtraHtml ?? ""}`,
+  });
   const replyTo = opts.customer?.email;
   const [email_owner, email_customer, whatsapp_owner] = await Promise.all([
     settle(async () => {
@@ -88,14 +88,12 @@ export async function notifyOwnerAndCustomer(opts: {
   return { email_owner, email_customer, whatsapp_owner };
 }
 
-export const customerEmailHtml = (name: string, intro: string, rows: [string, string | undefined | null][], whatsappDigits: string) => `
-<div style="font:14px/1.6 Arial,sans-serif;color:#111;max-width:560px">
-  <p>Hi ${esc(name.split(" ")[0] || name)},</p>
-  <p>${esc(intro)}</p>
-  ${table(rows)}
-  <p>We'll reply within an hour. If you'd like to talk now, message us on WhatsApp: <a href="https://wa.me/${whatsappDigits}">+${whatsappDigits}</a>.</p>
-  <p>— Shahidex<br><span style="color:#666">Intelligent Systems. Smarter Businesses.</span></p>
-</div>`;
+export const customerEmailHtml = (name: string, intro: string, rows: [string, string | undefined | null][], whatsappDigits: string, opts?: { heading?: string; preheader?: string }) =>
+  renderEmail({
+    preheader: opts?.preheader ?? intro,
+    heading: opts?.heading ?? "Thank you — we've got it",
+    body: `${para(`Hi ${escHtml(name.split(" ")[0] || name)},`)}${para(escHtml(intro))}${emailRows(rows)}${para("Shahid will personally review your details and reply within a few hours on working days.")}${emailButton("Book a free 30-minute call", "https://shahidex.com/book-a-call")}${para(`Prefer to talk now? Message us on <a href="https://wa.me/${whatsappDigits}" style="color:#287bff">WhatsApp (+${whatsappDigits})</a> or simply reply to this email.`)}${para('Kind regards,<br><strong>Shahid Iqbal</strong><br><span style="color:#7a879c">Founder, Shahidex</span>')}`,
+  });
 
 /** Owner-email box for creating the Contra invoice straight away instead of waiting for the scheduled draft. */
 export function quickInvoiceHtml(o: { name: string; email: string; company?: string | null; line: string; amount: number }) {

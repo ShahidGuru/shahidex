@@ -105,14 +105,14 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
         ["Found us via", sourceLabel(input.referrer, input.utm_source)],
       ];
       await notifyOwnerAndCustomer({
-        subject: `New enquiry: ${input.full_name}${services ? ` — ${services}` : ""}`,
+        subject: `New enquiry from ${input.full_name}${services ? ` · ${services}` : ""}`,
         rows,
         whatsappText: `📩 New enquiry (${input.source})\n${input.full_name} · ${input.email}${input.whatsapp ? ` · WA ${input.whatsapp}` : ""}${input.phone ? ` · ${input.phone}` : ""}\nPrefers: ${input.preferred_contact ?? "email"}${services ? `\nServices: ${services}` : ""}${input.budget_range ? `\nBudget: ${input.budget_range}` : ""}${input.project_description ? `\n${input.project_description.slice(0, 400)}` : ""}`,
         customer: {
           email: input.email,
           name: input.full_name,
-          subject: "We've received your enquiry — Shahidex",
-          html: customerEmailHtml(input.full_name, "Thanks for getting in touch. Here's a copy of what you sent us:", rows.filter(([k]) => ["Services", "Budget", "Timeline", "Message"].includes(k)), site.contact.whatsapp),
+          subject: "Thanks for contacting Shahidex — we've received your enquiry",
+          html: customerEmailHtml(input.full_name, "Thank you for getting in touch with Shahidex. Here is a copy of the details you sent us:", rows.filter(([k]) => ["Services", "Budget", "Timeline", "Message"].includes(k)), site.contact.whatsapp, { heading: "We've received your enquiry", preheader: "Thanks for getting in touch — Shahid will reply within a few hours." }),
         },
       }).catch(() => undefined);
     }
