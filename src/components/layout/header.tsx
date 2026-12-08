@@ -39,9 +39,8 @@ const nav: NavEntry[] = [
   },
   { label: "Industries", href: "/industries", cols: "grid-cols-2", width: "w-[560px]", groups: [{ items: industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })) }] },
   { label: "Solutions", href: "/solutions", cols: "grid-cols-2", width: "w-[680px]", groups: [{ items: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name, icon: s.icon, text: s.short })) }] },
-  { label: "Case Studies", href: "/case-studies" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Resources", href: "/resources" },
+  { label: "Pricing", href: "/pricing" },
   {
     label: "About",
     href: "/about",
@@ -51,8 +50,6 @@ const nav: NavEntry[] = [
       {
         items: [
           { href: "/about", label: "About Shahidex", icon: "briefcase", text: "Who we are and how we work" },
-          { href: "/pricing", label: "Pricing", icon: "crm", text: "Clear starting prices" },
-          { href: "/portfolio", label: "Portfolio", icon: "plug", text: "Systems we've built" },
           { href: "/faq", label: "FAQ", icon: "headset", text: "Answers to common questions" },
           { href: "/contact", label: "Contact", icon: "chat", text: "Talk to our team" },
         ],
@@ -110,9 +107,11 @@ export function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:px-8">
-        <Logo />
+        <div className="shrink-0">
+          <Logo />
+        </div>
 
-        <nav aria-label="Main" className="relative hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1" onMouseLeave={() => setOpen(null)}>
+        <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex 2xl:gap-2" onMouseLeave={() => setOpen(null)}>
           {nav.map((n) => (
             <div key={n.label} onMouseEnter={() => setOpen(n.groups ? n.label : null)}>
               <Link
@@ -174,7 +173,8 @@ export function Header() {
           <AccountButton />
           <span className="hidden sm:block">
             <ButtonLink href="/book-a-call" arrow className="whitespace-nowrap">
-              Book a Discovery Call
+              <span className="2xl:hidden">Book a Call</span>
+              <span className="hidden 2xl:inline">Book a Discovery Call</span>
             </ButtonLink>
           </span>
           <button
