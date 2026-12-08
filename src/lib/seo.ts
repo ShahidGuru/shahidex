@@ -48,7 +48,7 @@ export const organizationSchema = () => ({
   contactPoint: [
     { "@type": "ContactPoint", contactType: "sales", email: site.contact.email, availableLanguage: ["English"] },
   ],
-  sameAs: site.socials.filter((s) => s.href).map((s) => s.href),
+  sameAs: [...site.socials, ...site.listings].filter((s) => s.href).map((s) => s.href),
 });
 
 export const websiteSchema = () => ({

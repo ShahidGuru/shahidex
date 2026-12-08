@@ -34,6 +34,10 @@ export const site = {
     { label: "YouTube", href: "" },
     { label: "X", href: "" },
   ],
+  /** Third-party business listings (used in Organization sameAs, not shown as footer icons). */
+  listings: [
+    { label: "Crunchbase", href: "https://www.crunchbase.com/organization/shahidex" },
+  ],
   /** Public, verifiable founder details (from his own public profiles). */
   founder: {
     name: "Shahid Iqbal",
