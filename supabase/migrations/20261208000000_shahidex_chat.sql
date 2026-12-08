@@ -1,0 +1,6 @@
+-- Customer accounts + real-time chat (applied via Supabase MCP on 2026-12-08 as "shahidex_chat" and "shahidex_chat_hardening").
+-- Tables: public.shx_profiles, public.shx_conversations, public.shx_messages (RLS: customer sees own, admin sees all)
+-- Admin = verified email listed in shahidex_private.chat_admins (shahidspeedywebsite@gmail.com, hello@shahidex.com).
+-- RPCs: shx_is_admin(), shx_mark_read(conv), shx_claim_alert(conv) (throttled email alerts).
+-- Storage: private bucket "shx-chat", 10 MB limit, path <conversation_id>/<uuid>-<file>.
+-- See the live definitions with: select pg_get_functiondef('public.shx_claim_alert'::regproc);

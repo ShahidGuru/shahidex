@@ -7,6 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "./logo";
 import { SearchDialog } from "./search-dialog";
+import { AccountButton } from "@/components/auth/account-button";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { services } from "@/content/services";
@@ -170,6 +171,7 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-2">
           <SearchDialog />
+          <AccountButton />
           <span className="hidden sm:block">
             <ButtonLink href="/book-a-call" arrow className="whitespace-nowrap">
               Book a Discovery Call
@@ -232,6 +234,7 @@ export function Header() {
                   )}
                 </motion.div>
               ))}
+              <AccountButton variant="drawer" />
               <ButtonLink href="/book-a-call" arrow size="lg" className="mt-4">
                 Book a Free Discovery Call
               </ButtonLink>
