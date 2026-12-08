@@ -30,7 +30,7 @@ export const site = {
   },
   socials: [
     // TODO(owner): add real profile URLs. Empty URLs are hidden.
-    { label: "LinkedIn", href: "" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/shahidex/" },
     { label: "YouTube", href: "" },
     { label: "X", href: "" },
   ],
