@@ -11,7 +11,7 @@ export const whatIsWorkflowAutomation: Article = {
   tags: ["workflow automation", "no-code", "n8n", "Zapier", "Make"],
   icon: "process",
   date: "2026-12-01",
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   readMins: 10,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-01", notes: "Approved by the owner for publication" },
@@ -129,5 +129,6 @@ export const whatIsWorkflowAutomation: Article = {
       "**Measure one number** (response time, hours saved, invoices paid on time) and review it after a month.",
     ] },
     { p: "If you'd rather have it built and documented for you, our [workflow automation service](/services/workflow-automation) starts with a short assessment and comes with fixed-price packages on the [pricing page](/pricing)." },
+    { p: "Regional guides: [business automation in Qatar](/blog/business-automation-qatar) and [workflow and CRM automation in Israel](/blog/ai-automation-israel)." },
   ],
 };

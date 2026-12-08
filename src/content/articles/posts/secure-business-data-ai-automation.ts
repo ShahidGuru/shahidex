@@ -11,6 +11,7 @@ export const secureBusinessDataAiAutomation: Article = {
   tags: ["security", "data protection", "AI automation"],
   icon: "shield",
   date: "2026-12-03",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },
@@ -70,5 +71,6 @@ export const secureBusinessDataAiAutomation: Article = {
     { h2: "Regulated data" },
     { p: "Health, financial and legal data carry extra obligations — see our guide to [AI in healthcare practices](/blog/ai-automation-healthcare-practices). Confirm requirements with your compliance adviser." },
     { p: "Keep automations healthy with [monitoring and maintenance](/blog/monitor-maintain-automation), and read [what AI automation is](/blog/what-is-ai-automation) for the basics." },
+    { p: "Selling in the Middle East? See our country guides: [UAE data rules for automation](/blog/ai-automation-agency-uae), [Saudi PDPL and chatbots](/blog/ai-chatbot-saudi-arabia), [Qatar PDPPL for small businesses](/blog/business-automation-qatar) and [Israel privacy Amendment 13](/blog/ai-automation-israel)." },
   ],
 };

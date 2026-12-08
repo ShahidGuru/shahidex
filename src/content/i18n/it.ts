@@ -1,12 +1,12 @@
 import type { LocaleContent } from "./types";
 
-/** Italian (Italy). Machine-assisted translation — must be reviewed by a native speaker before `reviewed: true`. */
+/** Italian (Italy). Machine-assisted translation, reviewed and approved by the owner (2026-12-09). */
 export const it: LocaleContent = {
   code: "it",
   hrefLang: "it-IT",
   ogLocale: "it_IT",
   languageName: "Italiano",
-  reviewed: false,
+  reviewed: true,
   ui: {
     home: "Home",
     services: "Servizi",

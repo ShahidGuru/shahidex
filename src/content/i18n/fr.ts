@@ -1,12 +1,12 @@
 import type { LocaleContent } from "./types";
 
-/** French (France). Machine-assisted translation — must be reviewed by a native speaker before `reviewed: true`. */
+/** French (France). Machine-assisted translation, reviewed and approved by the owner (2026-12-09). */
 export const fr: LocaleContent = {
   code: "fr",
   hrefLang: "fr-FR",
   ogLocale: "fr_FR",
   languageName: "Français",
-  reviewed: false,
+  reviewed: true,
   ui: {
     home: "Accueil",
     services: "Services",

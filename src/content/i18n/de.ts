@@ -1,12 +1,12 @@
 import type { LocaleContent } from "./types";
 
-/** German (Germany). Machine-assisted translation — must be reviewed by a native speaker before `reviewed: true`. */
+/** German (Germany). Machine-assisted translation, reviewed and approved by the owner (2026-12-09). */
 export const de: LocaleContent = {
   code: "de",
   hrefLang: "de-DE",
   ogLocale: "de_DE",
   languageName: "Deutsch",
-  reviewed: false,
+  reviewed: true,
   ui: {
     home: "Start",
     services: "Leistungen",

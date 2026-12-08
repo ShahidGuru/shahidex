@@ -11,6 +11,7 @@ export const aiChatbotDevelopmentCost: Article = {
   tags: ["AI chatbot", "pricing", "chatbot cost"],
   icon: "chat",
   date: "2026-12-02",
+  updated: "2026-12-09",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-02", notes: "Approved by the owner for publication" },
@@ -112,5 +113,6 @@ export const aiChatbotDevelopmentCost: Article = {
       "**Review transcripts monthly** to fix weak answers instead of paying for more features.",
     ] },
     { p: "For the wider picture beyond chatbots, read [how much AI business automation costs](/blog/ai-automation-cost). To get started, see our [AI chatbot development service](/services/ai-chatbot-development) or compare packages on the [pricing page](/pricing)." },
+    { p: "Building for the Gulf? Read [AI chatbots in Saudi Arabia](/blog/ai-chatbot-saudi-arabia) and [AI automation in the UAE](/blog/ai-automation-agency-uae) for Arabic/English and WhatsApp requirements." },
   ],
 };
