@@ -58,7 +58,7 @@ export const site = {
     "AI automation", "AI chatbot development", "AI agents", "AI receptionists", "CRM automation", "CRM integration",
     "Workflow automation", "Business process automation", "API integrations", "Website development", "SEO", "Shopify store development",
   ],
-  markets: ["United States", "United Kingdom", "Canada", "Australia", "Germany", "France", "Worldwide"],
+  markets: ["United States", "United Kingdom", "Canada", "Australia", "Germany", "France", "Italy", "United Arab Emirates", "Saudi Arabia", "Qatar", "Israel", "Worldwide"],
 } as const;
 
 export type Site = typeof site;

@@ -25,7 +25,7 @@ export function GET() {
     "## Company facts",
     `- Name: ${site.name} (${site.url})`,
     `- What it does: AI automation agency — AI chatbots, AI receptionists, AI agents, CRM automation, workflow automation (n8n, Make, Zapier, Power Automate) and API integrations for small and mid-sized service businesses.`,
-    `- Founder: ${site.founder.name}. Founded 2026. Remote-first; based in Pakistan, working with clients in the US, UK, Canada, Australia and Europe.`,
+    `- Founder: ${site.founder.name}. Founded 2026. Remote-first; based in Pakistan, working with clients in the US, UK, Canada, Australia, Europe (Germany, France, Italy) and the Middle East (UAE, Saudi Arabia, Qatar, Israel).`,
     `- Contact: ${site.contact.email} · WhatsApp +${site.contact.whatsapp} · Book a free 30-minute call: ${u("/book-a-call")}`,
     `- How projects work: free discovery call → fixed-scope quote → build in the client's own accounts → testing on real examples → handover with documentation and a support period.`,
     `- Profiles: ${[...site.socials, ...site.listings].filter((s) => s.href).map((s) => `${s.label} ${s.href}`).join(" · ")}`,
