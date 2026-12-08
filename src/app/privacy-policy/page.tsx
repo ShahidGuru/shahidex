@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 import { LegalPage } from "@/components/inner/legal";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Privacy Policy", description: `How ${site.name} collects, uses and protects personal information.`, path: "/privacy-policy" });
+export const metadata: Metadata = pageMetadata({ title: "Privacy Policy", description: `How ${site.name} collects, uses, stores and protects personal information from website visitors, enquiries, orders and clients, and your rights.`, path: "/privacy-policy" });
 
 export default function PrivacyPage() {
   return (

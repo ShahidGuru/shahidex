@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/inner/legal";
 import { CookieSettingsButton } from "@/components/inner/cookie-settings-button";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Cookie Policy", description: `How ${site.name} uses cookies and similar technologies.`, path: "/cookie-policy" });
+export const metadata: Metadata = pageMetadata({ title: "Cookie Policy", description: `How ${site.name} uses cookies and similar technologies, which analytics are cookieless, and how to change your cookie preferences.`, path: "/cookie-policy" });
 
 export default function CookiePage() {
   return (

@@ -9,8 +9,8 @@ export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();
 
 /** Build consistent page metadata with canonical + Open Graph + Twitter cards. */
 export function pageMetadata({
-  title, description, path, noindex = false, type = "website",
-}: { title: string; description: string; path: string; noindex?: boolean; type?: "website" | "article" }): Metadata {
+  title, description, path, noindex = false, type = "website", image, publishedTime, modifiedTime,
+}: { title: string; description: string; path: string; noindex?: boolean; type?: "website" | "article"; image?: { url: string; alt: string }; publishedTime?: string; modifiedTime?: string }): Metadata {
   const url = absoluteUrl(path);
   description = clampText(description);
   return {
@@ -18,8 +18,12 @@ export function pageMetadata({
     description,
     alternates: { canonical: url },
     robots: noindex ? { index: false, follow: true } : undefined,
-    openGraph: { title, description, url, type, siteName: site.name, images: [{ url: absoluteUrl(site.logo.full), width: 1672, height: 941, alt: site.name }] },
-    twitter: { card: "summary_large_image", title, description, images: [absoluteUrl(site.logo.full)] },
+    openGraph: {
+      title, description, url, type, siteName: site.name,
+      images: [image ? { url: image.url, width: 1200, height: 630, alt: image.alt } : { url: absoluteUrl(site.logo.full), width: 1672, height: 941, alt: site.name }],
+      ...(type === "article" && publishedTime ? { publishedTime, modifiedTime: modifiedTime ?? publishedTime } : {}),
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image?.url ?? absoluteUrl(site.logo.full)] },
   };
 }
 
@@ -91,7 +95,7 @@ export const faqSchema = (faqs: FAQ[]) => ({
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
-export const articleSchema = (a: { title: string; description: string; path: string; date: string; updated?: string; author?: { name: string; url?: string; isPerson: boolean; sameAs?: string[] }; keywords?: string[] }) => ({
+export const articleSchema = (a: { title: string; description: string; path: string; date: string; updated?: string; author?: { name: string; url?: string; isPerson: boolean; sameAs?: string[] }; keywords?: string[]; image?: string; section?: string }) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: a.title,
@@ -99,10 +103,14 @@ export const articleSchema = (a: { title: string; description: string; path: str
   datePublished: a.date,
   dateModified: a.updated ?? a.date,
   mainEntityOfPage: absoluteUrl(a.path),
+  url: absoluteUrl(a.path),
   inLanguage: "en",
+  isPartOf: { "@type": "Blog", "@id": absoluteUrl("/blog#blog"), name: `${site.name} Blog`, url: absoluteUrl("/blog") },
+  ...(a.image ? { image: [a.image] } : {}),
+  ...(a.section ? { articleSection: a.section } : {}),
   ...(a.keywords?.length ? { keywords: a.keywords.join(", ") } : {}),
   author: a.author?.isPerson
     ? { "@type": "Person", name: a.author.name, ...(a.author.url ? { url: a.author.url } : {}), ...(a.author.sameAs?.length ? { sameAs: a.author.sameAs } : {}) }
-    : { "@type": "Organization", name: site.name, url: site.url },
-  publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl(site.logo.mark) } },
+    : { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: site.name, url: site.url },
+  publisher: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl(site.logo.mark) } },
 });

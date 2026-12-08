@@ -7,7 +7,9 @@ import { PricingExplorer } from "@/components/pricing/pricing-explorer";
 import { services } from "@/content/services";
 import { FinalCta } from "@/components/home/sections-b";
 import { Reveal, SpotlightCard } from "@/components/ui/motion";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, serviceSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { servicePricing } from "@/content/service-pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing — Automation, AI, CRM, Web & SEO Packages",
@@ -53,6 +55,18 @@ export default function PricingPage() {
         </div>
       </Section>
       <FinalCta />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Shahidex services and starting prices",
+          itemListElement: services.map((sv, i) => {
+            const { "@context": _ctx, ...item } = serviceSchema({ name: sv.title, description: sv.short, path: `/services/${sv.slug}`, offers: servicePricing[sv.slug] });
+            void _ctx;
+            return { "@type": "ListItem", position: i + 1, item };
+          }),
+        }}
+      />
     </>
   );
 }

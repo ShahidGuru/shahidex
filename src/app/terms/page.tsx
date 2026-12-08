@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 import { LegalPage } from "@/components/inner/legal";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Terms and Conditions", description: `Terms for using the ${site.name} website.`, path: "/terms" });
+export const metadata: Metadata = pageMetadata({ title: "Terms and Conditions", description: `Terms and conditions for using the ${site.name} website, ordering AI automation services, payments, intellectual property and liability.`, path: "/terms" });
 
 export default function TermsPage() {
   return (
