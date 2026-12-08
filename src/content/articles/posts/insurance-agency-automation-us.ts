@@ -9,7 +9,7 @@ export const insuranceAgencyAutomationUs: Article = {
   category: "Industry Guides",
   tags: ["insurance agencies", "CRM", "renewals", "United States"],
   icon: "shield",
-  date: "2026-12-09",
+  date: "2026-12-08",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-09", notes: "Approved by the owner for publication" },

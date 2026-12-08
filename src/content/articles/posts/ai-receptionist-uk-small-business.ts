@@ -9,7 +9,7 @@ export const aiReceptionistUkSmallBusiness: Article = {
   category: "AI Receptionist",
   tags: ["AI receptionist", "UK GDPR", "United Kingdom", "small business"],
   icon: "headset",
-  date: "2026-12-09",
+  date: "2026-12-08",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-09", notes: "Approved by the owner for publication" },

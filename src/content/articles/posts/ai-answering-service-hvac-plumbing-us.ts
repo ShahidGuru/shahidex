@@ -9,7 +9,7 @@ export const aiAnsweringServiceHvacPlumbingUs: Article = {
   category: "AI Receptionist",
   tags: ["HVAC", "plumbing", "home services", "answering service", "United States"],
   icon: "thermo",
-  date: "2026-12-09",
+  date: "2026-12-08",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-09", notes: "Approved by the owner for publication" },

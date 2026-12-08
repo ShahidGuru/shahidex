@@ -11,7 +11,7 @@ export const whatIsAnAiReceptionist: Article = {
   tags: ["AI receptionist", "phone automation"],
   icon: "phone",
   date: "2026-12-01",
-  updated: "2026-12-09",
+  updated: "2026-12-08",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-01", notes: "Approved by the owner for publication" },

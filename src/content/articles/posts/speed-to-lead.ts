@@ -11,7 +11,7 @@ export const speedToLead: Article = {
   tags: ["speed to lead", "lead response time", "follow-up"],
   icon: "bolt",
   date: "2026-12-03",
-  updated: "2026-12-09",
+  updated: "2026-12-08",
   readMins: 8,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

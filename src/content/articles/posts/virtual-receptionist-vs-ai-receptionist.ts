@@ -11,7 +11,7 @@ export const virtualVsAiReceptionist: Article = {
   tags: ["AI receptionist", "virtual receptionist", "comparison"],
   icon: "phone",
   date: "2026-12-01",
-  updated: "2026-12-09",
+  updated: "2026-12-08",
   readMins: 7,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-01", notes: "Approved by the owner for publication" },

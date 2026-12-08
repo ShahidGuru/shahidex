@@ -9,7 +9,7 @@ export const makingTaxDigitalAutomationAccountantsUk: Article = {
   category: "Workflow Automation",
   tags: ["accountants", "Making Tax Digital", "MTD ITSA", "United Kingdom"],
   icon: "clipboard",
-  date: "2026-12-09",
+  date: "2026-12-08",
   readMins: 10,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-09", notes: "Approved by the owner for publication" },

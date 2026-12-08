@@ -11,7 +11,7 @@ export const automateReviewRequests: Article = {
   tags: ["reviews", "customer feedback", "reputation"],
   icon: "sparkle",
   date: "2026-12-03",
-  updated: "2026-12-09",
+  updated: "2026-12-08",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

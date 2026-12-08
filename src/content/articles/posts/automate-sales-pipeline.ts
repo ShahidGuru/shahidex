@@ -11,7 +11,7 @@ export const automateSalesPipeline: Article = {
   tags: ["sales pipeline", "CRM automation", "sales automation"],
   icon: "filter",
   date: "2026-12-03",
-  updated: "2026-12-09",
+  updated: "2026-12-08",
   readMins: 10,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-03", notes: "Approved by the owner; scheduled drip publication on its date" },

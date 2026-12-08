@@ -9,7 +9,7 @@ export const aiReceptionistDentalOfficeUs: Article = {
   category: "AI Receptionist",
   tags: ["dental", "AI receptionist", "HIPAA", "United States"],
   icon: "tooth",
-  date: "2026-12-09",
+  date: "2026-12-08",
   readMins: 9,
   status: "Published",
   review: { humanApproved: true, reviewer: "Shahid Iqbal (owner)", date: "2026-12-09", notes: "Approved by the owner for publication" },
