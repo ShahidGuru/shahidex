@@ -3,11 +3,11 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Instant AI reply to new leads (under 60 seconds)\n\nMost leads go cold within the hour. This workflow answers every web-form lead straight away with a short, personal email written by AI, logs the lead in Google Sheets and pings your team in Slack.\n\n### How it works\n1. Your form (Webflow, WordPress, Typeform, Tally, Jotform...) POSTs the lead to the webhook.\n2. Fields are normalised and the email is checked.\n3. The form gets an instant 200 response.\n4. OpenAI drafts a reply that answers the enquiry and offers your booking link.\n5. Gmail sends it, the lead is added to Google Sheets and Slack is notified.\n\n### Setup (about 10 minutes)\n1. Edit **Config**: business name, what you do, booking link, sender name, Slack channel.\n2. Add credentials to **OpenAI**, **Gmail**, **Google Sheets** and **Slack**.\n3. In **Log lead**, paste your sheet URL. Row 1 headers: received_at, name, email, phone, company, source, message, reply_subject, reply_sent.\n4. Point your form's webhook at the **New lead** production URL and activate.\n\nAccepted field names: name / full_name / first_name, email, phone, company, message / enquiry, source.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
-        "height": 640,
+        "content": "## Instant AI reply to new leads (under 60 seconds)\n\nMost leads go cold within the hour. This workflow answers every web-form lead straight away with a short, personal email written by AI, logs the lead in Google Sheets and pings your team in Slack.\n\n### How it works\n1. Your form (Webflow, WordPress, Typeform, Tally, Jotform...) POSTs the lead to the webhook.\n2. Fields are normalised and the email is checked.\n3. The form gets an instant 200 response.\n4. OpenAI drafts a reply that answers the enquiry and offers your booking link.\n5. Gmail sends it, the lead is added to Google Sheets and Slack is notified.\n\n### Setup (about 10 minutes)\n1. Edit **Config**: business name, what you do, booking link, sender name, Slack channel.\n2. Add credentials to **OpenAI**, **Gmail**, **Google Sheets** and **Slack**.\n3. In **Log lead**, paste your sheet URL. Row 1 headers: received_at, name, email, phone, company, source, message, reply_subject, reply_sent.\n4. Point your form's webhook at the **New lead** production URL and activate.\n\nAccepted field names: name / full_name / first_name, email, phone, company, message / enquiry, source.\n\n### Requirements\nOpenAI API key, Gmail (OAuth), a Google Sheet, Slack. Tested on n8n 2.50.8.\n\n### Limitations\nThe first reply is sent automatically, so review the prompt and a few test replies before going live. No duplicate check: a lead who submits twice gets two replies.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
+        "height": 820,
         "width": 560
       },
-      "id": "9ce3390c-ab1d-4c36-96d1-7d4c00f8810b",
+      "id": "8d84b2b3-04ac-449d-942c-cabd7f5f2f48",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -23,7 +23,7 @@
         "width": 300,
         "color": 5
       },
-      "id": "5345e8e2-e227-46bb-9773-fd9210eed0ce",
+      "id": "311180c7-89c2-4795-bed4-75604ec962c5",
       "name": "Note: AI reply",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -39,7 +39,7 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "1126c916-ed3e-4003-a3aa-5aa589cf31d1",
+      "id": "bb33d223-5a8c-40b9-9474-9d909a6df4e0",
       "name": "New lead (form webhook)",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -47,38 +47,38 @@
         0,
         300
       ],
-      "webhookId": "51b7832a-4d6c-4781-b91c-8609ba6e8ddf"
+      "webhookId": "a9ea1404-234b-4617-ad26-715fd116bf90"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "76d4bf12-4683-4b6a-8649-b662dfcb3a5c",
+              "id": "e9e8f805-1ed4-4856-aa2e-9e9d45d5582b",
               "name": "business_name",
               "value": "Your Business",
               "type": "string"
             },
             {
-              "id": "98e6b73f-93be-4cbf-9efc-b249108ab7e9",
+              "id": "998e805d-80d6-4f8b-a85d-cbef104bb8d5",
               "name": "business_description",
               "value": "We help small businesses with ... (one sentence about what you do)",
               "type": "string"
             },
             {
-              "id": "ffdb583c-c8f8-4f03-bd81-c6d2ffc1e224",
+              "id": "e57a980b-4b75-4df4-b60a-a97539c6f5c0",
               "name": "booking_link",
               "value": "https://cal.com/your-link",
               "type": "string"
             },
             {
-              "id": "679d20af-04db-4316-bf80-9695af15a9fc",
+              "id": "04287e9d-aa82-4848-8510-fe60023bd140",
               "name": "sender_name",
               "value": "Alex from Your Business",
               "type": "string"
             },
             {
-              "id": "b08ddaf9-7668-421c-8bd0-5b710822622f",
+              "id": "8576d46d-399d-4ee6-b158-83d424a108e5",
               "name": "slack_channel",
               "value": "#leads",
               "type": "string"
@@ -87,7 +87,7 @@
         },
         "options": {}
       },
-      "id": "35a3b395-ebdd-4b23-bd93-cad368634525",
+      "id": "f4013527-e3cf-44a7-a00b-7c1e6af57560",
       "name": "Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -101,43 +101,43 @@
         "assignments": {
           "assignments": [
             {
-              "id": "8289e9c8-635e-4fcc-b8c4-389c90e48bbe",
+              "id": "7488dad4-3c1c-45d6-a02e-a0305e7fc877",
               "name": "name",
               "value": "={{ ($('New lead (form webhook)').item.json.body.name || $('New lead (form webhook)').item.json.body.full_name || $('New lead (form webhook)').item.json.body.first_name || '').toString().trim() }}",
               "type": "string"
             },
             {
-              "id": "a1d67aca-cc65-4261-8c95-78c41ac53176",
+              "id": "753db4c9-7f6d-4829-9ae9-70aeb3bdb6e4",
               "name": "email",
               "value": "={{ ($('New lead (form webhook)').item.json.body.email || '').toString().trim().toLowerCase() }}",
               "type": "string"
             },
             {
-              "id": "71f00cc1-b8ac-4d4a-83d3-c56c749d8176",
+              "id": "dc76ac97-1c39-47ad-93eb-64402e7c95c2",
               "name": "phone",
               "value": "={{ ($('New lead (form webhook)').item.json.body.phone || '').toString().trim() }}",
               "type": "string"
             },
             {
-              "id": "424a12de-933a-4baf-bf11-d5ac5a03e8b2",
+              "id": "860c6a13-7a43-4d6f-86e6-54e08ecce51a",
               "name": "company",
               "value": "={{ ($('New lead (form webhook)').item.json.body.company || '').toString().trim() }}",
               "type": "string"
             },
             {
-              "id": "897ee7e1-9def-4281-aa8e-f42a5b5c813b",
+              "id": "236bc55b-7986-4529-b3ee-3c5af268674c",
               "name": "message",
               "value": "={{ ($('New lead (form webhook)').item.json.body.message || $('New lead (form webhook)').item.json.body.enquiry || '').toString().trim().slice(0, 3000) }}",
               "type": "string"
             },
             {
-              "id": "df662307-f3f3-4320-864a-727608bd273f",
+              "id": "b31473bc-a99c-461a-9b06-22688a78a361",
               "name": "source",
               "value": "={{ $('New lead (form webhook)').item.json.body.source || 'website form' }}",
               "type": "string"
             },
             {
-              "id": "4f9d22cd-455b-4c82-aa88-45323a49c855",
+              "id": "1dc1c0d9-53f9-4712-886a-376f1e509c60",
               "name": "received_at",
               "value": "={{ $now.toISO() }}",
               "type": "string"
@@ -146,7 +146,7 @@
         },
         "options": {}
       },
-      "id": "02e69dc9-5e76-4dc6-96cc-7b4312cd2fcd",
+      "id": "0268c862-f06a-47fd-9e7f-ef60f5a3bb22",
       "name": "Normalize lead",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -166,7 +166,7 @@
           },
           "conditions": [
             {
-              "id": "d8f2175c-1fcc-43c3-ab39-e1d79e0ffe6e",
+              "id": "1a63c4eb-17d2-4458-b1fd-c5c886ffaed5",
               "leftValue": "={{ $json.email }}",
               "rightValue": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
               "operator": {
@@ -180,7 +180,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "bfb09a03-a6f2-44ca-96fc-526195bb9a68",
+      "id": "800ba91c-af86-4594-a1f7-ae4f2aa6f836",
       "name": "Valid email?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -197,7 +197,7 @@
         },
         "responseBody": "={{ { \"ok\": true } }}"
       },
-      "id": "d6368a6d-a4fa-4ce3-a0ba-bef3905b1e1f",
+      "id": "21ef35f7-d12c-4fd9-9d86-3718f25f942b",
       "name": "Respond: received",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -214,7 +214,7 @@
         },
         "responseBody": "={{ { \"ok\": false, \"error\": \"A valid email is required\" } }}"
       },
-      "id": "f713e18c-75fa-4521-a4e0-94998a30ed6c",
+      "id": "4cb296d5-80ad-4929-88b1-37294837383c",
       "name": "Respond: invalid email",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -247,7 +247,7 @@
           "temperature": 0.3
         }
       },
-      "id": "fe9b1fcd-7dd9-4cd0-b4e2-a1232abddb87",
+      "id": "0d36226d-e80c-4806-98ca-0e70647dd99c",
       "name": "Draft personal reply",
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 1.8,
@@ -267,7 +267,7 @@
           "senderName": "={{ $('Config').item.json.sender_name }}"
         }
       },
-      "id": "d056e63f-f323-4550-95fc-be45143bae65",
+      "id": "d8cde251-0153-4bed-984f-2ecbafd6abf3",
       "name": "Send reply (Gmail)",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
@@ -275,62 +275,62 @@
         1320,
         200
       ],
-      "webhookId": "b16d8165-6bbe-4f8a-b6b8-321c0fb116e3"
+      "webhookId": "a5d354c0-f774-4396-936f-acbac13dcf48"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "e80bbea8-a559-40bb-a13e-667a32650dc7",
+              "id": "b1c32589-7a37-4cdb-8e79-44437386ad7b",
               "name": "received_at",
               "value": "={{ $('Normalize lead').item.json.received_at }}",
               "type": "string"
             },
             {
-              "id": "668c3733-9fa8-4a28-8127-b6f1b2b61a63",
+              "id": "4fa991c3-1bd8-43a2-b4ae-901312e608fb",
               "name": "name",
               "value": "={{ $('Normalize lead').item.json.name }}",
               "type": "string"
             },
             {
-              "id": "a8b8ccf4-7d83-4bc3-87e1-dc58bd803a2f",
+              "id": "bac67035-edf7-4754-a5ce-435dff2a16bb",
               "name": "email",
               "value": "={{ $('Normalize lead').item.json.email }}",
               "type": "string"
             },
             {
-              "id": "359acc76-8eb9-4033-977f-d3fee58c7934",
+              "id": "5d064d9e-b156-4d63-bba1-316877e29fa6",
               "name": "phone",
               "value": "={{ $('Normalize lead').item.json.phone }}",
               "type": "string"
             },
             {
-              "id": "182f8f7f-2cea-44c6-847c-bb1cb0470225",
+              "id": "0aca3871-a89e-458a-acbc-8ce79e6a9dfa",
               "name": "company",
               "value": "={{ $('Normalize lead').item.json.company }}",
               "type": "string"
             },
             {
-              "id": "f2a89f15-78df-416a-a9c5-c79dbbb92c5e",
+              "id": "45684841-9dca-44f8-8b76-c83f1da128d5",
               "name": "source",
               "value": "={{ $('Normalize lead').item.json.source }}",
               "type": "string"
             },
             {
-              "id": "49f925b8-dfea-4a9f-96e0-04f8caf2ad98",
+              "id": "af401738-b818-476e-8f0b-43476883e659",
               "name": "message",
               "value": "={{ $('Normalize lead').item.json.message }}",
               "type": "string"
             },
             {
-              "id": "66ca1236-c469-4b29-b38d-a63d93c3c054",
+              "id": "a6c73388-c320-4f5f-b23d-1ed3be6f432e",
               "name": "reply_subject",
               "value": "={{ $('Draft personal reply').item.json.message.content.subject }}",
               "type": "string"
             },
             {
-              "id": "08874e54-955e-460d-a55e-740be5532dc1",
+              "id": "c16ad294-eeab-458d-b8c3-c3f2938fcdc7",
               "name": "reply_sent",
               "value": "={{ $now.toISO() }}",
               "type": "string"
@@ -339,7 +339,7 @@
         },
         "options": {}
       },
-      "id": "ed4b052f-26d9-4c5e-97af-967045ae1cf8",
+      "id": "4a4ae6f1-c90d-43dd-8f5a-444763993c6c",
       "name": "Build sheet row",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -369,7 +369,7 @@
         },
         "options": {}
       },
-      "id": "5f12cddf-48d0-4b67-8aa7-d54ecfc26b33",
+      "id": "62c476ef-983b-47a2-9a0d-506c08624a87",
       "name": "Log lead (Google Sheets)",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -389,7 +389,7 @@
         "text": "=:incoming_envelope: *New lead* from {{ $('Normalize lead').item.json.name || 'unknown' }} ({{ $('Normalize lead').item.json.email }})\n>{{ $('Normalize lead').item.json.message.slice(0, 300) }}\nAI reply sent: _{{ $('Build sheet row').item.json.reply_subject }}_",
         "otherOptions": {}
       },
-      "id": "52c1177c-10fa-4bf5-986e-2ac32667e4a3",
+      "id": "9783fb67-eb81-4fea-a460-9de7d52c8d8d",
       "name": "Notify team (Slack)",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,

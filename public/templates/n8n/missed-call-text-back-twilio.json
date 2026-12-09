@@ -3,11 +3,11 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Missed-call text-back with Twilio\n\nWhen nobody answers, the caller gets a friendly SMS within seconds, so the lead doesn't call your competitor next. Every missed call is logged in Google Sheets and posted to Slack.\n\n### How it works\n1. Calls to your Twilio number are forwarded to your real phone with a `<Dial>`.\n2. When the dial ends, Twilio posts the result to this webhook.\n3. If the call was **no-answer, busy, failed or canceled**, the caller hears a short message and receives an SMS.\n4. The call is logged and your team is alerted.\n\n### Setup\n1. Edit **Config**: business name, SMS text, booking link, Slack channel.\n2. Add **Twilio**, **Google Sheets** and **Slack** credentials.\n3. In Twilio, create a TwiML Bin and set it as your number's *A call comes in* handler:\n```\n<Response>\n  <Dial timeout=\"20\" action=\"YOUR_N8N_PRODUCTION_WEBHOOK_URL\">+1YOURREALPHONE</Dial>\n</Response>\n```\n4. In **Log missed call**, paste your sheet URL. Row 1 headers: time, caller_phone, business_number, status, call_sid, sms_sent.\n5. Activate the workflow.\n\nNote: in the US/Canada, texting from a local number needs A2P 10DLC registration in Twilio.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
-        "height": 720,
+        "content": "## Missed-call text-back with Twilio\n\nWhen nobody answers, the caller gets a friendly SMS within seconds, so the lead doesn't call your competitor next. Every missed call is logged in Google Sheets and posted to Slack.\n\n### How it works\n1. Calls to your Twilio number are forwarded to your real phone with a `<Dial>`.\n2. When the dial ends, Twilio posts the result to this webhook.\n3. If the call was **no-answer, busy, failed or canceled**, the caller hears a short message and receives an SMS.\n4. The call is logged and your team is alerted.\n\n### Setup\n1. Edit **Config**: business name, SMS text, booking link, Slack channel.\n2. Add **Twilio**, **Google Sheets** and **Slack** credentials.\n3. In Twilio, create a TwiML Bin and set it as your number's *A call comes in* handler:\n```\n<Response>\n  <Dial timeout=\"20\" action=\"YOUR_N8N_PRODUCTION_WEBHOOK_URL\">+1YOURREALPHONE</Dial>\n</Response>\n```\n4. In **Log missed call**, paste your sheet URL. Row 1 headers: time, caller_phone, business_number, status, call_sid, sms_sent.\n5. Activate the workflow.\n\n### Requirements\nA Twilio number with SMS, a Google Sheet, Slack. Tested on n8n 2.50.8.\n\n### Limitations\nOnly calls routed through the TwiML `<Dial>` are covered. In the US/Canada, texting from a local number needs A2P 10DLC registration in Twilio. Callers with withheld numbers cannot be texted.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
+        "height": 860,
         "width": 580
       },
-      "id": "b4572f25-75cf-48d5-9a9b-dfaf343fc9fa",
+      "id": "47936153-7c81-40df-bb34-7089e3710c4e",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -23,7 +23,7 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "0fda5b34-8592-4681-ae03-187b6b6198ec",
+      "id": "8faa1880-e377-41cb-9fde-28cb491c04ed",
       "name": "Twilio dial result (webhook)",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -31,32 +31,32 @@
         0,
         300
       ],
-      "webhookId": "dde1dfc5-cfcf-4a73-b357-999b6f91e0db"
+      "webhookId": "161faa7a-6900-460a-83cd-9aab98a58fc1"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "ce8ead59-a023-43e5-9ceb-3d4b29daa454",
+              "id": "d46dcc1f-76e2-4030-9482-fcc834847ac8",
               "name": "business_name",
               "value": "Your Business",
               "type": "string"
             },
             {
-              "id": "7f1135ab-34bd-48ee-9a1e-ee4e5ae96490",
+              "id": "c363c953-dc99-45d5-bf26-90d9b29e68d8",
               "name": "sms_text",
               "value": "Hi, this is {business}. Sorry we missed your call! How can we help? Reply here or book a time: {link}",
               "type": "string"
             },
             {
-              "id": "f4e972b2-f80d-45dd-ae64-82b10f35502b",
+              "id": "8e83ec3c-898f-4b3a-a2b5-71b843f68767",
               "name": "booking_link",
               "value": "https://cal.com/your-link",
               "type": "string"
             },
             {
-              "id": "effb3b0a-fc25-4062-ade1-e75457147c45",
+              "id": "56c15986-c7ea-4bae-80e5-cae94bbd36c1",
               "name": "slack_channel",
               "value": "#calls",
               "type": "string"
@@ -65,7 +65,7 @@
         },
         "options": {}
       },
-      "id": "eb6c7cc0-24c5-47e0-ab08-b674dc575680",
+      "id": "9936ebd2-dc6d-461e-94e1-3945ad4130d4",
       "name": "Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -79,31 +79,31 @@
         "assignments": {
           "assignments": [
             {
-              "id": "c03339b3-e499-409c-b979-330f80c0fcdb",
+              "id": "0a440380-6d0b-4fe5-a28b-a64fd7b8c62d",
               "name": "caller_phone",
               "value": "={{ $('Twilio dial result (webhook)').item.json.body.From }}",
               "type": "string"
             },
             {
-              "id": "2af9d394-fe19-4b97-ac1b-f6d7debb413f",
+              "id": "70ada902-f49f-43e9-9714-0117ac6f53d7",
               "name": "business_number",
               "value": "={{ $('Twilio dial result (webhook)').item.json.body.To }}",
               "type": "string"
             },
             {
-              "id": "786c7a1f-e3e5-437a-89ec-4d5e25ac0815",
+              "id": "3de1a21b-9855-4db6-86ae-d25f912754fc",
               "name": "status",
               "value": "={{ ($('Twilio dial result (webhook)').item.json.body.DialCallStatus || $('Twilio dial result (webhook)').item.json.body.CallStatus || '').toLowerCase() }}",
               "type": "string"
             },
             {
-              "id": "136c0843-378d-468d-8c7f-e6330b19116f",
+              "id": "c4de2f08-fef6-42c8-875a-ca4e642ae8b9",
               "name": "call_sid",
               "value": "={{ $('Twilio dial result (webhook)').item.json.body.CallSid }}",
               "type": "string"
             },
             {
-              "id": "26b0dad7-44af-4a6c-843d-29045d7e23f9",
+              "id": "ec54c2af-ece7-4438-a072-19a419dfb835",
               "name": "time",
               "value": "={{ $now.toISO() }}",
               "type": "string"
@@ -112,7 +112,7 @@
         },
         "options": {}
       },
-      "id": "add07781-f62d-4dde-a7f9-5d07c1d2007b",
+      "id": "fa93d943-1944-4a5f-b6f5-9f36aa542d5c",
       "name": "Call details",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -132,7 +132,7 @@
           },
           "conditions": [
             {
-              "id": "432a359c-d353-4a87-bfdc-daa16481ed17",
+              "id": "90237f50-0288-4289-ba18-1061daa282bd",
               "leftValue": "={{ $json.status }}",
               "rightValue": "no-answer",
               "operator": {
@@ -141,7 +141,7 @@
               }
             },
             {
-              "id": "2bc362a8-0327-499f-bdd3-e7f9e002c1c4",
+              "id": "dea902c7-87fb-4de4-9c05-52f7133936e4",
               "leftValue": "={{ $json.status }}",
               "rightValue": "busy",
               "operator": {
@@ -150,7 +150,7 @@
               }
             },
             {
-              "id": "0d9cf5cd-0efe-412d-8a46-10e374045dd8",
+              "id": "b57f83e5-7ec4-4639-8793-ab7697626e80",
               "leftValue": "={{ $json.status }}",
               "rightValue": "failed",
               "operator": {
@@ -159,7 +159,7 @@
               }
             },
             {
-              "id": "4b0dd416-5187-49d7-859f-d3abd21abedf",
+              "id": "4efd7992-5207-4cd7-a9f8-efd2393c4095",
               "leftValue": "={{ $json.status }}",
               "rightValue": "canceled",
               "operator": {
@@ -173,7 +173,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "453c4e8b-29b0-4fac-bf7d-b72acb3634c0",
+      "id": "9a74643e-d4c7-47a3-a14f-2b6ff511f004",
       "name": "Missed call?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -198,7 +198,7 @@
         },
         "responseBody": "=<Response><Say voice=\"alice\">Sorry we missed your call. We have just sent you a text message and will get back to you shortly.</Say><Hangup/></Response>"
       },
-      "id": "7a68a724-8e40-4f2c-aa93-f94b4ac42abc",
+      "id": "de5649a2-0154-479d-97f3-9a1beb6c133c",
       "name": "TwiML: sorry message",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -223,7 +223,7 @@
         },
         "responseBody": "<Response><Hangup/></Response>"
       },
-      "id": "581021c7-1ee3-43b3-a0f5-c141483d588f",
+      "id": "2e5ba4ed-0b3d-4ae0-9743-506dda381c90",
       "name": "TwiML: hang up",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -239,7 +239,7 @@
         "message": "={{ $('Config').item.json.sms_text.replace('{business}', $('Config').item.json.business_name).replace('{link}', $('Config').item.json.booking_link) }}",
         "options": {}
       },
-      "id": "490cce25-6baf-4942-8a1a-c862ad45b396",
+      "id": "46298386-209c-43e1-bf12-f940b0a04dca",
       "name": "Text the caller (Twilio)",
       "type": "n8n-nodes-base.twilio",
       "typeVersion": 1,
@@ -253,37 +253,37 @@
         "assignments": {
           "assignments": [
             {
-              "id": "47fca342-3f9f-4732-83cc-9675042caaf3",
+              "id": "2057f26e-3953-40f3-b6e4-681e044e8385",
               "name": "time",
               "value": "={{ $('Call details').item.json.time }}",
               "type": "string"
             },
             {
-              "id": "befdb0fd-6b8a-450b-93ed-bdd5c2586b88",
+              "id": "baffa64b-1d6d-4f83-898e-e482b93f240f",
               "name": "caller_phone",
               "value": "={{ $('Call details').item.json.caller_phone }}",
               "type": "string"
             },
             {
-              "id": "98b42b2c-6a60-462d-b24b-0cf00f281d0b",
+              "id": "873554db-d1d9-42c1-a32b-9ec9a305e781",
               "name": "business_number",
               "value": "={{ $('Call details').item.json.business_number }}",
               "type": "string"
             },
             {
-              "id": "9f317c42-113b-4994-ace0-0b338354334e",
+              "id": "ba6c1785-3a85-46a5-a6e7-705c516305c5",
               "name": "status",
               "value": "={{ $('Call details').item.json.status }}",
               "type": "string"
             },
             {
-              "id": "333baedb-bfe2-4328-8bca-2ff562cf6918",
+              "id": "5f2bdd5a-76c7-4d1f-a34a-ed2e76ac1dfe",
               "name": "call_sid",
               "value": "={{ $('Call details').item.json.call_sid }}",
               "type": "string"
             },
             {
-              "id": "dd3452c1-4bc9-4b0e-a9cc-5636ce6b3780",
+              "id": "f97b0133-47ac-480c-b88a-3d346c11a935",
               "name": "sms_sent",
               "value": "yes",
               "type": "string"
@@ -292,7 +292,7 @@
         },
         "options": {}
       },
-      "id": "22232aab-7f6d-42d9-87d4-66da1cd2d9ed",
+      "id": "ee5b5e88-b52c-4428-a4d2-5bca2acdb2bf",
       "name": "Build log row",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -322,7 +322,7 @@
         },
         "options": {}
       },
-      "id": "224d899c-3f38-4149-a6e8-bf35e048da89",
+      "id": "9b545018-bc7a-4d9d-a719-058b6647e536",
       "name": "Log missed call (Google Sheets)",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -342,7 +342,7 @@
         "text": "=:telephone_receiver: *Missed call* from {{ $('Call details').item.json.caller_phone }} ({{ $('Call details').item.json.status }}). A text-back was sent. Call them back when you can.",
         "otherOptions": {}
       },
-      "id": "1a999f1e-4d1a-4a3a-9279-0ff1d8e5be1c",
+      "id": "40831e9b-a72c-48d4-ab9e-993c133f07d7",
       "name": "Alert team (Slack)",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
