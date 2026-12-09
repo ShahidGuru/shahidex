@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Calculator, Workflow } from "lucide-react";
+import { ArrowRight, Calculator, FileJson, Workflow } from "lucide-react";
 import { publishedArticles } from "@/content/articles";
 import { resourceTopics } from "@/content/resources";
 import { PageHero, Section } from "@/components/inner/page-parts";
@@ -54,6 +54,13 @@ export default function ResourcesPage() {
             <span>
               <span className="font-semibold text-ink group-hover:text-sky">Automation ROI calculator</span>
               <span className="mt-1 block text-sm text-muted">Estimate hours and costs saved from your own numbers, and how long an automation takes to pay back.</span>
+            </span>
+          </Link>
+          <Link href="/resources/n8n-templates" className="group flex gap-4 rounded-2xl border border-line bg-navy-800/50 p-6 transition hover:border-sky/60 md:col-span-2">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-electric/15 text-sky"><FileJson className="size-6" /></span>
+            <span>
+              <span className="font-semibold text-ink group-hover:text-sky">Free n8n templates</span>
+              <span className="mt-1 block text-sm text-muted">Download three tested n8n workflows: instant AI lead reply, Twilio missed-call text-back and AI Gmail triage.</span>
             </span>
           </Link>
         </div>

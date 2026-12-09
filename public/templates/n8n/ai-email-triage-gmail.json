@@ -1,0 +1,451 @@
+{
+  "name": "AI email triage for Gmail: label, alert urgent mail, draft replies (OpenAI)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI email triage for Gmail\n\nStop sorting your inbox by hand. Every new email is classified by OpenAI, labelled in Gmail, urgent ones are posted to Slack, and a reply draft is waiting in Gmail for the emails that need an answer. Nothing is sent automatically.\n\n### How it works\n1. **Gmail Trigger** checks for new unread email every minute (promotions and social are skipped).\n2. **OpenAI** returns category, urgency, a one-line summary and a suggested reply.\n3. The matching Gmail label is added.\n4. High urgency: Slack alert. Needs a reply: a draft is created in the same thread.\n\n### Setup\n1. In Gmail, create labels: AI/Sales lead, AI/Support, AI/Billing, AI/Partnership, AI/Spam, AI/Other.\n2. Edit **Config**: paste each label's ID (open any Gmail node, pick the label, then copy the ID from the expression view), your business context and Slack channel.\n3. Add **Gmail**, **OpenAI** and **Slack** credentials.\n4. Activate.\n\nPrivacy: email text is sent to OpenAI for classification. Bodies are trimmed to 4,000 characters.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
+        "height": 660,
+        "width": 580
+      },
+      "id": "572ee401-6020-47ee-a24e-3871a0e9fdcd",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Drafts, never auto-send\nReplies are saved as Gmail drafts in the original thread so a person always reviews them. Spam and newsletters never get drafts.",
+        "height": 200,
+        "width": 300,
+        "color": 5
+      },
+      "id": "6cd2e725-87be-4833-828f-c8303e865d5d",
+      "name": "Note: drafts only",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "readStatus": "unread",
+          "q": "-category:promotions -category:social"
+        },
+        "options": {}
+      },
+      "id": "7e87c7b9-dff2-4f24-9a81-fd2ee5172bae",
+      "name": "New email (Gmail Trigger)",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4fb99901-8e02-4bf7-9852-ea9941223184",
+              "name": "business_context",
+              "value": "We are Your Business. We sell ... Our support hours are ...",
+              "type": "string"
+            },
+            {
+              "id": "ba7d1da7-d85c-41fb-8c1b-13bf64b275b4",
+              "name": "label_sales_lead",
+              "value": "Label_XXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "c68b4f27-5c9f-4af6-b1db-cfeecd45595c",
+              "name": "label_support",
+              "value": "Label_XXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "b7eb3b83-2b67-42ce-af2e-87c6b5789166",
+              "name": "label_billing",
+              "value": "Label_XXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "fa719e75-3702-4d4e-9d6d-bc7214429877",
+              "name": "label_partnership",
+              "value": "Label_XXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "992eeaea-513d-413a-a640-fa74e0d5057d",
+              "name": "label_spam",
+              "value": "Label_XXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "15eb989e-9630-4a3b-8e3e-cc100151f295",
+              "name": "label_other",
+              "value": "Label_XXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "3b3cfe01-7ff0-4a5b-b938-5be3b4da4c54",
+              "name": "slack_channel",
+              "value": "#inbox-alerts",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b0015f0-d542-4364-a30a-2ac3f4ad0154",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You triage incoming business email. Context: {{ $('Config').item.json.business_context }}\n\nReturn JSON only with these keys:\n- category: one of \"sales_lead\", \"support\", \"billing\", \"partnership\", \"spam\", \"other\"\n- urgency: one of \"high\", \"normal\", \"low\" (high = angry customer, outage, legal, payment failure, deadline today)\n- summary: one sentence, max 25 words\n- needs_reply: true or false (false for spam, newsletters, notifications, receipts)\n- suggested_reply: a short, polite plain-text reply draft (max 120 words). Never promise refunds, prices or dates that are not in the email or context. Empty string if needs_reply is false.",
+              "role": "system"
+            },
+            {
+              "content": "=From: {{ $('New email (Gmail Trigger)').item.json.from.value[0].address }}\nSubject: {{ $('New email (Gmail Trigger)').item.json.subject }}\n\n{{ ($('New email (Gmail Trigger)').item.json.text || $('New email (Gmail Trigger)').item.json.snippet || '').slice(0, 4000) }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "15e4d122-a193-47b1-b179-a11e85e2351e",
+      "name": "Classify email (OpenAI)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "19e93bc7-8ad5-459b-b853-5030fd922c7c",
+              "name": "message_id",
+              "value": "={{ $('New email (Gmail Trigger)').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "dedab885-dd84-4adc-aec9-ec96a334bf0d",
+              "name": "thread_id",
+              "value": "={{ $('New email (Gmail Trigger)').item.json.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "65ef647d-0f10-410f-8581-0fd11872276c",
+              "name": "from",
+              "value": "={{ $('New email (Gmail Trigger)').item.json.from.value[0].address }}",
+              "type": "string"
+            },
+            {
+              "id": "c28bfd4b-479a-4015-b8bd-e36dc01e2e94",
+              "name": "subject",
+              "value": "={{ $('New email (Gmail Trigger)').item.json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "aaf4ac2f-7566-4735-9697-9d7f20f67831",
+              "name": "category",
+              "value": "={{ ['sales_lead','support','billing','partnership','spam','other'].includes($json.message.content.category) ? $json.message.content.category : 'other' }}",
+              "type": "string"
+            },
+            {
+              "id": "dc699494-06db-4798-8c22-582e45deaf87",
+              "name": "urgency",
+              "value": "={{ $json.message.content.urgency || 'normal' }}",
+              "type": "string"
+            },
+            {
+              "id": "7c01af47-d8c0-46b2-b71e-17118fbdee3c",
+              "name": "summary",
+              "value": "={{ $json.message.content.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "3bc0f5d8-6774-4063-96c4-3a80ea25d7b7",
+              "name": "needs_reply",
+              "value": "={{ $json.message.content.needs_reply === true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "34aa0a68-b95a-4599-a2ed-15d25a39ddb2",
+              "name": "suggested_reply",
+              "value": "={{ $json.message.content.suggested_reply || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7e4e8897-6fe4-46d0-b139-bcbeb0ce2cd9",
+      "name": "Triage result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.message_id }}",
+        "labelIds": "={{ [ $('Config').item.json['label_' + $json.category] ] }}"
+      },
+      "id": "216124e6-20b9-4ba2-9f76-292afa3d318a",
+      "name": "Add category label (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        900,
+        100
+      ],
+      "webhookId": "ce1efc2b-6bb7-401c-9062-f4017f7a01bf"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7169b2cf-6077-486c-a92f-c3d47f2baade",
+              "leftValue": "={{ $json.urgency }}",
+              "rightValue": "high",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "8675a323-a7f1-4c6b-99fd-25a5f4f47fc8",
+      "name": "Urgent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').item.json.slack_channel }}",
+          "mode": "name"
+        },
+        "text": "=:rotating_light: *Urgent email* ({{ $('Triage result').item.json.category }}) from {{ $('Triage result').item.json.from }}\n*{{ $('Triage result').item.json.subject }}*\n{{ $('Triage result').item.json.summary }}",
+        "otherOptions": {}
+      },
+      "id": "72b7707a-bff3-4bcc-8bb9-47ff18278768",
+      "name": "Urgent alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "29d9f2a5-54bc-43c8-94f1-3c730f8dcaa1",
+              "leftValue": "={{ $json.needs_reply }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b931a656-a756-4a9b-a39a-d6b282214849",
+              "leftValue": "={{ $json.category }}",
+              "rightValue": "spam",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "c1f3b517-e323-4510-ab51-865b293d48ca",
+      "name": "Needs a reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.suggested_reply }}",
+        "options": {
+          "threadId": "={{ $json.thread_id }}",
+          "sendTo": "={{ $json.from }}"
+        }
+      },
+      "id": "4be3b37d-e4ea-4ec7-adc5-148cc6205755",
+      "name": "Create reply draft (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        520
+      ],
+      "webhookId": "65346f4a-8263-4f1c-9456-17392f41ea47"
+    }
+  ],
+  "connections": {
+    "New email (Gmail Trigger)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Classify email (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify email (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Triage result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triage result": {
+      "main": [
+        [
+          {
+            "node": "Add category label (Gmail)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Urgent?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Needs a reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgent?": {
+      "main": [
+        [
+          {
+            "node": "Urgent alert (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs a reply?": {
+      "main": [
+        [
+          {
+            "node": "Create reply draft (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

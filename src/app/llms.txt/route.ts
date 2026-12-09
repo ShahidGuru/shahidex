@@ -40,6 +40,7 @@ export function GET() {
     `- [Pricing](${u("/pricing")}): published starting prices per service`,
     `- [About](${u("/about")}): the company and founder`,
     `- [Resources](${u("/resources")}): Knowledge Centre, workflow examples and ROI calculator`,
+    `- [Free n8n templates](${u("/resources/n8n-templates")}): downloadable n8n workflows for instant AI lead reply, Twilio missed-call text-back and AI Gmail triage`,
     `- [Contact](${u("/contact")}) · [Book a call](${u("/book-a-call")})`,
     "",
     "## Services",

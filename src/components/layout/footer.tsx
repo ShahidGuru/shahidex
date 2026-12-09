@@ -24,7 +24,7 @@ export function Footer() {
   const socials = site.socials.filter((s) => s.href);
   const cols = [
     { title: "Quick Links", links: [{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { href: "/industries", label: "Industries" }, { href: "/solutions", label: "Solutions" }, { href: "/integrations", label: "Integrations" }, { href: "/pricing", label: "Pricing" }] },
-    { title: "Resources", links: [{ href: "/resources", label: "Knowledge Centre" }, { href: "/resources/workflow-examples", label: "Workflow Examples" }, { href: "/resources/automation-roi-calculator", label: "ROI Calculator" }, { href: "/blog", label: "Blog" }, { href: "/case-studies", label: "Case Studies" }, { href: "/portfolio", label: "Portfolio" }, { href: "/faq", label: "FAQs" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }] },
+    { title: "Resources", links: [{ href: "/resources", label: "Knowledge Centre" }, { href: "/resources/workflow-examples", label: "Workflow Examples" }, { href: "/resources/automation-roi-calculator", label: "ROI Calculator" }, { href: "/resources/n8n-templates", label: "Free n8n Templates" }, { href: "/blog", label: "Blog" }, { href: "/case-studies", label: "Case Studies" }, { href: "/portfolio", label: "Portfolio" }, { href: "/faq", label: "FAQs" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }] },
   ];
 
   return (

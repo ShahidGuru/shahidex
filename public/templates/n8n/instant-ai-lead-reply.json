@@ -1,0 +1,519 @@
+{
+  "name": "Instant AI reply to new website leads (OpenAI + Gmail + Sheets + Slack)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Instant AI reply to new leads (under 60 seconds)\n\nMost leads go cold within the hour. This workflow answers every web-form lead straight away with a short, personal email written by AI, logs the lead in Google Sheets and pings your team in Slack.\n\n### How it works\n1. Your form (Webflow, WordPress, Typeform, Tally, Jotform...) POSTs the lead to the webhook.\n2. Fields are normalised and the email is checked.\n3. The form gets an instant 200 response.\n4. OpenAI drafts a reply that answers the enquiry and offers your booking link.\n5. Gmail sends it, the lead is added to Google Sheets and Slack is notified.\n\n### Setup (about 10 minutes)\n1. Edit **Config**: business name, what you do, booking link, sender name, Slack channel.\n2. Add credentials to **OpenAI**, **Gmail**, **Google Sheets** and **Slack**.\n3. In **Log lead**, paste your sheet URL. Row 1 headers: received_at, name, email, phone, company, source, message, reply_subject, reply_sent.\n4. Point your form's webhook at the **New lead** production URL and activate.\n\nAccepted field names: name / full_name / first_name, email, phone, company, message / enquiry, source.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
+        "height": 640,
+        "width": 560
+      },
+      "id": "9ce3390c-ab1d-4c36-96d1-7d4c00f8810b",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### AI reply rules\nThe prompt keeps replies under 120 words, plain text, no invented prices or promises, and always ends with your booking link. Edit the system message to change tone or language.",
+        "height": 200,
+        "width": 300,
+        "color": 5
+      },
+      "id": "5345e8e2-e227-46bb-9773-fd9210eed0ce",
+      "name": "Note: AI reply",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "1126c916-ed3e-4003-a3aa-5aa589cf31d1",
+      "name": "New lead (form webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "51b7832a-4d6c-4781-b91c-8609ba6e8ddf"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "76d4bf12-4683-4b6a-8649-b662dfcb3a5c",
+              "name": "business_name",
+              "value": "Your Business",
+              "type": "string"
+            },
+            {
+              "id": "98e6b73f-93be-4cbf-9efc-b249108ab7e9",
+              "name": "business_description",
+              "value": "We help small businesses with ... (one sentence about what you do)",
+              "type": "string"
+            },
+            {
+              "id": "ffdb583c-c8f8-4f03-bd81-c6d2ffc1e224",
+              "name": "booking_link",
+              "value": "https://cal.com/your-link",
+              "type": "string"
+            },
+            {
+              "id": "679d20af-04db-4316-bf80-9695af15a9fc",
+              "name": "sender_name",
+              "value": "Alex from Your Business",
+              "type": "string"
+            },
+            {
+              "id": "b08ddaf9-7668-421c-8bd0-5b710822622f",
+              "name": "slack_channel",
+              "value": "#leads",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "35a3b395-ebdd-4b23-bd93-cad368634525",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8289e9c8-635e-4fcc-b8c4-389c90e48bbe",
+              "name": "name",
+              "value": "={{ ($('New lead (form webhook)').item.json.body.name || $('New lead (form webhook)').item.json.body.full_name || $('New lead (form webhook)').item.json.body.first_name || '').toString().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a1d67aca-cc65-4261-8c95-78c41ac53176",
+              "name": "email",
+              "value": "={{ ($('New lead (form webhook)').item.json.body.email || '').toString().trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "71f00cc1-b8ac-4d4a-83d3-c56c749d8176",
+              "name": "phone",
+              "value": "={{ ($('New lead (form webhook)').item.json.body.phone || '').toString().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "424a12de-933a-4baf-bf11-d5ac5a03e8b2",
+              "name": "company",
+              "value": "={{ ($('New lead (form webhook)').item.json.body.company || '').toString().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "897ee7e1-9def-4281-aa8e-f42a5b5c813b",
+              "name": "message",
+              "value": "={{ ($('New lead (form webhook)').item.json.body.message || $('New lead (form webhook)').item.json.body.enquiry || '').toString().trim().slice(0, 3000) }}",
+              "type": "string"
+            },
+            {
+              "id": "df662307-f3f3-4320-864a-727608bd273f",
+              "name": "source",
+              "value": "={{ $('New lead (form webhook)').item.json.body.source || 'website form' }}",
+              "type": "string"
+            },
+            {
+              "id": "4f9d22cd-455b-4c82-aa88-45323a49c855",
+              "name": "received_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "02e69dc9-5e76-4dc6-96cc-7b4312cd2fcd",
+      "name": "Normalize lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d8f2175c-1fcc-43c3-ab39-e1d79e0ffe6e",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "bfb09a03-a6f2-44ca-96fc-526195bb9a68",
+      "name": "Valid email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "options": {
+          "responseCode": 200
+        },
+        "responseBody": "={{ { \"ok\": true } }}"
+      },
+      "id": "d6368a6d-a4fa-4ce3-a0ba-bef3905b1e1f",
+      "name": "Respond: received",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "options": {
+          "responseCode": 422
+        },
+        "responseBody": "={{ { \"ok\": false, \"error\": \"A valid email is required\" } }}"
+      },
+      "id": "f713e18c-75fa-4521-a4e0-94998a30ed6c",
+      "name": "Respond: invalid email",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You write the first reply to a new enquiry for {{ $('Config').item.json.business_name }}. About the business: {{ $('Config').item.json.business_description }}\n\nRules:\n- Plain text, friendly and professional, under 120 words.\n- Use the lead's first name if given. Refer to what they actually asked.\n- Never invent prices, timelines, guarantees or facts not given above.\n- If the question needs details you don't have, say a team member will confirm.\n- End by inviting them to book a call: {{ $('Config').item.json.booking_link }}\n- Sign off as {{ $('Config').item.json.sender_name }}.\nReturn JSON only: {\"subject\": string, \"body\": string}",
+              "role": "system"
+            },
+            {
+              "content": "=Lead name: {{ $('Normalize lead').item.json.name || 'unknown' }}\nCompany: {{ $('Normalize lead').item.json.company || 'not given' }}\nTheir message: {{ $('Normalize lead').item.json.message || '(no message, they just submitted the form)' }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "fe9b1fcd-7dd9-4cd0-b4e2-a1232abddb87",
+      "name": "Draft personal reply",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalize lead').item.json.email }}",
+        "subject": "={{ $json.message.content.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.message.content.body }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Config').item.json.sender_name }}"
+        }
+      },
+      "id": "d056e63f-f323-4550-95fc-be45143bae65",
+      "name": "Send reply (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        200
+      ],
+      "webhookId": "b16d8165-6bbe-4f8a-b6b8-321c0fb116e3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e80bbea8-a559-40bb-a13e-667a32650dc7",
+              "name": "received_at",
+              "value": "={{ $('Normalize lead').item.json.received_at }}",
+              "type": "string"
+            },
+            {
+              "id": "668c3733-9fa8-4a28-8127-b6f1b2b61a63",
+              "name": "name",
+              "value": "={{ $('Normalize lead').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "a8b8ccf4-7d83-4bc3-87e1-dc58bd803a2f",
+              "name": "email",
+              "value": "={{ $('Normalize lead').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "359acc76-8eb9-4033-977f-d3fee58c7934",
+              "name": "phone",
+              "value": "={{ $('Normalize lead').item.json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "182f8f7f-2cea-44c6-847c-bb1cb0470225",
+              "name": "company",
+              "value": "={{ $('Normalize lead').item.json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "f2a89f15-78df-416a-a9c5-c79dbbb92c5e",
+              "name": "source",
+              "value": "={{ $('Normalize lead').item.json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "49f925b8-dfea-4a9f-96e0-04f8caf2ad98",
+              "name": "message",
+              "value": "={{ $('Normalize lead').item.json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "66ca1236-c469-4b29-b38d-a63d93c3c054",
+              "name": "reply_subject",
+              "value": "={{ $('Draft personal reply').item.json.message.content.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "08874e54-955e-460d-a55e-740be5532dc1",
+              "name": "reply_sent",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ed4b052f-26d9-4c5e-97af-967045ae1cf8",
+      "name": "Build sheet row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "5f12cddf-48d0-4b67-8aa7-d54ecfc26b33",
+      "name": "Log lead (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Config').item.json.slack_channel }}",
+          "mode": "name"
+        },
+        "text": "=:incoming_envelope: *New lead* from {{ $('Normalize lead').item.json.name || 'unknown' }} ({{ $('Normalize lead').item.json.email }})\n>{{ $('Normalize lead').item.json.message.slice(0, 300) }}\nAI reply sent: _{{ $('Build sheet row').item.json.reply_subject }}_",
+        "otherOptions": {}
+      },
+      "id": "52c1177c-10fa-4bf5-986e-2ac32667e4a3",
+      "name": "Notify team (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "New lead (form webhook)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Normalize lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize lead": {
+      "main": [
+        [
+          {
+            "node": "Valid email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond: received": {
+      "main": [
+        [
+          {
+            "node": "Draft personal reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft personal reply": {
+      "main": [
+        [
+          {
+            "node": "Send reply (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send reply (Gmail)": {
+      "main": [
+        [
+          {
+            "node": "Build sheet row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build sheet row": {
+      "main": [
+        [
+          {
+            "node": "Log lead (Google Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log lead (Google Sheets)": {
+      "main": [
+        [
+          {
+            "node": "Notify team (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid email?": {
+      "main": [
+        [
+          {
+            "node": "Respond: received",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond: invalid email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
