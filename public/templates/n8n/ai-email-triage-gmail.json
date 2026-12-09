@@ -1,35 +1,67 @@
 {
-  "name": "AI email triage for Gmail: label, alert urgent mail, draft replies (OpenAI)",
+  "name": "AI email triage for Gmail: filter bulk mail, label, alert VIP and urgent mail, draft replies and log (OpenAI)",
   "nodes": [
     {
       "parameters": {
-        "content": "## AI email triage for Gmail\n\nStop sorting your inbox by hand. Every new email is classified by OpenAI, labelled in Gmail, urgent ones are posted to Slack, and a reply draft is waiting in Gmail for the emails that need an answer. Nothing is sent automatically.\n\n### How it works\n1. **Gmail Trigger** checks for new unread email every minute (promotions and social are skipped).\n2. **OpenAI** returns category, urgency, a one-line summary and a suggested reply.\n3. The matching Gmail label is added.\n4. High urgency: Slack alert. Needs a reply: a draft is created in the same thread.\n\n### Setup\n1. In Gmail, create labels: AI/Sales lead, AI/Support, AI/Billing, AI/Partnership, AI/Spam, AI/Other.\n2. Edit **Config**: paste each label's ID (open any Gmail node, pick the label, then copy the ID from the expression view), your business context and Slack channel.\n3. Add **Gmail**, **OpenAI** and **Slack** credentials.\n4. Activate.\n\n### Requirements\nGmail (OAuth), OpenAI API key, Slack. Tested on n8n 2.50.8.\n\n### Limitations\nEmail text is sent to OpenAI for classification (bodies trimmed to 4,000 characters). Classification can be wrong, so check labels in the first week. Polling every minute uses one execution per new email.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
-        "height": 800,
-        "width": 580
+        "content": "## AI email triage for Gmail: label, prioritise, draft replies and log for review\n\nFor founders and small teams whose shared inbox mixes leads, support, billing and noise. Nothing is ever sent automatically.\n\n### What it does\n1. **Gmail Trigger** picks up new unread mail every minute (promotions and social skipped).\n2. **Bulk mail is filtered before AI**: messages with a List-Unsubscribe header or a no-reply sender get the Other label without an OpenAI call, which saves cost.\n3. OpenAI returns category, urgency, a one-line summary, whether a reply is needed and a reply draft.\n4. **VIP senders** (your list in Config) are always treated as urgent.\n5. If OpenAI fails, the email gets the Needs review label and a Slack note, so nothing silently disappears.\n6. Category label added; urgent mail posted to Slack; replies saved as Gmail drafts in the thread (never for spam).\n7. Every decision is logged to a Google Sheet so you can check accuracy in the first weeks.\n\n### Setup\n1. In Gmail create labels: AI/Sales lead, AI/Support, AI/Billing, AI/Partnership, AI/Spam, AI/Other, AI/Needs review.\n2. Edit **Config**: each label ID (pick the label in any Gmail node, then copy the ID from the expression view), VIP emails or domains, business context, Slack channel.\n3. Create a Google Sheet with a **Triage log** tab. Row 1 headers: time, from, subject, category, urgency, vip, needs_reply, summary, method.\n4. Add Gmail, OpenAI, Google Sheets and Slack credentials. Activate.\n\n### Requirements\nGmail (OAuth), OpenAI API key, Google Sheets, Slack. Tested on n8n 2.50.8.\n\n### Limitations\nEmail text is sent to OpenAI (bodies trimmed to 4,000 characters). Classification can be wrong, so review the log. Polling uses one execution per new email.\n\n---\nBuilt by [Shahidex](https://shahidex.com), an AI automation agency. Need it customised? hello@shahidex.com",
+        "height": 1080,
+        "width": 620
       },
-      "id": "860dc0cf-411f-4464-ac6b-5b24316e863b",
+      "id": "99580a0a-7336-475a-9456-ba64981c4a33",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -660,
-        -300
+        -780,
+        -380
       ]
     },
     {
       "parameters": {
-        "content": "### Drafts, never auto-send\nReplies are saved as Gmail drafts in the original thread so a person always reviews them. Spam and newsletters never get drafts.",
-        "height": 200,
-        "width": 300,
-        "color": 5
+        "content": "### 1. Pick up and filter\nBulk and no-reply mail is labelled Other without spending an AI call.",
+        "height": 560,
+        "width": 860,
+        "color": 7
       },
-      "id": "0a20555d-8ea3-44bf-8ed9-199fd49d53b6",
-      "name": "Note: drafts only",
+      "id": "e24ba1cf-65ef-4156-90f6-ca588426364a",
+      "name": "1. Filter",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1300,
-        -100
+        -20,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Classify\nOpenAI returns category, urgency, summary and a draft. VIP senders are forced to urgent. Failures go to Needs review.",
+        "height": 760,
+        "width": 660,
+        "color": 7
+      },
+      "id": "bd958ddc-37a9-4ccb-82d2-b3b0747af9af",
+      "name": "2. Classify",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 3. Act and log\nLabel, Slack alert for urgent mail, Gmail draft when a reply is needed, and a row in the Triage log.",
+        "height": 900,
+        "width": 900,
+        "color": 7
+      },
+      "id": "0d7fa90b-fad6-42c5-bd89-1d9c041cedc8",
+      "name": "3. Act and log",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        -120
       ]
     },
     {
@@ -48,12 +80,12 @@
         },
         "options": {}
       },
-      "id": "2664003f-6f86-42fb-916c-588969d6aea2",
+      "id": "cf6d8d08-d778-4fea-a3dc-9b986222adbd",
       "name": "New email (Gmail Trigger)",
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.2,
       "position": [
-        0,
+        40,
         300
       ]
     },
@@ -62,49 +94,61 @@
         "assignments": {
           "assignments": [
             {
-              "id": "68d4bcfa-776c-4232-8d1e-dee13b541eca",
+              "id": "ade30eb3-e698-403f-85fd-e0a5752219d5",
               "name": "business_context",
               "value": "We are Your Business. We sell ... Our support hours are ...",
               "type": "string"
             },
             {
-              "id": "cc61b7c1-1d06-46c2-a693-c7b9a19db206",
+              "id": "90a2bd25-a04f-4aa3-b0e4-d2e5b608ce9d",
+              "name": "vip_senders",
+              "value": "bigclient.com, ceo@partner.com",
+              "type": "string"
+            },
+            {
+              "id": "b42ece56-f461-4fbd-addd-217b2a3e524d",
               "name": "label_sales_lead",
               "value": "Label_XXXXXXXX",
               "type": "string"
             },
             {
-              "id": "9c706406-0a2e-44a5-8dd5-722a4a90595d",
+              "id": "3a514010-abe6-48fc-acc0-b139ea7df8fa",
               "name": "label_support",
               "value": "Label_XXXXXXXX",
               "type": "string"
             },
             {
-              "id": "180c6112-b83e-4bdd-bf24-35e2dfb2b37f",
+              "id": "a42c7ae0-6e2c-4b4d-aae5-d1ea7a4f0ab4",
               "name": "label_billing",
               "value": "Label_XXXXXXXX",
               "type": "string"
             },
             {
-              "id": "01e26f97-dc8c-420a-ac25-7cb8fccd67da",
+              "id": "0796a459-e215-4a79-8bdb-6faed2f13d01",
               "name": "label_partnership",
               "value": "Label_XXXXXXXX",
               "type": "string"
             },
             {
-              "id": "bfc3fee6-cef9-4650-acfd-8633e4790e90",
+              "id": "7df6dd28-603d-4d88-8711-25b2ed3861c8",
               "name": "label_spam",
               "value": "Label_XXXXXXXX",
               "type": "string"
             },
             {
-              "id": "bb5f0fc7-2c34-4295-bd52-bac3b4b0c04f",
+              "id": "c883c230-4560-411a-ad25-b4499036c657",
               "name": "label_other",
               "value": "Label_XXXXXXXX",
               "type": "string"
             },
             {
-              "id": "6a4f0d35-c768-461d-83d2-be0deddcf6c3",
+              "id": "4587ace2-87cd-4243-9a7b-0ee153511588",
+              "name": "label_needs_review",
+              "value": "Label_XXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "13e4d13f-9e47-4f0e-b56c-82c1a7babfe1",
               "name": "slack_channel",
               "value": "#inbox-alerts",
               "type": "string"
@@ -113,13 +157,159 @@
         },
         "options": {}
       },
-      "id": "77df8bb8-163f-4fd3-8f0f-fac19d8e7df9",
+      "id": "290b5a61-a304-4215-ae09-f6312817d2b1",
       "name": "Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        220,
+        240,
         300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "156517b3-a51c-4e2d-9f87-e9b027f3325c",
+              "name": "message_id",
+              "value": "={{ $('New email (Gmail Trigger)').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "44bca52c-8a46-4cf6-8364-53e2281127b7",
+              "name": "thread_id",
+              "value": "={{ $('New email (Gmail Trigger)').item.json.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "6b3d12e0-fe73-4d13-864c-5ff87edd0b7c",
+              "name": "from",
+              "value": "={{ ($('New email (Gmail Trigger)').item.json.from?.value?.[0]?.address || '').toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "ce290f4b-f55e-475a-9b61-9ff12ff2a22a",
+              "name": "subject",
+              "value": "={{ $('New email (Gmail Trigger)').item.json.subject || '(no subject)' }}",
+              "type": "string"
+            },
+            {
+              "id": "756a3175-6b9c-48ec-9c75-bcbb32885245",
+              "name": "body",
+              "value": "={{ ($('New email (Gmail Trigger)').item.json.text || $('New email (Gmail Trigger)').item.json.snippet || '').slice(0, 4000) }}",
+              "type": "string"
+            },
+            {
+              "id": "184c7bb3-d050-4cfa-ab4b-f47ce20b0def",
+              "name": "is_bulk",
+              "value": "={{ Boolean($('New email (Gmail Trigger)').item.json.headers?.['list-unsubscribe']) || /no-?reply|donotreply|notifications?@/.test(($('New email (Gmail Trigger)').item.json.from?.value?.[0]?.address || '').toLowerCase()) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "9029feb5-161c-4d1b-8614-7c68b11c1b03",
+              "name": "is_vip",
+              "value": "={{ $('Config').item.json.vip_senders.split(',').map(v => v.trim().toLowerCase()).filter(Boolean).some(v => ($('New email (Gmail Trigger)').item.json.from?.value?.[0]?.address || '').toLowerCase().endsWith(v)) }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8094be94-e4dc-4637-8e33-816bd4fd454b",
+      "name": "Email facts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b0cbf50f-0e1b-4b08-b9c1-5ad920c23a9e",
+              "leftValue": "={{ $json.is_bulk && !$json.is_vip }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "216882fe-e579-4eb1-8c7f-fefcb631193f",
+      "name": "Bulk or no-reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "96fee74d-8f27-403d-b31e-961a37513777",
+              "name": "category",
+              "value": "other",
+              "type": "string"
+            },
+            {
+              "id": "2b32d976-2e37-46a6-b853-de1615af5885",
+              "name": "urgency",
+              "value": "low",
+              "type": "string"
+            },
+            {
+              "id": "ba0e11fe-d059-4dcd-b30a-dabe36af880a",
+              "name": "summary",
+              "value": "Bulk or no-reply email, skipped AI",
+              "type": "string"
+            },
+            {
+              "id": "fd3dcac5-a8d9-4894-a7b1-146073abc54e",
+              "name": "needs_reply",
+              "value": "false",
+              "type": "boolean"
+            },
+            {
+              "id": "8ec1f2d1-3d6d-4d1b-a61b-4cb2950c6f0e",
+              "name": "suggested_reply",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "31ec257d-3824-40e8-b17d-b51d375263df",
+              "name": "method",
+              "value": "rule",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cac9fabc-e3c0-4969-b780-b78f4cda83fe",
+      "name": "Bulk result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        480
       ]
     },
     {
@@ -133,11 +323,11 @@
         "messages": {
           "values": [
             {
-              "content": "=You triage incoming business email. Context: {{ $('Config').item.json.business_context }}\n\nReturn JSON only with these keys:\n- category: one of \"sales_lead\", \"support\", \"billing\", \"partnership\", \"spam\", \"other\"\n- urgency: one of \"high\", \"normal\", \"low\" (high = angry customer, outage, legal, payment failure, deadline today)\n- summary: one sentence, max 25 words\n- needs_reply: true or false (false for spam, newsletters, notifications, receipts)\n- suggested_reply: a short, polite plain-text reply draft (max 120 words). Never promise refunds, prices or dates that are not in the email or context. Empty string if needs_reply is false.",
+              "content": "=You triage incoming business email. Context: {{ $('Config').item.json.business_context }}\n\nReturn JSON only with these keys:\n- category: one of \"sales_lead\", \"support\", \"billing\", \"partnership\", \"spam\", \"other\"\n- urgency: \"high\" (angry customer, outage, legal, payment failure, deadline today), \"normal\" or \"low\"\n- summary: one sentence, max 25 words\n- needs_reply: true or false (false for spam, newsletters, notifications, receipts)\n- suggested_reply: a short, polite plain-text reply draft (max 120 words). Never promise refunds, prices or dates that are not in the email or context. Empty string if needs_reply is false.",
               "role": "system"
             },
             {
-              "content": "=From: {{ $('New email (Gmail Trigger)').item.json.from.value[0].address }}\nSubject: {{ $('New email (Gmail Trigger)').item.json.subject }}\n\n{{ ($('New email (Gmail Trigger)').item.json.text || $('New email (Gmail Trigger)').item.json.snippet || '').slice(0, 4000) }}"
+              "content": "=From: {{ $('Email facts').item.json.from }}\nSubject: {{ $('Email facts').item.json.subject }}\n\n{{ $('Email facts').item.json.body }}"
             }
           ]
         },
@@ -146,13 +336,67 @@
           "temperature": 0.3
         }
       },
-      "id": "eecf5f2a-a239-46c4-b956-e8bb10af83c7",
+      "id": "08818c21-da9b-4ef4-a83b-aa1d4bb5831c",
       "name": "Classify email (OpenAI)",
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 1.8,
       "position": [
-        440,
-        300
+        960,
+        200
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e3352158-9c92-4791-83cd-15c870b17064",
+              "name": "category",
+              "value": "={{ ['sales_lead','support','billing','partnership','spam','other'].includes($json.message.content.category) ? $json.message.content.category : 'other' }}",
+              "type": "string"
+            },
+            {
+              "id": "6d8c38f7-561f-49ab-90d3-eb3be51500fd",
+              "name": "urgency",
+              "value": "={{ $('Email facts').item.json.is_vip ? 'high' : ($json.message.content.urgency || 'normal') }}",
+              "type": "string"
+            },
+            {
+              "id": "d21e7f54-84a5-425f-9248-02f84fdf9b97",
+              "name": "summary",
+              "value": "={{ $json.message.content.summary || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "138e15a7-6b74-4cb4-8bd2-611a3bb8a9c6",
+              "name": "needs_reply",
+              "value": "={{ $json.message.content.needs_reply === true && $json.message.content.category !== 'spam' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "1df10e66-b68a-438c-80c0-c0c595372cc5",
+              "name": "suggested_reply",
+              "value": "={{ $json.message.content.suggested_reply || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "72a50436-87f9-4730-b784-5df0bd4b084d",
+              "name": "method",
+              "value": "ai",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a0bb28a1-800a-44a4-b745-83f2bb32bcc2",
+      "name": "AI result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1180,
+        140
       ]
     },
     {
@@ -160,69 +404,134 @@
         "assignments": {
           "assignments": [
             {
-              "id": "5f313188-2e27-4f36-95a6-ce24099e211a",
-              "name": "message_id",
-              "value": "={{ $('New email (Gmail Trigger)').item.json.id }}",
-              "type": "string"
-            },
-            {
-              "id": "b4fd59d4-264f-4d78-bee3-123c02cc1a0f",
-              "name": "thread_id",
-              "value": "={{ $('New email (Gmail Trigger)').item.json.threadId }}",
-              "type": "string"
-            },
-            {
-              "id": "2dac3c06-46b9-4000-9b44-088b808c575b",
-              "name": "from",
-              "value": "={{ $('New email (Gmail Trigger)').item.json.from.value[0].address }}",
-              "type": "string"
-            },
-            {
-              "id": "d22603e9-c68f-4f48-b1a1-2f089e00a54e",
-              "name": "subject",
-              "value": "={{ $('New email (Gmail Trigger)').item.json.subject }}",
-              "type": "string"
-            },
-            {
-              "id": "3ec98136-abfc-4e67-99bf-2f276eff5355",
+              "id": "33cbb43e-27bb-4a13-8d37-555e9b376488",
               "name": "category",
-              "value": "={{ ['sales_lead','support','billing','partnership','spam','other'].includes($json.message.content.category) ? $json.message.content.category : 'other' }}",
+              "value": "needs_review",
               "type": "string"
             },
             {
-              "id": "32d05f37-0bd6-4b97-b613-19fffbd16c3f",
+              "id": "99c8934d-352b-4dab-b6c7-40b7c3a7d3ca",
               "name": "urgency",
-              "value": "={{ $json.message.content.urgency || 'normal' }}",
+              "value": "={{ $('Email facts').item.json.is_vip ? 'high' : 'normal' }}",
               "type": "string"
             },
             {
-              "id": "fe932b4f-48b2-4c8b-9386-d41bcf443e9c",
+              "id": "27e02d63-bdda-4f8a-8a64-4802dbf54343",
               "name": "summary",
-              "value": "={{ $json.message.content.summary }}",
+              "value": "AI classification failed, please review manually",
               "type": "string"
             },
             {
-              "id": "5975d887-0935-4f91-9501-efe8f9fdfab8",
+              "id": "a73d2585-83e1-490d-80f1-89bff2326b07",
               "name": "needs_reply",
-              "value": "={{ $json.message.content.needs_reply === true }}",
+              "value": "false",
               "type": "boolean"
             },
             {
-              "id": "d6b29961-aaad-446f-81ca-984194aa78fa",
+              "id": "2c7532a4-f5bc-44b9-86e5-d39dfb440a39",
               "name": "suggested_reply",
-              "value": "={{ $json.message.content.suggested_reply || '' }}",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "92fd54cf-df1a-4b80-bd8e-8628ea119ed6",
+              "name": "method",
+              "value": "ai_failed",
               "type": "string"
             }
           ]
         },
         "options": {}
       },
-      "id": "019f3250-cca7-421b-bdc9-b74f0da08a06",
+      "id": "dc70536a-4a40-4fd2-840b-b61e678c51fb",
+      "name": "AI failed result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1180,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bfe5068b-b22e-4574-ad37-9a3a8a6ea3f0",
+              "name": "message_id",
+              "value": "={{ $('Email facts').item.json.message_id }}",
+              "type": "string"
+            },
+            {
+              "id": "068996e7-9aec-4706-b97c-38d051c89788",
+              "name": "thread_id",
+              "value": "={{ $('Email facts').item.json.thread_id }}",
+              "type": "string"
+            },
+            {
+              "id": "97ae5bc1-ded6-4312-87c0-0ab388cc06da",
+              "name": "from",
+              "value": "={{ $('Email facts').item.json.from }}",
+              "type": "string"
+            },
+            {
+              "id": "b0e2a0ea-bd03-4942-a065-4d62ed97e54f",
+              "name": "subject",
+              "value": "={{ $('Email facts').item.json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "5c9c800e-2864-41fc-8b5b-1d09f711964e",
+              "name": "vip",
+              "value": "={{ $('Email facts').item.json.is_vip }}",
+              "type": "boolean"
+            },
+            {
+              "id": "dd6656f0-66be-4ec9-ad1b-a8c54abac0fc",
+              "name": "category",
+              "value": "={{ $json.category }}",
+              "type": "string"
+            },
+            {
+              "id": "b8e8d7d0-2f97-46bd-8390-bd651dd70be2",
+              "name": "urgency",
+              "value": "={{ $json.urgency }}",
+              "type": "string"
+            },
+            {
+              "id": "b6eea777-2d72-4e39-bd16-e4d0ef3fcb88",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "e1970f94-44fd-45c2-bb69-d84b3b7651bc",
+              "name": "needs_reply",
+              "value": "={{ $json.needs_reply === true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "b0083185-7e4f-4e34-8211-4ad8cd3feb7a",
+              "name": "suggested_reply",
+              "value": "={{ $json.suggested_reply }}",
+              "type": "string"
+            },
+            {
+              "id": "8ff72032-69c1-4833-90d1-d8d3b5c41d88",
+              "name": "method",
+              "value": "={{ $json.method }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2399efc3-36f8-4583-9516-670a5b7d8c13",
       "name": "Triage result",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        660,
+        1640,
         300
       ]
     },
@@ -232,15 +541,15 @@
         "messageId": "={{ $json.message_id }}",
         "labelIds": "={{ [ $('Config').item.json['label_' + $json.category] ] }}"
       },
-      "id": "fa271286-cdcf-4ec8-a3fc-2bd732852eb5",
-      "name": "Add category label (Gmail)",
+      "id": "6fe7d2ab-0e20-493f-aa9d-72e9c0e545ca",
+      "name": "Add label (Gmail)",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        900,
-        100
+        1880,
+        0
       ],
-      "webhookId": "a0c8aa14-b21d-4fff-81ce-579138599a83"
+      "webhookId": "0a44be01-21fb-4d7c-b451-ae880ce43876"
     },
     {
       "parameters": {
@@ -253,27 +562,36 @@
           },
           "conditions": [
             {
-              "id": "f5568fbb-1752-477e-a828-8e9770416baf",
+              "id": "2c0a7c5c-ca8e-4bd3-9d02-f6071e80c5d8",
               "leftValue": "={{ $json.urgency }}",
               "rightValue": "high",
               "operator": {
                 "type": "string",
                 "operation": "equals"
               }
+            },
+            {
+              "id": "45f73869-86d4-471c-8958-c9247c309dc7",
+              "leftValue": "={{ $json.method }}",
+              "rightValue": "ai_failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             }
           ],
-          "combinator": "and"
+          "combinator": "or"
         },
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "1b914bde-d17e-45eb-bbd9-d99497b6be81",
-      "name": "Urgent?",
+      "id": "356e0708-cb02-4274-87ac-11b1e49f8d31",
+      "name": "Urgent or AI failed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        900,
-        300
+        1880,
+        200
       ]
     },
     {
@@ -284,16 +602,16 @@
           "value": "={{ $('Config').item.json.slack_channel }}",
           "mode": "name"
         },
-        "text": "=:rotating_light: *Urgent email* ({{ $('Triage result').item.json.category }}) from {{ $('Triage result').item.json.from }}\n*{{ $('Triage result').item.json.subject }}*\n{{ $('Triage result').item.json.summary }}",
+        "text": "={{ $('Triage result').item.json.method === 'ai_failed' ? ':warning: *Needs review* (AI failed)' : ':rotating_light: *Urgent email*' }}{{ $('Triage result').item.json.vip ? ' :star: VIP' : '' }} ({{ $('Triage result').item.json.category }}) from {{ $('Triage result').item.json.from }}\n*{{ $('Triage result').item.json.subject }}*\n{{ $('Triage result').item.json.summary }}",
         "otherOptions": {}
       },
-      "id": "68a44832-e8d2-40c4-8923-148166649a6a",
-      "name": "Urgent alert (Slack)",
+      "id": "08f0fbd1-f525-4469-a4ae-6705da235ef9",
+      "name": "Alert (Slack)",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
       "position": [
-        1120,
-        300
+        2100,
+        200
       ]
     },
     {
@@ -307,21 +625,12 @@
           },
           "conditions": [
             {
-              "id": "2e1b91c5-72ac-4b13-8ab8-955905fd034c",
+              "id": "0472a2f2-c7c3-418e-aa4e-a9c8d14a7b21",
               "leftValue": "={{ $json.needs_reply }}",
               "operator": {
                 "type": "boolean",
                 "operation": "true",
                 "singleValue": true
-              }
-            },
-            {
-              "id": "cf28aeec-041d-474c-8b87-3722859a351e",
-              "leftValue": "={{ $json.category }}",
-              "rightValue": "spam",
-              "operator": {
-                "type": "string",
-                "operation": "notEquals"
               }
             }
           ],
@@ -330,13 +639,13 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "53319bf6-7c70-4294-826b-f01b7a422bb9",
+      "id": "60952da2-1bbe-4e0c-b8c2-6e6ba2ab559c",
       "name": "Needs a reply?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        900,
-        520
+        1880,
+        420
       ]
     },
     {
@@ -350,15 +659,116 @@
           "sendTo": "={{ $json.from }}"
         }
       },
-      "id": "6c9018c9-e6da-4353-8b53-c80bd4866c9c",
+      "id": "f29687c2-e960-4c90-bb4e-31a8830de374",
       "name": "Create reply draft (Gmail)",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1120,
-        520
+        2100,
+        420
       ],
-      "webhookId": "9c844b37-bb28-4ffd-99d5-b7401a37ef67"
+      "webhookId": "dd626ea3-9196-4547-8711-106ac21b2b7c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "43104638-6c4d-476a-9741-d56920fde737",
+              "name": "time",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "fdb213ba-a3c4-4a83-99f7-6b7a27f42c6b",
+              "name": "from",
+              "value": "={{ $json.from }}",
+              "type": "string"
+            },
+            {
+              "id": "0fae56e9-52e7-4684-9430-5de8f17195fa",
+              "name": "subject",
+              "value": "={{ $json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "96049fe7-9a48-4efd-a6ce-feb076010307",
+              "name": "category",
+              "value": "={{ $json.category }}",
+              "type": "string"
+            },
+            {
+              "id": "df3383bf-8d48-47d1-ab45-1b4494c009b0",
+              "name": "urgency",
+              "value": "={{ $json.urgency }}",
+              "type": "string"
+            },
+            {
+              "id": "4d7dddd7-6ac5-4180-8b80-34281afb60ab",
+              "name": "vip",
+              "value": "={{ $json.vip ? 'yes' : 'no' }}",
+              "type": "string"
+            },
+            {
+              "id": "bd9e9b0d-40b8-4b7b-82d1-41d9d5718eb6",
+              "name": "needs_reply",
+              "value": "={{ $json.needs_reply ? 'yes' : 'no' }}",
+              "type": "string"
+            },
+            {
+              "id": "45cbd3b0-f9be-4991-8ecc-9b0072187adc",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "04df7993-1d85-4ae4-b194-7460983444dc",
+              "name": "method",
+              "value": "={{ $json.method }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0340543f-1bab-4d3a-8a2a-06edd1204f67",
+      "name": "Log row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1880,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Triage log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "dba3f773-da1a-4f0d-8b12-f1871d5dba75",
+      "name": "Log decision (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2100,
+        640
+      ]
     }
   ],
   "connections": {
@@ -377,6 +787,79 @@
       "main": [
         [
           {
+            "node": "Email facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email facts": {
+      "main": [
+        [
+          {
+            "node": "Bulk or no-reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bulk result": {
+      "main": [
+        [
+          {
+            "node": "Triage result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI result": {
+      "main": [
+        [
+          {
+            "node": "Triage result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI failed result": {
+      "main": [
+        [
+          {
+            "node": "Triage result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log row": {
+      "main": [
+        [
+          {
+            "node": "Log decision (Google Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bulk or no-reply?": {
+      "main": [
+        [
+          {
+            "node": "Bulk result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
             "node": "Classify email (OpenAI)",
             "type": "main",
             "index": 0
@@ -388,7 +871,14 @@
       "main": [
         [
           {
-            "node": "Triage result",
+            "node": "AI result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI failed result",
             "type": "main",
             "index": 0
           }
@@ -399,12 +889,12 @@
       "main": [
         [
           {
-            "node": "Add category label (Gmail)",
+            "node": "Add label (Gmail)",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Urgent?",
+            "node": "Urgent or AI failed?",
             "type": "main",
             "index": 0
           },
@@ -412,15 +902,20 @@
             "node": "Needs a reply?",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Log row",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
     },
-    "Urgent?": {
+    "Urgent or AI failed?": {
       "main": [
         [
           {
-            "node": "Urgent alert (Slack)",
+            "node": "Alert (Slack)",
             "type": "main",
             "index": 0
           }

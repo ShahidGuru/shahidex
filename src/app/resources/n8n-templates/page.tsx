@@ -18,51 +18,53 @@ const BASE = "/templates/n8n";
 const templates = [
   {
     file: "instant-ai-lead-reply.json",
-    name: "Instant AI reply to new website leads",
+    name: "AI lead intake: validate, dedupe, qualify and reply",
     apps: "Webhook · OpenAI · Gmail · Google Sheets · Slack",
-    what: "Answers every web-form lead in under a minute with a short, personal email written by AI, then logs the lead in Google Sheets and pings your team in Slack.",
+    what: "Answers every new web-form lead in under a minute with a personal AI reply, but only after checking the lead: invalid emails are rejected, returning leads never get a second automated email, spam and vendor pitches are filtered out, and high-value leads trigger a priority alert.",
     steps: [
-      "Your form (Webflow, WordPress, Typeform, Tally, Jotform) posts the lead to the webhook.",
-      "Fields are normalised and the email address is checked; invalid ones get a 422 response.",
-      "The form gets an instant 200 response so the visitor is never kept waiting.",
-      "OpenAI drafts a reply under 120 words that answers the enquiry and offers your booking link. The prompt forbids invented prices or promises.",
-      "Gmail sends it, the lead is added to Google Sheets and Slack is notified.",
+      "Your form (Webflow, WordPress, Typeform, Tally, Jotform) posts the lead to the webhook; fields are normalised and invalid emails get a 422 response.",
+      "The email is looked up in your Google Sheet. Returning leads are updated and flagged in Slack for a personal reply instead of another automated email.",
+      "OpenAI qualifies new leads: spam flag, intent, service, urgency, a 0–100 score, missing details and a reply draft that asks for what's missing.",
+      "If OpenAI fails, a safe fallback reply is sent so no lead is left waiting.",
+      "Spam is logged only. Real leads get the Gmail reply, a sheet row with status and score, and a Slack alert marked priority above your score threshold.",
     ],
-    setup: "Fill in the Config node (business name, what you do, booking link, sender name, Slack channel), add OpenAI, Gmail, Sheets and Slack credentials, paste your sheet URL and point your form at the webhook.",
+    setup: "Create a Leads tab with the headers listed in the workflow note, fill in the Config node (business, booking link, sender, Slack channel, hot-score threshold), add OpenAI, Gmail, Sheets and Slack credentials and point your form at the webhook.",
   },
   {
     file: "missed-call-text-back-twilio.json",
-    name: "Missed-call text-back with Twilio",
+    name: "Missed-call text-back with Twilio (two-way)",
     apps: "Twilio · Google Sheets · Slack",
-    what: "When nobody answers, the caller hears a short apology and receives an SMS with your booking link within seconds. Every missed call is logged and your team is alerted to call back.",
+    what: "Texts every missed caller within seconds, with different wording inside and outside business hours, never texts the same caller twice in 24 hours or anyone who replied STOP, and forwards the caller's text replies straight to your team.",
     steps: [
-      "Calls to your Twilio number are forwarded to your real phone with a <Dial> (the TwiML is in the setup note).",
-      "When the dial ends, Twilio posts the result to the n8n webhook.",
-      "No-answer, busy, failed or canceled calls trigger the spoken message and the text-back. Answered calls hang up cleanly.",
-      "The call is written to Google Sheets and posted to Slack.",
+      "Calls ring your real phone through a TwiML <Dial>; when the dial ends Twilio posts the result to n8n.",
+      "No-answer, busy, failed or canceled calls hear a short apology. Answered calls hang up cleanly.",
+      "The caller is looked up in your sheet. Callers texted in the last 24 hours or opted out get no new text; the repeat call is logged and flagged in Slack.",
+      "Everyone else gets the in-hours or after-hours text, and their row is updated.",
+      "When the caller texts back, the reply goes to Slack and the sheet. STOP, UNSUBSCRIBE or CANCEL marks them opted out.",
     ],
-    setup: "Fill in the Config node (business name, SMS text, booking link, Slack channel), add Twilio, Sheets and Slack credentials and set the TwiML Bin as your number's incoming-call handler. In the US and Canada, texting from a local number needs A2P 10DLC registration.",
+    setup: "Create a Callers tab, fill in the Config node (business, booking link, opening hours, time zone, both SMS texts, Slack channel), add Twilio, Sheets and Slack credentials and point your Twilio number's call and message webhooks at the two n8n URLs. In the US and Canada, SMS from local numbers needs A2P 10DLC registration.",
   },
   {
     file: "ai-email-triage-gmail.json",
     name: "AI email triage for Gmail",
-    apps: "Gmail · OpenAI · Slack",
-    what: "Classifies each new email (sales lead, support, billing, partnership, spam, other), adds the matching Gmail label, alerts Slack about urgent mail and saves a reply draft for a person to review. Nothing is sent automatically.",
+    apps: "Gmail · OpenAI · Google Sheets · Slack",
+    what: "Sorts your shared inbox: bulk mail is filtered without an AI call, everything else is classified and labelled, VIP and urgent mail goes to Slack, reply drafts wait in Gmail for a person to review, and every decision is logged so you can check accuracy. Nothing is sent automatically.",
     steps: [
       "The Gmail Trigger checks for new unread mail every minute and skips promotions and social.",
-      "OpenAI returns category, urgency, a one-line summary and a suggested reply as JSON.",
-      "The matching Gmail label is added.",
-      "High-urgency mail goes to Slack; mail that needs an answer gets a draft in the same thread. Spam never gets a draft.",
+      "Emails with a List-Unsubscribe header or a no-reply sender are labelled Other without spending an OpenAI call.",
+      "OpenAI returns category, urgency, a summary and a reply draft. VIP senders from your list are always treated as urgent.",
+      "If OpenAI fails, the email is labelled Needs review and flagged in Slack.",
+      "Labels are added, urgent mail goes to Slack, drafts are saved in the thread and each decision is written to a Triage log sheet.",
     ],
-    setup: "Create six Gmail labels, paste their IDs and your business context into the Config node, then add Gmail, OpenAI and Slack credentials. Email bodies are trimmed to 4,000 characters before they reach OpenAI.",
+    setup: "Create seven Gmail labels, paste their IDs, your VIP list and business context into the Config node, create a Triage log tab, then add Gmail, OpenAI, Sheets and Slack credentials. Email bodies are trimmed to 4,000 characters before they reach OpenAI.",
   },
 ];
 
 const faqs = [
   { q: "How do I import an n8n template?", a: "Download the JSON file, open n8n, choose Workflows → Import from file (or paste the JSON onto the canvas), then follow the Overview sticky note inside the workflow. Each template has a Config node where you set your own details." },
   { q: "Are these templates free to use commercially?", a: "Yes. Use and change them for your own business or for clients. They contain no credentials; you connect your own OpenAI, Gmail, Twilio, Google Sheets and Slack accounts." },
-  { q: "Which n8n version do they need?", a: "They were built and tested on n8n 2.50 (December 2026) and use standard nodes, so they also work on n8n Cloud and recent self-hosted versions. Testing covered import and an end-to-end run with sample data; run each once with your own accounts before going live." },
-  { q: "Will the AI send emails without me seeing them?", a: "The lead-reply template sends the first reply automatically, because speed is the point; its prompt keeps replies short and forbids invented prices or promises. The email-triage template never sends anything: it only saves drafts for a person to review." },
+  { q: "Which n8n version do they need?", a: "They were built and tested on n8n 2.50 (December 2026) and use standard nodes, so they also work on n8n Cloud and recent self-hosted versions. Testing covered import and an end-to-end run of every branch (new, returning, spam, AI failure) with sample data; run each once with your own accounts before going live." },
+  { q: "Will the AI send emails without me seeing them?", a: "The lead-intake template sends the first reply to new, non-spam leads automatically, because speed is the point; returning leads never get a second automated email, and the prompt forbids invented prices or promises. The email-triage template never sends anything: it only saves drafts for a person to review." },
   { q: "Can Shahidex set these up or customise them for me?", a: "Yes. Shahidex can install them in your n8n, connect your CRM instead of Google Sheets, add WhatsApp or SMS, and test with your real data. Book a call to talk it through." },
 ];
 
@@ -82,7 +84,7 @@ export default function N8nTemplatesPage() {
       </PageHero>
       <AnswerBlock
         q="What are the best n8n templates for a small service business?"
-        a="Start with the three automations that protect revenue: an instant AI reply to every web-form lead, a text-back to every missed call, and AI triage for your shared inbox. Each template below is a free n8n JSON file you can import in a minute and configure in about ten."
+        a="Start with the three automations that protect revenue: AI lead intake that qualifies and answers every web-form lead, a two-way text-back for every missed call, and AI triage for your shared inbox. Each template below is a free, tested n8n JSON file with duplicate checks, error fallbacks and logging built in, ready to import in a minute and configure in about fifteen."
       />
 
       {templates.map((t, i) => (
