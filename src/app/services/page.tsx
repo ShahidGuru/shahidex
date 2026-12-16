@@ -15,7 +15,7 @@ const pillars = [
   { id: "automation", title: "AI Business Automation" },
   { id: "chatbots", title: "AI Chatbots & Agents" },
   { id: "crm", title: "CRM & Sales Automation" },
-  { id: "web", title: "Websites, SEO & E-commerce" },
+  { id: "web", title: "Other services: websites, SEO and Shopify" },
 ] as const;
 
 export default function ServicesPage() {
@@ -26,10 +26,10 @@ export default function ServicesPage() {
         eyebrow="Services"
         icon="bot"
         title={<>Services built around <span className="text-gradient">how you actually work</span></>}
-        text="Four core disciplines, twelve focused services. Every engagement starts with understanding your process — not selling you a tool."
+        text={`AI automation, chatbots and CRM work for service businesses, plus a few other services. ${services.length} services in all, and every engagement starts with understanding your process, not selling you a tool.`}
       />
       {pillars.map((p) => (
-        <Section key={p.id} eyebrow="Pillar" title={p.title}>
+        <Section key={p.id} eyebrow={p.id === "web" ? "Other services" : "Core service"} title={p.title}>
           <LinkCards items={services.filter((s) => s.pillar === p.id).map((s) => ({ href: `/services/${s.slug}`, title: s.title, text: s.short, icon: s.icon }))} />
         </Section>
       ))}

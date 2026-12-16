@@ -1,6 +1,7 @@
 import { isCheckout } from "@/lib/checkout";
 import type { Metadata } from "next";
-import { Info, Wrench } from "lucide-react";
+import { ClipboardCheck, Info, Wrench } from "lucide-react";
+import Link from "next/link";
 import { pricing } from "@/content/site-content";
 import { PageHero, Section } from "@/components/inner/page-parts";
 import { PricingExplorer } from "@/components/pricing/pricing-explorer";
@@ -26,6 +27,20 @@ export default function PricingPage() {
         title={<>Clear starting points. <span className="text-gradient">No surprises.</span></>}
         text="Pick a service, choose a package and order in one click. We confirm the scope and send your invoice via Contra — usually within one working day."
       />
+      <Section className="pb-0">
+        <Reveal>
+          <div className="flex flex-col gap-4 rounded-2xl border border-emerald-300/30 bg-emerald-300/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-4">
+              <ClipboardCheck className="mt-0.5 size-6 shrink-0 text-emerald-200" aria-hidden />
+              <div>
+                <h2 className="text-lg font-semibold text-ink">Not sure where to start? Begin with a $300 process audit.</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted">We map one process, show where time is lost and give you a prioritised automation plan. If you go ahead with the build, the $300 is credited in full against it.</p>
+              </div>
+            </div>
+            <Link href="/services/business-process-automation#pricing" className="shrink-0 rounded-full bg-emerald-300 px-5 py-2.5 text-center text-sm font-semibold text-navy-950 hover:bg-emerald-200">See the audit</Link>
+          </div>
+        </Reveal>
+      </Section>
       <Section>
         <PricingExplorer services={services.map((s) => ({ slug: s.slug, title: s.title, icon: s.icon, pillar: s.pillar }))} />
       </Section>

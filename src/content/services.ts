@@ -517,6 +517,134 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "follow-up-boss-automation",
+    title: "Follow Up Boss Setup & Automation",
+    short: "Lead routing, Automations, smart lists and Zapier or Make connections for real estate teams on Follow Up Boss.",
+    icon: "home",
+    pillar: "crm",
+    headline: "Follow Up Boss Setup and Automation for Real Estate Teams",
+    seoTitle: "Follow Up Boss Setup & Automation Services",
+    metaDescription:
+      "Follow Up Boss setup and automation for real estate teams: lead routing, ponds, Automations, smart lists and Zapier or Make connections to your other tools. Projects from $249.",
+    answer: {
+      q: "What does a Follow Up Boss setup and automation project include?",
+      a: "We set up how new leads are routed to agents or ponds, build Automations that start follow-up and reassign leads that go cold, create stages and smart lists your agents work from each day, and connect Follow Up Boss to lead sources and tools it does not link to natively, using Zapier, Make or the Follow Up Boss API. Projects start at $249.",
+    },
+    problem:
+      "Leads arrive from Zillow, your website, Facebook and open houses, but they are not routed the same way every time. Some sit unclaimed, follow-up depends on each agent remembering, and nobody trusts the stages enough to report on them.",
+    explanation:
+      "We start by mapping where your leads come from and who should get them. Then we set up lead flow rules and ponds, build Automations for follow-up and reassignment, and connect any missing sources through Zapier, Make or the API. Everything is built in your own account and tested with sample leads before your team uses it.",
+    features: [
+      "Lead flow rules: which source goes to which agent, group or pond",
+      "Ponds and reassignment when a lead is not contacted in time",
+      "Automations for follow-up emails, tasks, stage changes and notes",
+      "Stages, tags and smart lists your agents work from each day",
+      "Zapier or Make links to forms, Facebook lead ads, calendars and Google Sheets",
+      "Custom connections through the Follow Up Boss API where no app exists",
+      "Clean-up of duplicate contacts and messy stages before go-live",
+    ],
+    benefits: [
+      { title: "No unclaimed leads", text: "Every new lead has an owner and a next step from the moment it arrives." },
+      { title: "Consistent follow-up", text: "Automations start the same follow-up for every lead, not only when an agent remembers." },
+      { title: "Fewer copied details", text: "Leads from forms and ad platforms arrive in Follow Up Boss without retyping." },
+      { title: "Reports you can trust", text: "Clear stages and smart lists show what is really in the pipeline." },
+    ],
+    workflows: [
+      {
+        title: "Website and portal leads to the right agent",
+        steps: ["A lead comes in from Zillow, your website or a Facebook lead ad", "Lead flow assigns it to an agent, a group or a pond", "An Automation starts the follow-up plan", "If nobody makes contact in time, the lead is reassigned"],
+      },
+      {
+        title: "Form or open-house sign-in to Follow Up Boss",
+        steps: ["A visitor completes a Jotform, Google Form or sign-in sheet", "Zapier or Make creates or updates the contact, without duplicates", "Tags and the source are set for reporting", "The agent gets a task to call within the hour"],
+      },
+    ],
+    integrations: ["Follow Up Boss", "Zapier", "Make", "Follow Up Boss API", "Zillow", "Facebook Lead Ads", "Jotform", "Google Sheets", "Calendly"],
+    industries: ["real-estate"],
+    solutions: ["automated-lead-follow-up", "lead-qualification", "crm-data-synchronisation"],
+    fit: {
+      suitableFor: ["Real estate teams and brokerages already paying for Follow Up Boss", "Teams with leads from several sources and more than one agent", "Agents who want follow-up to start without manual steps"],
+      requirements: ["Owner or admin access to your Follow Up Boss account", "A list of your lead sources and who should receive each one", "A Zapier or Make account if we connect outside tools", "One person to approve the test setup"],
+      limitations: [
+        "Follow Up Boss Automations do not decide who gets a brand-new lead. That is set on the Lead Flow page, which we configure as part of the project.",
+        "Some features and API limits depend on your Follow Up Boss plan and settings.",
+        "Contacts created through some Zapier actions do not start your follow-up plans, so we choose the right action for each source and test it.",
+        "We are an independent specialist, not a Follow Up Boss partner. Software subscriptions are billed to you by each provider.",
+      ],
+    },
+    faqs: [
+      { q: "Can you set up lead routing in Follow Up Boss?", a: "Yes. We configure lead flow rules for each source, so new leads go to the right agent, group or pond, and we add Automations that reassign leads nobody has contacted in time." },
+      { q: "Do I need Zapier or Make?", a: "Only if you want to connect a tool that Follow Up Boss does not link to natively, such as a form builder or Google Sheets. Many lead sources already connect directly, and we use those first." },
+      { q: "Can you work with Automations 2.0?", a: "Yes. We build in whichever version your account uses and keep your existing action plans or automations working when we make changes." },
+      { q: "Will you change our existing setup?", a: "Only what we agree in the scope. We review your current lead flow, stages and automations first, then propose the changes before making them." },
+      { q: "Who owns the setup?", a: "You do. Everything is built inside your own Follow Up Boss, Zapier or Make accounts, and we hand over notes and a short video." },
+    ],
+  },
+  {
+    slug: "document-form-automation",
+    title: "Document & Form Automation",
+    short: "Jotform and Typeform forms that fill PDFs and contracts, send them for signature and save them in your CRM.",
+    icon: "clipboard",
+    pillar: "automation",
+    headline: "Document and Form Automation Services",
+    seoTitle: "Document & Form Automation Services",
+    metaDescription:
+      "Connect Jotform or Typeform to DocuSign, PandaDoc, PDFs and your CRM. Forms, contracts and records filled in automatically. Projects from $49.",
+    answer: {
+      q: "What is document and form automation?",
+      a: "Document and form automation takes the details from an online form, places them in a PDF or contract, sends it for signature and saves the result in your CRM or cloud folder. It usually connects a form tool such as Jotform with DocuSign or PandaDoc. Projects start at $49 and simple ones take a few days.",
+    },
+    problem:
+      "Many teams still email a PDF, wait for a scan, retype the answers and chase the signature. Details get lost, mistakes creep in and new clients wait.",
+    explanation:
+      "Your client fills in one form. The contract is prepared, signed, filed and added to your CRM, with no retyping. We build it in your own accounts, test it with sample answers and hand it over with notes.",
+    features: [
+      "Jotform and Typeform forms with logic, scoring and file uploads",
+      "Fillable PDFs made from Word files, scans or paper forms",
+      "DocuSign templates with the right fields and signing order",
+      "PandaDoc proposals and contracts filled from your CRM",
+      "Accessible PDFs, tagged for screen readers",
+      "Links to HubSpot, Pipedrive, GoHighLevel, Google Sheets and Google Drive",
+      "Automatic reminders for unsigned documents",
+    ],
+    benefits: [
+      { title: "No retyping", text: "Form answers fill the document and the CRM record directly." },
+      { title: "Faster signatures", text: "Documents go out for signature as soon as the form is complete, with reminders." },
+      { title: "Fewer mistakes", text: "Required fields and logic catch missing details before the document is made." },
+      { title: "Everything filed", text: "Signed copies are saved in the right folder and linked to the client record." },
+    ],
+    workflows: [
+      {
+        title: "Example: new client intake",
+        steps: ["The client completes your intake form", "The answers fill your engagement letter", "The letter goes out for signature", "The signed copy is saved in the client's folder", "A CRM record and a first task are created for your team"],
+      },
+      {
+        title: "Example: school consent form",
+        steps: ["The school sends one link to all parents", "Each parent completes and signs on a phone", "The list of missing replies updates by itself", "Parents who have not replied get a reminder"],
+      },
+    ],
+    integrations: ["Jotform", "Typeform", "DocuSign", "PandaDoc", "Adobe Acrobat", "Google Forms", "Google Drive", "Google Sheets", "HubSpot", "Pipedrive", "GoHighLevel", "Zapier", "Make"],
+    industries: ["law-firms", "accounting-firms", "insurance-agencies", "real-estate"],
+    solutions: ["document-processing", "customer-onboarding", "crm-data-synchronisation"],
+    fit: {
+      suitableFor: ["Teams that send the same type of document every week", "Teams that retype form answers into documents or a CRM"],
+      requirements: ["Your current form or document", "Accounts for the tools you choose", "One person to approve the test version"],
+      limitations: [
+        "Some features depend on your DocuSign, PandaDoc or Jotform plan.",
+        "We set up documents but do not give legal advice, so ask your lawyer to approve contract wording.",
+        "We work on documents you own or have permission to change. We don't alter IDs, bank statements, certificates, transcripts or signed contracts.",
+        "Software subscriptions are billed to you by each provider.",
+      ],
+    },
+    faqs: [
+      { q: "Which is better, DocuSign or PandaDoc?", a: "DocuSign suits businesses that mainly need signatures. PandaDoc suits sales teams that also build proposals and quotes." },
+      { q: "Can you use the forms I already have?", a: "Yes. We can improve your current Jotform or Typeform, or rebuild a paper or Word form." },
+      { q: "Who owns the forms and templates?", a: "You do. We build everything inside your own accounts." },
+      { q: "Can you make our existing PDFs accessible?", a: "Yes. We tag headings, reading order, images and form fields, then test each file. Send a sample for a fixed price." },
+      { q: "Which documents won't you work on?", a: "We work on documents you own or have permission to change. We don't alter IDs, bank statements, certificates, transcripts or signed contracts." },
+    ],
+  },
+  {
     slug: "website-development",
     title: "Website Development",
     short: "Fast, search-ready business websites in Next.js or WordPress — built to turn visitors into enquiries.",

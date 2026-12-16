@@ -56,7 +56,7 @@ export const industries: Industry[] = [
       { title: "Consultation follow-up", steps: ["Consultation completed", "Engagement letter and next steps sent automatically", "Reminder if the agreement isn't signed", "Sequence stops when the client signs or declines"] },
     ],
     integrations: ["Clio / MyCase / Lawmatics (where API access allows)", "E-signature tools", "Calendly", "HubSpot", "n8n"],
-    services: ["ai-receptionist", "ai-chatbot-development", "business-process-automation", "crm-integration", "seo-services"],
+    services: ["document-form-automation", "ai-receptionist", "ai-chatbot-development", "business-process-automation", "crm-integration", "seo-services"],
     solutions: ["lead-qualification", "customer-onboarding"],
     faqs: [
       { q: "Does the AI give legal advice?", a: "No. It explains your services and collects intake details using questions you approve, and it tells prospects that an attorney will review their matter. It never provides legal advice." },
@@ -85,7 +85,7 @@ export const industries: Industry[] = [
       { title: "Long-term nurture", steps: ["Lead not ready to move yet", "Approved check-ins on a sensible schedule", "New matching listings shared where consented", "Agent alerted when the lead re-engages"] },
     ],
     integrations: ["Follow Up Boss / kvCORE / Lofty (where API access allows)", "HubSpot", "GoHighLevel", "Calendly", "Twilio SMS"],
-    services: ["crm-automation", "ai-agent-development"],
+    services: ["document-form-automation", "follow-up-boss-automation", "crm-automation", "ai-agent-development"],
     solutions: ["lead-qualification", "automated-lead-follow-up", "appointment-booking-automation"],
     faqs: [
       { q: "Can it respond to Zillow, Rightmove or Domain leads?", a: "Usually yes, through email parsing or your CRM's lead routing. We confirm the exact setup for the portals you use in your market." },
@@ -201,7 +201,7 @@ export const industries: Industry[] = [
       { title: "Renewal & cross-sell", steps: ["Policy approaches renewal", "Review reminder sent to the client", "Booking link for a policy review", "Consented cross-sell message for relevant coverage"] },
     ],
     integrations: ["AgencyZoom / HawkSoft / EZLynx (where API access allows)", "HubSpot", "GoHighLevel", "Twilio SMS", "n8n"],
-    services: ["crm-automation", "crm-integration", "ai-agent-development"],
+    services: ["document-form-automation", "crm-automation", "crm-integration", "ai-agent-development"],
     solutions: ["lead-qualification", "automated-lead-follow-up", "customer-onboarding"],
     faqs: [
       { q: "Can the AI give coverage advice?", a: "No. It collects quote information and answers approved general questions. Licensed producers handle advice and binding coverage." },
@@ -230,7 +230,7 @@ export const industries: Industry[] = [
       { title: "New client onboarding", steps: ["Proposal is signed", "Client record is created in CRM and practice software", "Engagement letter and ID checks are requested", "Kick-off meeting is booked automatically"] },
     ],
     integrations: ["Practice-management software (via API where available)", "QuickBooks", "Xero", "Microsoft 365", "Secure client portals", "n8n", "Make"],
-    services: ["workflow-automation", "business-process-automation", "crm-integration"],
+    services: ["document-form-automation", "workflow-automation", "business-process-automation", "crm-integration"],
     solutions: ["document-processing", "customer-onboarding", "invoice-processing"],
     faqs: [
       { q: "Is client financial data safe in these workflows?", a: "We use providers with appropriate security controls, keep data in systems you already trust where possible, minimise what is sent to AI models and document every data flow for your compliance review." },

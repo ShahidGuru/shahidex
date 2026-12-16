@@ -42,7 +42,10 @@ export default function AboutPage() {
         title={<>About <span className="text-gradient">{site.name}</span></>}
         text={`${site.name} is a remote-first AI automation agency. We design and build AI chatbots, AI receptionists, CRM automation and workflow automation that help small and medium-sized businesses capture more leads, respond faster and spend less time on repetitive admin.`}
       />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: `About ${site.name}`, url: absoluteUrl("/about"), about: { "@id": absoluteUrl("/#organization") } }} />
+      <JsonLd data={[
+        { "@context": "https://schema.org", "@type": "AboutPage", name: `About ${site.name}`, url: absoluteUrl("/about"), about: { "@id": absoluteUrl("/#organization") }, mainEntity: { "@id": absoluteUrl("/about#founder") } },
+        { "@context": "https://schema.org", "@type": "Person", "@id": absoluteUrl("/about#founder"), name: site.founder.name, jobTitle: "Founder", url: absoluteUrl("/about#founder"), worksFor: { "@id": absoluteUrl("/#organization") }, sameAs: site.founder.profiles.map((p) => p.href), knowsAbout: ["AI automation", "CRM automation", "HubSpot", "Jira", "Make.com", "Zapier", "n8n", "Form and document automation"] },
+      ]} />
 
       <Section eyebrow="At a glance" title={`${site.name} in plain facts`}>
         <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">

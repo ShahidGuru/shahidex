@@ -25,7 +25,7 @@ export const servicePricing: Record<string, ServicePackage[]> = {
     { name: "Operations Suite", price: 900, billing: "one-off", delivery: "2–3 weeks", bestFor: "Team-wide automation", features: ["Up to 10 workflows", "Shared error handling and alerting", "Weekly owner report automation", "Platform cost review", "Team training"] },
   ],
   "business-process-automation": [
-    { name: "Process Audit", price: 300, billing: "one-off", delivery: "1 week", bestFor: "Knowing what to automate", features: ["Process mapping workshop", "Bottleneck and time-cost analysis", "Prioritised automation roadmap", "Tool recommendations"] },
+    { name: "Process Audit", price: 300, billing: "one-off", delivery: "1 week", bestFor: "A low-risk first step", features: ["Process mapping workshop", "Bottleneck and time-cost analysis", "Prioritised automation roadmap", "Tool recommendations", "Fee credited in full against your build"] },
     { name: "Process Automation", price: 750, billing: "one-off", delivery: "2–3 weeks", bestFor: "One end-to-end process", popular: true, features: ["Audit + redesign of 1 process", "Automation across up to 5 tools", "Approval steps", "SOP documentation", "30 days of support"] },
     { name: "End-to-End", price: 1500, billing: "one-off", delivery: "4–6 weeks", bestFor: "Several connected processes", features: ["Up to 3 processes redesigned and automated", "Document processing where needed", "Reporting dashboard", "Team training", "60 days of support"] },
   ],
@@ -58,6 +58,16 @@ export const servicePricing: Record<string, ServicePackage[]> = {
     { name: "Single Sync", price: 250, billing: "one-off", delivery: "3–5 days", bestFor: "Connecting one tool", features: ["1 integration (forms, booking or accounting)", "Field mapping", "Duplicate prevention", "Error alerts"] },
     { name: "Multi-App", price: 550, billing: "one-off", delivery: "1–2 weeks", bestFor: "A connected CRM", popular: true, features: ["Up to 4 integrations", "Two-way sync rules", "UTM/source capture", "Documentation"] },
     { name: "Migration + Integration", price: 1100, billing: "one-off", delivery: "2–4 weeks", bestFor: "Moving to a new CRM", features: ["Data export, clean-up and import", "Up to 6 integrations", "Test migration", "Team training", "30 days of support"] },
+  ],
+  "follow-up-boss-automation": [
+    { name: "Lead Routing Setup", price: 249, billing: "one-off", delivery: "3–5 days", bestFor: "Getting every lead to an agent", features: ["Lead flow rules for up to 5 sources", "Ponds and reassignment rules", "Stages and core smart lists", "Test with sample leads", "Handover notes"] },
+    { name: "Setup & Automation", price: 549, billing: "one-off", delivery: "1–2 weeks", bestFor: "A complete Follow Up Boss build", popular: true, features: ["Everything in Lead Routing Setup", "Up to 5 Automations for follow-up and reassignment", "2 Zapier or Make connections", "Duplicate and stage clean-up", "Handover video", "30 days of support"] },
+    { name: "Team System", price: 999, billing: "one-off", delivery: "2–3 weeks", bestFor: "Teams with many sources and agents", features: ["Everything in Setup & Automation", "Up to 6 Zapier, Make or API connections", "Agent groups and round-robin rules", "Reporting smart lists for the team lead", "Team training session", "30 days of support"] },
+  ],
+  "document-form-automation": [
+    { name: "Single Form or Template", price: 49, billing: "one-off", delivery: "1–3 days", bestFor: "One form or document", features: ["One form, fillable PDF or signing template", "One round of changes"] },
+    { name: "Form to Signed Document", price: 249, billing: "one-off", delivery: "3–5 days", bestFor: "One complete document flow", popular: true, features: ["One form", "One document", "Signature", "Storage", "Email alerts"] },
+    { name: "Full Client Intake System", price: 599, billing: "one-off", delivery: "1–2 weeks", bestFor: "A complete intake process", features: ["Up to three forms", "Two documents", "CRM link", "Reminders", "Handover video"] },
   ],
   "website-development": [
     { name: "Starter Website", price: 499, billing: "one-off", delivery: "1–2 weeks", bestFor: "New or small businesses", features: ["Up to 5 pages", "Mobile-first design", "Contact form + WhatsApp button", "Basic on-page SEO", "Analytics set-up"] },

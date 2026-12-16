@@ -11,7 +11,7 @@ const groups = [
   { id: "automation", title: "AI Automation" },
   { id: "chatbots", title: "AI Chatbots & Agents" },
   { id: "crm", title: "CRM & Sales" },
-  { id: "web", title: "Websites & Growth" },
+  { id: "web", title: "Other services" },
 ];
 
 /** Service picker + packages. Deep-link with /pricing#seo-services. */

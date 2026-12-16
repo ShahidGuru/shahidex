@@ -1,15 +1,20 @@
 import type { Author } from "./types";
+import { site } from "@/config/site";
 
 /**
- * TODO(owner): add a real, named author/reviewer with genuine credentials and profile links.
- * Google's guidance treats made-up names or credentials as deception — never invent them.
- * `isPerson: false` keeps Person schema off until a real person is configured.
+ * Real, named author. Profile links are his own public profiles (site.founder.profiles).
+ * No photo for now (owner's request, Dec 2026).
  */
+const shahid: Author = {
+  name: site.founder.name,
+  role: "Founder of Shahidex · AI automation and CRM implementation",
+  bio: "Shahid Iqbal founded Shahidex and has delivered automation, CRM and integration projects for clients on Upwork, PeoplePerHour and Guru, including HubSpot integrations, Jira setups and form and document automation. He writes or reviews every article before it is published.",
+  url: `${site.url}/about#founder`,
+  sameAs: site.founder.profiles.map((p) => p.href),
+  isPerson: true,
+};
+
 export const authors: Record<string, Author> = {
-  editorial: {
-    name: "Shahidex Editorial Team",
-    role: "AI automation & CRM implementation",
-    bio: "Written by the Shahidex team, who design and build AI automation, chatbot and CRM workflows for small and medium businesses. Every article is reviewed by a person before publication.",
-    isPerson: false,
-  },
+  editorial: shahid,
+  shahid,
 };

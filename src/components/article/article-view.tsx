@@ -77,8 +77,8 @@ export function ArticleView({ a, preview = false }: { a: Article; preview?: bool
           <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-sky">{a.category}</p>
           <h1 className="mt-3 max-w-3xl text-balance text-4xl font-extrabold leading-tight md:text-5xl">{a.title}</h1>
           <p className="mt-4 text-sm text-muted">
-            By <span className="text-ink">{author.name}</span>
-            {a.review?.humanApproved && a.review.reviewer ? <> · Reviewed by {a.review.reviewer.startsWith("Shahid Iqbal") ? <Link href="/about#founder" className="text-ink underline decoration-sky/40 underline-offset-2 hover:text-sky">Shahid Iqbal</Link> : <span className="text-ink">{a.review.reviewer}</span>}</> : null}
+            By {author.isPerson ? <Link href="/about#founder" className="text-ink underline decoration-sky/40 underline-offset-2 hover:text-sky">{author.name}</Link> : <span className="text-ink">{author.name}</span>}
+            {a.review?.humanApproved && a.review.reviewer && !(author.isPerson && a.review.reviewer.startsWith(author.name)) ? <> · Reviewed by {a.review.reviewer.startsWith("Shahid Iqbal") ? <Link href="/about#founder" className="text-ink underline decoration-sky/40 underline-offset-2 hover:text-sky">Shahid Iqbal</Link> : <span className="text-ink">{a.review.reviewer}</span>}</> : null}
             {" · "}<time dateTime={a.date}>{fmt(a.date)}</time>
             {a.updated && a.updated !== a.date ? <> · Updated <time dateTime={a.updated}>{fmt(a.updated)}</time></> : null}
             {" · "}{a.readMins} min read
