@@ -3,7 +3,7 @@ import { Hero } from "@/components/home/hero";
 import { LiveDemo } from "@/components/home/live-demo";
 import { AutomateRibbons, FactsBand } from "@/components/home/attract";
 import {
-  FaqNewsletter, IndustriesExplorerSection, InsightsRows, PlatformsStrip, ProcessRow, ServicesRow, SuccessStories, TrustCards,
+  ClientReviews, FaqNewsletter, IndustriesExplorerSection, InsightsRows, PlatformsStrip, ProcessRow, ServicesRow, SuccessStories, TrustCards,
 } from "@/components/home/design-sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqSchema, pageMetadata } from "@/lib/seo";
@@ -32,6 +32,7 @@ export default function HomePage() {
       <IndustriesExplorerSection />
       <AutomateRibbons />
       <ProcessRow />
+      <ClientReviews />
       <SuccessStories />
       <TrustCards />
       <InsightsRows />

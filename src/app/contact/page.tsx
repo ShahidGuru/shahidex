@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us — Get a Reply Within an Hour",
-  description: `Tell us what you'd like to automate — AI chatbots, CRM, workflows, websites, SEO or Shopify. ${site.name} replies within an hour by email or WhatsApp.`,
+  description: `Tell us what you'd like to automate — AI chatbots, CRM, workflows, websites, SEO or Shopify. ${site.name} replies within one working day by email or WhatsApp.`,
   path: "/contact",
 });
 
@@ -16,7 +16,7 @@ export default function ContactPage() {
   const wa = site.contact.whatsapp ? `https://wa.me/${site.contact.whatsapp}` : "";
   return (
     <>
-      <PageHero crumbs={[{ name: "Contact", path: "/contact" }]} eyebrow="Contact" title={<>Let&apos;s talk about <span className="text-gradient">your business</span></>} text="Tell us what's slowing you down. We'll reply within an hour with honest next steps — even if that means we're not the right fit." />
+      <PageHero crumbs={[{ name: "Contact", path: "/contact" }]} eyebrow="Contact" title={<>Let&apos;s talk about <span className="text-gradient">your business</span></>} text="Tell us what's slowing you down. We'll reply within one working day with honest next steps — even if that means we're not the right fit." />
       <section className="container-x grid gap-8 pb-10 lg:grid-cols-[1.6fr_1fr]">
         <Reveal>
           <SpotlightCard tilt={false} className="p-6 md:p-9"><ContactForm /></SpotlightCard>

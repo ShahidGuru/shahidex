@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Clock, HeartHandshake, Play, TrendingUp } from "lucide-react";
+import { Play, Star } from "lucide-react";
+import { platforms, proofStats } from "@/content/proof";
 import { ButtonLink } from "@/components/ui/button";
 import { HeroArt } from "./hero-art";
 
@@ -27,11 +28,7 @@ function Words({ text, className, delay = 0 }: { text: string; className?: strin
   );
 }
 
-const perks = [
-  { Icon: Clock, title: "Save time", text: "& reduce admin" },
-  { Icon: TrendingUp, title: "Capture more", text: "qualified leads" },
-  { Icon: HeartHandshake, title: "Delight your", text: "customers" },
-];
+
 
 export function Hero() {
   return (
@@ -59,12 +56,12 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-cyan" />
             </span>
-            AI Automation &amp; CRM Solutions
+            AI &amp; CRM automation for service businesses
           </motion.p>
 
-          <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.08] sm:text-[3.4rem] lg:text-[clamp(2.4rem,3.05vw,3.5rem)]">
-            <Words text="Automate Your Business." className="block text-ink lg:whitespace-nowrap" delay={0.1} />
-            <Words text="Unlock Your Growth." className="text-gradient block lg:whitespace-nowrap" delay={0.45} />
+          <h1 className="mt-6 text-[2.1rem] font-extrabold leading-[1.1] sm:text-[2.9rem] lg:text-[clamp(2.1rem,2.7vw,3.1rem)]">
+            <Words text="Every lead answered, logged and followed up," className="block text-ink" delay={0.1} />
+            <Words text="inside the software you already use." className="text-gradient block" delay={0.55} />
           </h1>
 
           <motion.p
@@ -73,7 +70,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.85, ease }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-muted"
           >
-            We design intelligent AI systems that help businesses capture leads, automate operations and deliver better customer experiences.
+            AI and CRM automation for real estate teams, law firms, insurance agencies and auto shops. Projects from $200.
           </motion.p>
 
           <motion.div
@@ -91,7 +88,7 @@ export function Hero() {
                 <span className="absolute inset-0 animate-ping rounded-full border border-sky/40" />
                 <Play className="size-4 fill-sky text-sky transition-transform group-hover:scale-110" />
               </span>
-              Watch Demo
+              See how it works
             </a>
             <Link href="/solutions" className="text-sm font-semibold text-sky underline-offset-4 hover:underline sm:hidden">
               Explore our solutions →
@@ -102,15 +99,23 @@ export function Hero() {
             initial="hidden"
             animate="show"
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.2 } } }}
-            className="mt-12 grid max-w-lg grid-cols-1 gap-4 min-[480px]:grid-cols-3"
+            aria-label="Client ratings on freelance platforms"
+            className="mt-10 grid max-w-xl grid-cols-1 gap-3 min-[480px]:grid-cols-3"
           >
-            {perks.map(({ Icon, title, text }) => (
-              <motion.li key={title} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }} className="flex items-start gap-2.5">
-                <Icon className="mt-0.5 size-6 shrink-0 text-sky" strokeWidth={1.6} />
-                <span className="text-xs leading-snug text-muted sm:text-sm">
-                  <span className="block font-semibold text-ink">{title}</span>
-                  {text}
-                </span>
+            {proofStats.map((p) => (
+              <motion.li key={p.platform} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
+                <a
+                  href={platforms[p.platform].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-full items-start gap-2.5 rounded-xl border border-line bg-navy-800/40 px-3 py-2.5 transition hover:border-sky/50"
+                >
+                  <Star className="mt-0.5 size-4 shrink-0 fill-sky text-sky" aria-hidden />
+                  <span className="text-xs leading-snug text-muted">
+                    <span className="block text-sm font-semibold text-ink">{p.value} <span className="font-normal text-muted">{p.label}</span></span>
+                    on {platforms[p.platform].name} ↗
+                  </span>
+                </a>
               </motion.li>
             ))}
           </motion.ul>

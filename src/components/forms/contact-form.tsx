@@ -215,7 +215,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
           </span>
         </div>
         <h2 className="mt-6 text-2xl font-bold">Thank you, {v.full_name.split(" ")[0]} — we&apos;ve got it!</h2>
-        <p className="mt-2 max-w-md text-muted">We&apos;ll review your enquiry and reply {how} within an hour.</p>
+        <p className="mt-2 max-w-md text-muted">We&apos;ll review your enquiry and reply {how} within one working day (Monday to Friday).</p>
         <Link href="/book-a-call" className="mt-6 text-sm font-semibold text-sky hover:underline">Prefer to pick a time now? Book a discovery call →</Link>
       </motion.div>
     );
@@ -412,7 +412,7 @@ export function ContactForm({ source = "contact_form", defaultService = "" }: { 
             <ArrowLeft className="size-4" /> Back
           </button>
         ) : (
-          <span className="text-xs text-muted">Takes about a minute · we reply within an hour</span>
+          <span className="text-xs text-muted">Takes about a minute · we reply within one working day</span>
         )}
         <Button type="submit" size="lg" disabled={status === "sending"} arrow={status !== "sending"}>
           {status === "sending" || verify.sending ? <><LoaderCircle className="size-4 animate-spin" /> {verify.sending ? "Sending code…" : "Sending…"}</> : step < 2 ? "Continue" : verify.awaitingCode ? "Verify & send enquiry" : "Send enquiry"}

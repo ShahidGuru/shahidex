@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { industries } from "@/content/industries";
 import { caseStudies, homeFaqs, process } from "@/content/site-content";
+import { platforms as reviewPlatforms, reviews } from "@/content/proof";
 import { publishedArticles } from "@/content/articles";
 import { Icon } from "@/components/ui/icon";
 import { Photo, hasImage } from "@/components/ui/photo";
@@ -247,6 +248,40 @@ export function SuccessStories() {
   );
 }
 
+/* ───────── Client reviews (real, copied word for word) ───────── */
+export function ClientReviews() {
+  return (
+    <section className="container-x py-24" aria-labelledby="client-reviews">
+      <SectionHeading eyebrow="Client reviews" title="What Clients Say" text="Real reviews from past projects, copied word for word from the platforms where the work was done." />
+      <Stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {reviews.map((r) => (
+          <StaggerItem key={r.name + r.date}>
+            <SpotlightCard className="group relative flex h-full flex-col p-6">
+              <Quote aria-hidden className="absolute right-5 top-5 size-8 text-electric/25" />
+              <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-electric/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-sky">
+                <BadgeCheck className="size-3.5" aria-hidden /> {r.service}
+              </p>
+              <blockquote className="mt-4 flex flex-1 flex-col">
+                <p className="flex-1 text-sm leading-relaxed text-ink/90">&ldquo;{r.quote}&rdquo;</p>
+                <footer className="mt-5 border-t border-line pt-4">
+                  <p className="text-sm font-semibold text-ink">{r.name}{r.location ? <span className="font-normal text-muted"> · {r.location}</span> : null}</p>
+                  <p className="mt-0.5 text-xs text-muted">{r.project}</p>
+                  <a href={reviewPlatforms[r.platform].url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs text-sky hover:underline">
+                    {reviewPlatforms[r.platform].name} review · {r.date} ↗
+                  </a>
+                </footer>
+              </blockquote>
+            </SpotlightCard>
+          </StaggerItem>
+        ))}
+      </Stagger>
+      <Reveal className="mt-8 flex items-center justify-center gap-2 text-center text-xs text-muted">
+        <BadgeCheck className="size-4 shrink-0 text-sky" /> Shared with each client&apos;s permission. Guru reviews are visible to signed-in Guru members.
+      </Reveal>
+    </section>
+  );
+}
+
 /* ───────── Trust cards (testimonial layout, honest content) ───────── */
 const promises = [
   { Icon: FileText, quote: "Every proposal separates our fee from software, AI usage and hosting costs — so you always know exactly what you're paying for.", name: "Transparent pricing", role: "Our commitment" },
@@ -282,8 +317,7 @@ export function TrustCards() {
           ))}
         </Stagger>
         <Reveal className="mt-8 flex items-center justify-center gap-2 text-xs text-muted">
-          <BadgeCheck className="size-4 text-sky" /> Verified client feedback will appear here once clients have approved it.
-          <ShieldCheck className="ml-3 size-4 text-sky" /> Security first, always.
+          <ShieldCheck className="size-4 text-sky" /> Security first, always.
         </Reveal>
       </div>
     </section>

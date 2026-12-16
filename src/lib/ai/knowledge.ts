@@ -18,7 +18,7 @@ export function buildKnowledge() {
       .join("\n") +
     `\nMonthly maintenance from $${pricing.maintenance.price}/month.\n${pricing.disclaimer}\nHOW TO ORDER: on any service page or /pricing, click "Order <package>", enter name, email and WhatsApp, and submit. Shahidex confirms the scope and sends an invoice via Contra. No payment is taken on the website.`;
   const faq = homeFaqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n");
-  return `COMPANY: ${site.name} — ${site.category}. Serves clients worldwide; priority markets: US, UK, Canada, Australia, Germany, France. Contact: ${site.contact.email}; WhatsApp +92 302 1855995 (https://wa.me/${site.contact.whatsapp}). Typical response time: within an hour.
+  return `COMPANY: ${site.name} — ${site.category}. Serves clients worldwide; priority markets: US, UK, Canada, Australia, Germany, France. Contact: ${site.contact.email}; WhatsApp +92 302 1855995 (https://wa.me/${site.contact.whatsapp}). Typical response time: within one working day (Monday to Friday).
 SERVICES:\n${svc}\nSOLUTIONS:\n${sol}\nINDUSTRIES:\n${ind}\nPRICING (USD, illustrative):\n${price}\nFAQ:\n${faq}`;
 }
 

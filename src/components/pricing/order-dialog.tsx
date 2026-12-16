@@ -162,7 +162,7 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
               <h2 id="order-title" className="mt-5 text-2xl font-bold">Order received!</h2>
               <p className="mt-1 text-sm text-muted">Reference <span className="font-semibold text-ink">{ref}</span></p>
               <p className="mx-auto mt-4 max-w-sm text-sm text-muted">
-                We&apos;ll confirm the scope and send your invoice via Contra to <span className="text-ink">{v.email}</span> within an hour.
+                We&apos;ll confirm the scope and send your invoice via Contra to <span className="text-ink">{v.email}</span> within one working day.
               </p>
               <a href={waUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-[#062c16] hover:brightness-110">
                 <MessageCircle className="size-4" /> {sendWa ? "Open WhatsApp again" : "Send details on WhatsApp"}
@@ -236,7 +236,7 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
               <Button type="submit" size="lg" disabled={status === "sending" || verify.sending} arrow={status !== "sending" && !verify.sending} className="mt-6 w-full">
                 {status === "sending" || verify.sending ? <><LoaderCircle className="size-4 animate-spin" /> {verify.sending ? "Sending code…" : "Sending…"}</> : verify.awaitingCode ? "Verify & submit order" : "Submit order"}
               </Button>
-              <p className="mt-3 text-center text-xs text-muted">One click: we receive your order by email{sendWa ? " and WhatsApp" : ""}. Reply within an hour.</p>
+              <p className="mt-3 text-center text-xs text-muted">One click: we receive your order by email{sendWa ? " and WhatsApp" : ""}. Reply within one working day.</p>
             </form>
           )}
         </motion.div>

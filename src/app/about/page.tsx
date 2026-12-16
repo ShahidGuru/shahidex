@@ -26,7 +26,7 @@ export default function AboutPage() {
     ["Where we work", "Remote-first, serving clients worldwide with a focus on the United States, United Kingdom, Canada, Australia, Germany and France. We don't have local offices in those countries."],
     ["Technologies", "n8n, Make, Zapier, Microsoft Power Automate, OpenAI API, HubSpot, GoHighLevel, Zoho CRM, Salesforce, Pipedrive, Google Workspace, Microsoft 365, WhatsApp, calendars and booking tools, APIs and webhooks. We don't claim official partnerships with these vendors."],
     ["How projects work", "Discovery call → process map and fixed-price proposal → build and test → launch with documentation → support and tuning. Fixed packages are listed on the pricing page."],
-    ["How to contact us", <>Email <a className="text-sky hover:underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, WhatsApp, or the <Link className="text-sky hover:underline" href="/contact">contact form</Link>. We reply within an hour.</>],
+    ["How to contact us", <>Email <a className="text-sky hover:underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, WhatsApp, or the <Link className="text-sky hover:underline" href="/contact">contact form</Link>. We reply within one working day.</>],
   ];
   const cards = [
     { Icon: Target, title: "Mission", text: "Help growing businesses capture more leads, remove repetitive work and serve customers better — with systems they understand and control." },

@@ -24,7 +24,7 @@ export default function PricingPage() {
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title={<>Clear starting points. <span className="text-gradient">No surprises.</span></>}
-        text="Pick a service, choose a package and order in one click. We confirm the scope and send your invoice via Contra — usually within an hour."
+        text="Pick a service, choose a package and order in one click. We confirm the scope and send your invoice via Contra — usually within one working day."
       />
       <Section>
         <PricingExplorer services={services.map((s) => ({ slug: s.slug, title: s.title, icon: s.icon, pillar: s.pillar }))} />

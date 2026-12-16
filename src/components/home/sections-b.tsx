@@ -131,7 +131,7 @@ export function Commitments() {
         ))}
       </Stagger>
       <Reveal className="mt-8 flex items-center justify-center gap-2 text-xs text-muted">
-        <BadgeCheck className="size-4 text-sky" /> Verified client feedback will appear here once clients have approved it.
+        <BadgeCheck className="size-4 text-sky" /> Rated 4.8 from 17 client reviews on PeoplePerHour.
       </Reveal>
     </section>
   );
