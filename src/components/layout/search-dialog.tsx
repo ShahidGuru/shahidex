@@ -89,7 +89,7 @@ export function SearchDialog() {
         onClick={() => setOpen(true)}
         aria-label="Search the site"
         title="Search (Ctrl/⌘ K)"
-        className="grid size-11 place-items-center rounded-full border border-line bg-navy-800/60 text-muted transition hover:border-sky/60 hover:text-ink"
+        className="grid size-10 place-items-center rounded-full border border-line bg-navy-800/60 sm:size-11 text-muted transition hover:border-sky/60 hover:text-ink"
       >
         <Search className="size-4.5" />
       </button>

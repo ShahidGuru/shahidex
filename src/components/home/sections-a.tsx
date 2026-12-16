@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { services as allServices } from "@/content/services";
 import { ArrowRight } from "lucide-react";
 import { integrations, problems } from "@/content/site-content";
 import { IconTile } from "@/components/ui/icon";
@@ -101,7 +102,7 @@ export function ServicesGrid() {
           ))}
         </Stagger>
         <Reveal className="mt-10 text-center">
-          <Link href="/services" className="text-sm font-semibold text-sky hover:text-ink">View all eight services →</Link>
+          <Link href="/services" className="text-sm font-semibold text-sky hover:text-ink">View all {allServices.length} services →</Link>
         </Reveal>
       </div>
     </section>

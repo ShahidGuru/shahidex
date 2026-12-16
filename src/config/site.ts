@@ -47,9 +47,9 @@ export const site = {
     role: "Founder",
     profiles: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/shahid-iqbal-freelancer" },
-      { label: "Contra", href: "https://contra.com/shahid_expert" },
+      // Contra profile removed 2026-12-16: contra.com/shahid_expert returns 404. Re-add when it is public again.
       { label: "Upwork", href: "https://www.upwork.com/freelancers/~01c5819082961915a8" },
-      { label: "PeoplePerHour", href: "https://www.peopleperhour.com/freelancer/writing-translation/shahid-iqbal-ai-automation-business-systems-zzqaanjj" },
+      { label: "PeoplePerHour", href: "https://www.peopleperhour.com/freelancer/writing-translation/shahid-iqbal-ai-automation-expert-make-com-zzqaanjj" },
       { label: "Guru", href: "https://www.guru.com/freelancers/shahid-solutions" },
     ],
   },

@@ -106,7 +106,7 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded focus:bg-electric focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:px-8">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 md:px-8">
         <div className="shrink-0">
           <Logo />
         </div>
@@ -168,9 +168,20 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <SearchDialog />
-          <AccountButton />
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <span className="max-[359px]:hidden">
+            <SearchDialog />
+          </span>
+          {/* On phones, Sign in lives in the menu drawer; the header shows Book a call instead. */}
+          <span className="hidden sm:block">
+            <AccountButton />
+          </span>
+          <Link
+            href="/book-a-call"
+            className="whitespace-nowrap rounded-full bg-electric px-3 py-2 text-[12.5px] font-semibold text-white shadow-[0_0_20px_-6px_rgba(40,123,255,0.9)] transition hover:bg-electric/90 sm:hidden"
+          >
+            Book a call
+          </Link>
           <span className="hidden sm:block">
             <ButtonLink href="/book-a-call" arrow className="whitespace-nowrap">
               <span className="2xl:hidden">Book a Call</span>
@@ -178,7 +189,7 @@ export function Header() {
             </ButtonLink>
           </span>
           <button
-            className="grid size-11 place-items-center rounded-full border border-line text-ink xl:hidden"
+            className="grid size-10 place-items-center rounded-full border border-line text-ink sm:size-11 xl:hidden"
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             onClick={() => setMobile((m) => !m)}
