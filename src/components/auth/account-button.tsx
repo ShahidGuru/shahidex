@@ -43,10 +43,11 @@ export function AccountButton({ variant = "header" }: { variant?: "header" | "dr
     <Link
       href={href}
       aria-label={unread ? `${label}, ${unread} unread` : label}
-      className="relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-sky/50 bg-electric/10 px-3 text-sm font-semibold text-ink transition hover:bg-electric hover:text-white sm:h-11 sm:px-4"
+      title={label}
+      className="relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-sky/50 bg-electric/10 px-3 text-sm font-semibold text-ink transition hover:bg-electric hover:text-white sm:h-11 sm:px-4 xl:px-3"
     >
       {signedIn ? <MessageSquare className="size-4" /> : <UserRound className="size-4" />}
-      <span>{label}</span>
+      <span className="xl:sr-only">{label}</span>
       {unread > 0 && <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-electric px-1 text-[10px] font-bold text-white">{unread}</span>}
     </Link>
   );

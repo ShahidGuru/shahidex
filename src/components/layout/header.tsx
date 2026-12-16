@@ -112,14 +112,14 @@ export function Header() {
           <Logo />
         </div>
 
-        <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex 2xl:gap-2" onMouseLeave={() => setOpen(null)}>
-          {nav.map((n) => (
+        <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-2" onMouseLeave={() => setOpen(null)}>
+          {nav.filter((n) => n.href !== "/").map((n) => (
             <div key={n.label} onMouseEnter={() => setOpen(n.groups ? n.label : null)}>
               <Link
                 href={n.href}
                 aria-expanded={n.groups ? open === n.label : undefined}
                 onFocus={() => setOpen(n.groups ? n.label : null)}
-                className={`relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium 2xl:px-3.5 2xl:text-sm transition-colors ${isActive(n.href) ? "text-white" : "text-muted hover:text-ink"}`}
+                className={`relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium 2xl:px-3.5 2xl:text-sm transition-colors ${isActive(n.href) ? "text-white" : "text-muted hover:text-ink"}`}
               >
                 {isActive(n.href) && (
                   <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-electric/90 shadow-[0_0_20px_-4px_rgba(40,123,255,0.9)]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
@@ -185,8 +185,7 @@ export function Header() {
           </Link>
           <span className="hidden sm:block">
             <ButtonLink href="/book-a-call" arrow className="whitespace-nowrap">
-              <span className="2xl:hidden">Book a Call</span>
-              <span className="hidden 2xl:inline">Book a Discovery Call</span>
+              Book a Call
             </ButtonLink>
           </span>
           <button
