@@ -26,7 +26,8 @@ const nextConfig: NextConfig = {
       { source: "/industries/beauty-salons", destination: "/industries/med-spas", statusCode: 301 },
       { source: "/industries/spas-wellness", destination: "/industries/med-spas", statusCode: 301 },
       { source: "/industries/consulting-professional-services", destination: "/industries", statusCode: 301 },
-      { source: "/case-studies/:slug", destination: "/case-studies", permanent: false },
+      { source: "/case-studies/:slug(demo-.*)", destination: "/case-studies", permanent: false },
+      { source: "/portfolio", destination: "/case-studies", statusCode: 301 },
       // SEO URL architecture (Dec 2026) — see seo/strategy/seo-strategy.md
       { source: "/services/ai-business-automation", destination: "/services/ai-automation", statusCode: 301 },
       { source: "/services/ai-integration-services", destination: "/services/api-integration", statusCode: 301 },

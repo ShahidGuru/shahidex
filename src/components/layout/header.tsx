@@ -39,7 +39,7 @@ const nav: NavEntry[] = [
   },
   { label: "Industries", href: "/industries", cols: "grid-cols-2", width: "w-[560px]", groups: [{ items: industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })) }] },
   { label: "Solutions", href: "/solutions", cols: "grid-cols-2", width: "w-[680px]", groups: [{ items: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name, icon: s.icon, text: s.short })) }] },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Pricing", href: "/pricing" },
   {
     label: "About",

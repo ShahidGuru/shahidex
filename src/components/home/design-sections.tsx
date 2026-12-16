@@ -15,6 +15,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import type { IconKey } from "@/content/types";
 import { IndustryExplorer } from "./industry-explorer";
+import { ClientCaseGrid } from "@/components/inner/client-case-grid";
 
 export const img = {
   industry: (slug: string) => `/images/industries/${slug}.jpg`,
@@ -217,33 +218,10 @@ export function SuccessStories() {
   return (
     <section className="container-x py-24">
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading align="left" eyebrow="See what we build" title="Real Systems. Built to Perform." text="Demonstration builds that show how our systems work. Verified client results will be published with permission." />
+        <SectionHeading align="left" eyebrow="Case studies" title="Real Client Work" text="Projects delivered for clients and published with their permission." />
         <Reveal><PillLink href="/case-studies">View All Case Studies</PillLink></Reveal>
       </div>
-      <Stagger className="mt-12 grid gap-5 lg:grid-cols-3">
-        {caseStudies.map((c) => (
-          <StaggerItem key={c.slug}>
-            <Link href="/case-studies" className="group block h-full">
-              <SpotlightCard tilt={false} className="flex h-full overflow-hidden">
-                <div className="relative w-[42%] shrink-0 overflow-hidden">
-                  <div className="absolute inset-0 transition-transform duration-[1.2s] group-hover:scale-110">
-                    <Photo src={img.caseStudy(c.slug)} alt={c.title} icon={c.icon} sizes="(min-width: 1024px) 14vw, 40vw" />
-                  </div>
-                  <span className="absolute left-2 top-2 rounded-full bg-navy-950/80 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40 backdrop-blur">Demo</span>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-sky">{c.industry}</p>
-                  <h3 className="mt-1 font-semibold text-ink">{c.title}</h3>
-                  <p className="mt-2 flex-1 text-xs leading-relaxed text-muted">{c.summary}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-sky">
-                    Read Case Study <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </SpotlightCard>
-            </Link>
-          </StaggerItem>
-        ))}
-      </Stagger>
+      <div className="mt-12"><ClientCaseGrid /></div>
     </section>
   );
 }
