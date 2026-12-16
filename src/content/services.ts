@@ -562,6 +562,7 @@ export const services: Service[] = [
     integrations: ["Follow Up Boss", "Zapier", "Make", "Follow Up Boss API", "Zillow", "Facebook Lead Ads", "Jotform", "Google Sheets", "Calendly"],
     industries: ["real-estate"],
     solutions: ["automated-lead-follow-up", "lead-qualification", "crm-data-synchronisation"],
+    freeTemplate: { href: "/resources/real-estate-lead-tracker", title: "Free real estate lead tracker", text: "Not on Follow Up Boss yet? Track leads, follow-ups and commission in Google Sheets or Excel." },
     fit: {
       suitableFor: ["Real estate teams and brokerages already paying for Follow Up Boss", "Teams with leads from several sources and more than one agent", "Agents who want follow-up to start without manual steps"],
       requirements: ["Owner or admin access to your Follow Up Boss account", "A list of your lead sources and who should receive each one", "A Zapier or Make account if we connect outside tools", "One person to approve the test setup"],

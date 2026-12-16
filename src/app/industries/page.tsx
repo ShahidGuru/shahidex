@@ -1,3 +1,4 @@
+import { LinkCards, Section } from "@/components/inner/page-parts";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/inner/page-parts";
 import { FinalCta } from "@/components/home/sections-b";
@@ -21,6 +22,9 @@ export default function IndustriesPage() {
         text="Dental practices, law firms, real estate, home services, med spas, auto repair and insurance — the industries where published research shows unanswered calls and slow follow-up cost the most."
       />
       <IndustriesExplorerSection />
+      <Section eyebrow="Also" title="Education">
+        <LinkCards items={[{ href: "/industries/education", title: "Tutors, schools and course creators", text: "Booking, admissions, e-signed consent forms, course setup and accessible PDFs.", icon: "school" }]} />
+      </Section>
       <FinalCta />
     </>
   );

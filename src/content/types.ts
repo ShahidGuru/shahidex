@@ -3,7 +3,7 @@ export type IconKey =
   | "home" | "wrench" | "thermo" | "roof" | "bolt" | "scissors" | "spa" | "briefcase"
   | "phone" | "calendar" | "filter" | "repeat" | "headset" | "clipboard"
   | "tooth" | "law" | "building" | "sparkle" | "car" | "shield"
-  | "code" | "search" | "cart";
+  | "code" | "search" | "cart" | "school";
 
 export type FAQ = { q: string; a: string };
 
@@ -31,6 +31,8 @@ export type Service = {
   pillar: "automation" | "chatbots" | "crm" | "web";
   /** "Is it right for you?" — who it suits, what we need to start, honest limits. */
   fit?: { suitableFor: string[]; requirements: string[]; limitations: string[] };
+  /** Optional free template that matches this service. */
+  freeTemplate?: { href: string; title: string; text: string };
 };
 
 export type Insight = { stat: string; source: string; url: string };

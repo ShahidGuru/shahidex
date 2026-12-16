@@ -37,7 +37,7 @@ const nav: NavEntry[] = [
     ],
     extra: { href: "/integrations", label: "Platforms & Integrations", icon: "plug", text: "n8n, Zapier, Make, OpenAI, HubSpot, GoHighLevel and more" },
   },
-  { label: "Industries", href: "/industries", cols: "grid-cols-2", width: "w-[560px]", groups: [{ items: industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })) }] },
+  { label: "Industries", href: "/industries", cols: "grid-cols-2", width: "w-[560px]", groups: [{ items: [...industries.map((s) => ({ href: `/industries/${s.slug}`, label: s.name, icon: s.icon })), { href: "/industries/education", label: "Education", icon: "school" as IconKey }] }] },
   { label: "Solutions", href: "/solutions", cols: "grid-cols-2", width: "w-[680px]", groups: [{ items: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name, icon: s.icon, text: s.short })) }] },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Templates", href: "/resources/n8n-templates" },

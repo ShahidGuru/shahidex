@@ -41,6 +41,7 @@ export function GET() {
     `- [About](${u("/about")}): the company and founder`,
     `- [Resources](${u("/resources")}): Knowledge Centre, workflow examples and ROI calculator`,
     `- [Free n8n templates](${u("/resources/n8n-templates")}): downloadable n8n workflows for instant AI lead reply, Twilio missed-call text-back and AI Gmail triage`,
+    `- [Free real estate lead tracker](${u("/resources/real-estate-lead-tracker")}): Google Sheets and Excel tracker for leads, follow-ups, deals and commission`,
     `- [Contact](${u("/contact")}) · [Book a call](${u("/book-a-call")})`,
     "",
     "## Services",
@@ -51,6 +52,7 @@ export function GET() {
     "",
     "## Industries",
     ...industries.map((s) => `- [${s.name}](${u(`/industries/${s.slug}`)}): ${s.short}`),
+    `- [Education](${u("/industries/education")}): booking, admissions, e-signed consent forms, course setup and accessible PDFs for tutors, schools and course creators`,
     "",
     ...[...byCategory].flatMap(([cat, list]) => [`## Guides: ${cat}`, ...list.map((a) => `- [${a.title}](${u(`/blog/${a.slug}`)}): ${a.excerpt}`), ""]),
   ];

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getService, services } from "@/content/services";
@@ -47,6 +48,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </PageHero>
 
       {s.answer && <AnswerBlock q={s.answer.q} a={s.answer.a} />}
+
+      {s.freeTemplate && (
+        <section className="container-x pt-6">
+          <Link href={s.freeTemplate.href} className="flex flex-col gap-2 rounded-2xl border border-emerald-300/30 bg-emerald-300/[0.06] p-5 transition hover:border-emerald-300/60 sm:flex-row sm:items-center sm:justify-between">
+            <span>
+              <span className="block font-semibold text-ink">{s.freeTemplate.title}</span>
+              <span className="mt-0.5 block text-sm text-muted">{s.freeTemplate.text}</span>
+            </span>
+            <span className="shrink-0 text-sm font-semibold text-emerald-200">Get it free →</span>
+          </Link>
+        </section>
+      )}
 
       <Section>
         <div className="grid gap-6 lg:grid-cols-2">

@@ -2,7 +2,7 @@ import {
   CodeXml, SearchCheck, ShoppingBag,
   Bot, MessagesSquare, BrainCircuit, ChartNoAxesCombined, Layers, Workflow, Plug, House, Wrench,
   Thermometer, Warehouse, Zap, Scissors, Flower2, Briefcase, PhoneCall, CalendarCheck, Funnel,
-  Repeat, Headset, ClipboardCheck, Smile, Scale, Building2, Sparkles, CarFront, ShieldCheck, type LucideProps,
+  Repeat, Headset, ClipboardCheck, Smile, Scale, Building2, Sparkles, CarFront, ShieldCheck, GraduationCap, type LucideProps,
 } from "lucide-react";
 import type { IconKey } from "@/content/types";
 
@@ -35,6 +35,7 @@ const map = {
   sparkle: Sparkles,
   car: CarFront,
   shield: ShieldCheck,
+  school: GraduationCap,
   code: CodeXml,
   search: SearchCheck,
   cart: ShoppingBag,

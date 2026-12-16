@@ -81,6 +81,9 @@ export default function N8nTemplatesPage() {
         <a href={`${BASE}/shahidex-n8n-templates.zip`} download className="mt-8 inline-flex items-center gap-2 rounded-full bg-electric px-6 py-3 font-semibold text-white transition hover:bg-electric/90">
           <Download className="size-4" /> Download all three (.zip)
         </a>
+        <p className="mt-4 text-sm text-muted">
+          Also free: the <Link href="/resources/real-estate-lead-tracker" className="font-semibold text-sky hover:underline">real estate lead tracker</Link> for Google Sheets and Excel.
+        </p>
       </PageHero>
       <AnswerBlock
         q="What are the best n8n templates for a small service business?"

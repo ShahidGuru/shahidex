@@ -15,7 +15,7 @@ import { LOCALIZED_SERVICES } from "@/content/i18n/types";
  */
 const known: Record<string, Set<string>> = {
   services: new Set(services.map((s) => s.slug)),
-  industries: new Set(industries.map((s) => s.slug)),
+  industries: new Set([...industries.map((s) => s.slug), "education"]),
   solutions: new Set(solutions.map((s) => s.slug)),
   integrations: new Set(integrations.map((s) => s.slug)),
   blog: new Set(publishedArticles().map((s) => s.slug)),
