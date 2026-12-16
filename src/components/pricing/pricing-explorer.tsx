@@ -11,6 +11,8 @@ const groups = [
   { id: "automation", title: "AI Automation" },
   { id: "chatbots", title: "AI Chatbots & Agents" },
   { id: "crm", title: "CRM & Sales" },
+  { id: "software", title: "Software setup" },
+  { id: "education", title: "Education" },
   { id: "web", title: "Other services" },
 ];
 
@@ -33,7 +35,7 @@ export function PricingExplorer({ services }: { services: Svc[] }) {
   const current = services.find((s) => s.slug === active);
   return (
     <div>
-      <div className="grid gap-4 rounded-3xl border border-line bg-navy-800/40 p-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 rounded-3xl border border-line bg-navy-800/40 p-4 md:grid-cols-2 xl:grid-cols-3">
         {groups.map((g) => (
           <div key={g.id}>
             <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky/80">{g.title}</p>

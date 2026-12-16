@@ -69,6 +69,107 @@ export const servicePricing: Record<string, ServicePackage[]> = {
     { name: "Form to Signed Document", price: 249, billing: "one-off", delivery: "3–5 days", bestFor: "One complete document flow", popular: true, features: ["One form", "One document", "Signature", "Storage", "Email alerts"] },
     { name: "Full Client Intake System", price: 599, billing: "one-off", delivery: "1–2 weeks", bestFor: "A complete intake process", features: ["Up to three forms", "Two documents", "CRM link", "Reminders", "Handover video"] },
   ],
+  "jotform-setup": [
+    { name: "Single Form", price: 49, billing: "one-off", delivery: "1\u20133 days", bestFor: "One form or one fillable PDF", features: ["One form built or rebuilt", "Logic and validation", "One round of changes"] },
+    { name: "Connected Form", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A form that does the follow-up", popular: true, features: ["Up to 2 forms", "Responses to your CRM or sheet", "Confirmation and alert emails", "Handover notes"] },
+    { name: "Form System", price: 349, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Several forms and documents", features: ["Up to 5 forms", "PDF or document output", "CRM and storage connections", "Reminders", "Handover video"] },
+  ],
+  "typeform-setup": [
+    { name: "Single Form", price: 49, billing: "one-off", delivery: "1\u20133 days", bestFor: "One form or one fillable PDF", features: ["One form built or rebuilt", "Logic and validation", "One round of changes"] },
+    { name: "Connected Form", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A form that does the follow-up", popular: true, features: ["Up to 2 forms", "Responses to your CRM or sheet", "Confirmation and alert emails", "Handover notes"] },
+    { name: "Form System", price: 349, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Several forms and documents", features: ["Up to 5 forms", "PDF or document output", "CRM and storage connections", "Reminders", "Handover video"] },
+  ],
+  "google-forms-automation": [
+    { name: "Single Form", price: 49, billing: "one-off", delivery: "1\u20133 days", bestFor: "One form or one fillable PDF", features: ["One form built or rebuilt", "Logic and validation", "One round of changes"] },
+    { name: "Connected Form", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A form that does the follow-up", popular: true, features: ["Up to 2 forms", "Responses to your CRM or sheet", "Confirmation and alert emails", "Handover notes"] },
+    { name: "Form System", price: 349, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Several forms and documents", features: ["Up to 5 forms", "PDF or document output", "CRM and storage connections", "Reminders", "Handover video"] },
+  ],
+  "fillable-pdf-forms": [
+    { name: "Single Form", price: 49, billing: "one-off", delivery: "1\u20133 days", bestFor: "One form or one fillable PDF", features: ["One form built or rebuilt", "Logic and validation", "One round of changes"] },
+    { name: "Connected Form", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A form that does the follow-up", popular: true, features: ["Up to 2 forms", "Responses to your CRM or sheet", "Confirmation and alert emails", "Handover notes"] },
+    { name: "Form System", price: 349, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Several forms and documents", features: ["Up to 5 forms", "PDF or document output", "CRM and storage connections", "Reminders", "Handover video"] },
+  ],
+  "docusign-setup": [
+    { name: "Template Setup", price: 99, billing: "one-off", delivery: "2\u20134 days", bestFor: "Your first templates", features: ["Up to 2 templates", "Fields, roles and signing order", "Reminders and branding"] },
+    { name: "Automated Signing", price: 249, billing: "one-off", delivery: "1 week", bestFor: "Documents sent automatically", popular: true, features: ["Up to 4 templates", "Filled from your CRM or form", "Signed copies filed automatically", "Handover notes"] },
+    { name: "Full Document Workflow", price: 499, billing: "one-off", delivery: "2 weeks", bestFor: "Every client document", features: ["Up to 10 templates", "CRM and form connections", "Approvals and reminders", "Team training", "30 days of support"] },
+  ],
+  "pandadoc-setup": [
+    { name: "Template Setup", price: 99, billing: "one-off", delivery: "2\u20134 days", bestFor: "Your first templates", features: ["Up to 2 templates", "Fields, roles and signing order", "Reminders and branding"] },
+    { name: "Automated Signing", price: 249, billing: "one-off", delivery: "1 week", bestFor: "Documents sent automatically", popular: true, features: ["Up to 4 templates", "Filled from your CRM or form", "Signed copies filed automatically", "Handover notes"] },
+    { name: "Full Document Workflow", price: 499, billing: "one-off", delivery: "2 weeks", bestFor: "Every client document", features: ["Up to 10 templates", "CRM and form connections", "Approvals and reminders", "Team training", "30 days of support"] },
+  ],
+  "monday-com-setup": [
+    { name: "Quick Start", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A clean starting setup", features: ["1 team or workflow", "Board or project structure", "Up to 3 automations", "Short training video"] },
+    { name: "Team Setup", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "A full team workspace", popular: true, features: ["Up to 3 workflows", "Custom fields, views and templates", "Up to 10 automations", "Dashboard", "Live training session"] },
+    { name: "Business System", price: 799, billing: "one-off", delivery: "2\u20134 weeks", bestFor: "Several teams, connected", features: ["Workspace design for several teams", "Integrations with your other tools", "Migration from your current tool", "Dashboards for managers", "30 days of support"] },
+  ],
+  "clickup-setup": [
+    { name: "Quick Start", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A clean starting setup", features: ["1 team or workflow", "Board or project structure", "Up to 3 automations", "Short training video"] },
+    { name: "Team Setup", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "A full team workspace", popular: true, features: ["Up to 3 workflows", "Custom fields, views and templates", "Up to 10 automations", "Dashboard", "Live training session"] },
+    { name: "Business System", price: 799, billing: "one-off", delivery: "2\u20134 weeks", bestFor: "Several teams, connected", features: ["Workspace design for several teams", "Integrations with your other tools", "Migration from your current tool", "Dashboards for managers", "30 days of support"] },
+  ],
+  "notion-setup": [
+    { name: "Quick Start", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A clean starting setup", features: ["1 team or workflow", "Board or project structure", "Up to 3 automations", "Short training video"] },
+    { name: "Team Setup", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "A full team workspace", popular: true, features: ["Up to 3 workflows", "Custom fields, views and templates", "Up to 10 automations", "Dashboard", "Live training session"] },
+    { name: "Business System", price: 799, billing: "one-off", delivery: "2\u20134 weeks", bestFor: "Several teams, connected", features: ["Workspace design for several teams", "Integrations with your other tools", "Migration from your current tool", "Dashboards for managers", "30 days of support"] },
+  ],
+  "asana-setup": [
+    { name: "Quick Start", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A clean starting setup", features: ["1 team or workflow", "Board or project structure", "Up to 3 automations", "Short training video"] },
+    { name: "Team Setup", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "A full team workspace", popular: true, features: ["Up to 3 workflows", "Custom fields, views and templates", "Up to 10 automations", "Dashboard", "Live training session"] },
+    { name: "Business System", price: 799, billing: "one-off", delivery: "2\u20134 weeks", bestFor: "Several teams, connected", features: ["Workspace design for several teams", "Integrations with your other tools", "Migration from your current tool", "Dashboards for managers", "30 days of support"] },
+  ],
+  "trello-setup": [
+    { name: "Quick Start", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A clean starting setup", features: ["1 team or workflow", "Board or project structure", "Up to 3 automations", "Short training video"] },
+    { name: "Team Setup", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "A full team workspace", popular: true, features: ["Up to 3 workflows", "Custom fields, views and templates", "Up to 10 automations", "Dashboard", "Live training session"] },
+    { name: "Business System", price: 799, billing: "one-off", delivery: "2\u20134 weeks", bestFor: "Several teams, connected", features: ["Workspace design for several teams", "Integrations with your other tools", "Migration from your current tool", "Dashboards for managers", "30 days of support"] },
+  ],
+  "jira-setup": [
+    { name: "Quick Start", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A clean starting setup", features: ["1 team or workflow", "Board or project structure", "Up to 3 automations", "Short training video"] },
+    { name: "Team Setup", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "A full team workspace", popular: true, features: ["Up to 3 workflows", "Custom fields, views and templates", "Up to 10 automations", "Dashboard", "Live training session"] },
+    { name: "Business System", price: 799, billing: "one-off", delivery: "2\u20134 weeks", bestFor: "Several teams, connected", features: ["Workspace design for several teams", "Integrations with your other tools", "Migration from your current tool", "Dashboards for managers", "30 days of support"] },
+  ],
+  "airtable-setup": [
+    { name: "Quick Start", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A clean starting setup", features: ["1 team or workflow", "Board or project structure", "Up to 3 automations", "Short training video"] },
+    { name: "Team Setup", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "A full team workspace", popular: true, features: ["Up to 3 workflows", "Custom fields, views and templates", "Up to 10 automations", "Dashboard", "Live training session"] },
+    { name: "Business System", price: 799, billing: "one-off", delivery: "2\u20134 weeks", bestFor: "Several teams, connected", features: ["Workspace design for several teams", "Integrations with your other tools", "Migration from your current tool", "Dashboards for managers", "30 days of support"] },
+  ],
+  "calendly-setup": [
+    { name: "Booking Setup", price: 79, billing: "one-off", delivery: "1\u20133 days", bestFor: "Getting bookings online", features: ["Up to 3 appointment types", "Availability and buffers", "Calendar and video links"] },
+    { name: "Automated Booking", price: 199, billing: "one-off", delivery: "3\u20135 days", bestFor: "Bookings with follow-up", popular: true, features: ["Up to 6 appointment types", "Intake or routing questions", "Reminders and follow-ups", "CRM connection"] },
+    { name: "Team Scheduling", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Teams and routing", features: ["Team and round robin scheduling", "Routing rules", "Payments where supported", "CRM and reporting", "Team training"] },
+  ],
+  "acuity-scheduling-setup": [
+    { name: "Booking Setup", price: 79, billing: "one-off", delivery: "1\u20133 days", bestFor: "Getting bookings online", features: ["Up to 3 appointment types", "Availability and buffers", "Calendar and video links"] },
+    { name: "Automated Booking", price: 199, billing: "one-off", delivery: "3\u20135 days", bestFor: "Bookings with follow-up", popular: true, features: ["Up to 6 appointment types", "Intake or routing questions", "Reminders and follow-ups", "CRM connection"] },
+    { name: "Team Scheduling", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Teams and routing", features: ["Team and round robin scheduling", "Routing rules", "Payments where supported", "CRM and reporting", "Team training"] },
+  ],
+  "google-sheets-automation": [
+    { name: "Fix or Template", price: 49, billing: "one-off", delivery: "1\u20133 days", bestFor: "One sheet or tracker", features: ["One tracker or fix", "Clean inputs and formulas", "Short instructions"] },
+    { name: "Automated Workbook", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A workbook that updates itself", popular: true, features: ["Imports and clean-up", "Dashboard", "One automation (email, PDF or report)", "Handover notes"] },
+    { name: "Reporting System", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Regular reports, hands-free", features: ["Several sources combined", "Scheduled reports", "Several automations", "Documentation and training"] },
+  ],
+  "excel-automation": [
+    { name: "Fix or Template", price: 49, billing: "one-off", delivery: "1\u20133 days", bestFor: "One sheet or tracker", features: ["One tracker or fix", "Clean inputs and formulas", "Short instructions"] },
+    { name: "Automated Workbook", price: 149, billing: "one-off", delivery: "3\u20135 days", bestFor: "A workbook that updates itself", popular: true, features: ["Imports and clean-up", "Dashboard", "One automation (email, PDF or report)", "Handover notes"] },
+    { name: "Reporting System", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Regular reports, hands-free", features: ["Several sources combined", "Scheduled reports", "Several automations", "Documentation and training"] },
+  ],
+  "tutoring-business-automation": [
+    { name: "Tutor Starter", price: 299, billing: "one-off", delivery: "1 week", bestFor: "Independent tutors", features: ["Enquiry form", "Trial lesson booking", "Payment at booking", "Reminders"] },
+    { name: "Tutoring Centre", price: 599, billing: "one-off", delivery: "2 weeks", bestFor: "Centres with several tutors", features: ["Everything in Tutor Starter", "Several tutors and calendars", "Lesson notes", "Parent progress updates", "Team training"] },
+  ],
+  "school-admissions-consent-forms": [
+    { name: "Consent Forms", price: 249, billing: "one-off", delivery: "1 week", bestFor: "Trip and activity consent", features: ["Up to 3 consent forms", "E-signature", "Missing-replies list", "Automatic reminders"] },
+    { name: "Admissions & Consent", price: 599, billing: "one-off", delivery: "2\u20133 weeks", bestFor: "A full online admissions process", features: ["Admission form with uploads", "Up to 6 consent forms", "Office review list", "Accessible PDFs of key documents", "Staff training"] },
+  ],
+  "online-course-setup": [
+    { name: "Course Launch", price: 399, billing: "one-off", delivery: "1\u20132 weeks", bestFor: "Your first course", features: ["Platform setup", "Up to 20 lessons uploaded", "Checkout and payments", "Welcome email", "Quiz and certificate"] },
+    { name: "Course Business", price: 799, billing: "one-off", delivery: "2\u20133 weeks", bestFor: "Several courses or a membership", features: ["Everything in Course Launch", "Up to 3 courses", "Drip emails", "Email list connection", "Coupons and payment plans"] },
+  ],
+  "student-planners-and-tool-training": [
+    { name: "Planner", price: 19, billing: "one-off", delivery: "1\u20132 days", bestFor: "A ready planner", features: ["Study, revision or thesis planner", "Excel, Google Sheets or Notion", "Setup instructions"] },
+    { name: "Live Training", price: 39, billing: "one-off", delivery: "Book a time", bestFor: "One hour, one to one", features: ["Live session in Excel, Notion or AI tools", "Practice with your own planner", "Notes after the session"] },
+  ],
   "website-development": [
     { name: "Starter Website", price: 499, billing: "one-off", delivery: "1–2 weeks", bestFor: "New or small businesses", features: ["Up to 5 pages", "Mobile-first design", "Contact form + WhatsApp button", "Basic on-page SEO", "Analytics set-up"] },
     { name: "Business Website", price: 999, billing: "one-off", delivery: "2–4 weeks", bestFor: "Lead-generating site", popular: true, features: ["Up to 12 pages + blog", "Custom design in your brand", "CRM-connected forms and booking", "Technical SEO and schema", "CMS training"] },

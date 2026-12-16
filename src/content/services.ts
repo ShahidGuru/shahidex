@@ -1,6 +1,8 @@
 import type { Service } from "./types";
+import { softwareServices } from "./services-software";
+import { educationServices } from "./services-education";
 
-export const services: Service[] = [
+const coreServices: Service[] = [
   {
     slug: "ai-automation",
     title: "AI Automation Services",
@@ -620,8 +622,8 @@ export const services: Service[] = [
         steps: ["The client completes your intake form", "The answers fill your engagement letter", "The letter goes out for signature", "The signed copy is saved in the client's folder", "A CRM record and a first task are created for your team"],
       },
       {
-        title: "Example: school consent form",
-        steps: ["The school sends one link to all parents", "Each parent completes and signs on a phone", "The list of missing replies updates by itself", "Parents who have not replied get a reminder"],
+        title: "Example: sales proposal to signed contract",
+        steps: ["A deal reaches the proposal stage in your CRM", "A proposal is filled with the client's details and prices", "The client reviews and signs online", "The signed copy is filed and the deal is marked won"],
       },
     ],
     integrations: ["Jotform", "Typeform", "DocuSign", "PandaDoc", "Adobe Acrobat", "Google Forms", "Google Drive", "Google Sheets", "HubSpot", "Pipedrive", "GoHighLevel", "Zapier", "Make"],
@@ -780,5 +782,7 @@ export const services: Service[] = [
     ],
   },
 ];
+
+export const services: Service[] = [...coreServices, ...softwareServices, ...educationServices];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);

@@ -27,13 +27,15 @@ const nav: NavEntry[] = [
   {
     label: "Services",
     href: "/services",
-    cols: "grid-cols-4",
-    width: "w-[1060px]",
+    cols: "grid-cols-3",
+    width: "w-[1000px]",
     groups: [
       { title: "AI Automation", items: svc("automation") },
       { title: "AI Chatbots & Agents", items: svc("chatbots") },
       { title: "CRM & Sales", items: svc("crm") },
-      { title: "Other services", items: svc("web") },
+      { title: "Software setup", items: [...svc("software").slice(0, 6).map((x) => ({ ...x, text: undefined })), { href: "/services#software", label: `All ${services.filter((s) => s.pillar === "software").length} software services →`, icon: "plug" as IconKey }] },
+      { title: "Education", items: svc("education").map((x) => ({ ...x, text: undefined })) },
+      { title: "Other services", items: svc("web").map((x) => ({ ...x, text: undefined })) },
     ],
     extra: { href: "/integrations", label: "Platforms & Integrations", icon: "plug", text: "n8n, Zapier, Make, OpenAI, HubSpot, GoHighLevel and more" },
   },

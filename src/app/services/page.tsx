@@ -15,6 +15,8 @@ const pillars = [
   { id: "automation", title: "AI Business Automation" },
   { id: "chatbots", title: "AI Chatbots & Agents" },
   { id: "crm", title: "CRM & Sales Automation" },
+  { id: "software", title: "Software setup: forms, e-signature, project tools, scheduling and spreadsheets" },
+  { id: "education", title: "Education: tutors, schools, course creators and students" },
   { id: "web", title: "Other services: websites, SEO and Shopify" },
 ] as const;
 
@@ -26,12 +28,12 @@ export default function ServicesPage() {
         eyebrow="Services"
         icon="bot"
         title={<>Services built around <span className="text-gradient">how you actually work</span></>}
-        text={`AI automation, chatbots and CRM work for service businesses, plus a few other services. ${services.length} services in all, and every engagement starts with understanding your process, not selling you a tool.`}
+        text={`AI automation, chatbots and CRM work, setup of the software your team uses, and education services. ${services.length} services in all, and every engagement starts with understanding your process, not selling you a tool.`}
       />
       {pillars.map((p) => (
-        <Section key={p.id} eyebrow={p.id === "web" ? "Other services" : "Core service"} title={p.title}>
+        <section key={p.id} id={p.id} className="scroll-mt-24"><Section eyebrow={p.id === "web" ? "Other services" : p.id === "software" ? "Software setup" : p.id === "education" ? "Education" : "Core service"} title={p.title}>
           <LinkCards items={services.filter((s) => s.pillar === p.id).map((s) => ({ href: `/services/${s.slug}`, title: s.title, text: s.short, icon: s.icon }))} />
-        </Section>
+        </Section></section>
       ))}
       <Section eyebrow="Platforms" title="Platforms we implement">
         <LinkCards items={integrations.map((x) => ({ href: `/integrations/${x.slug}`, title: x.name, text: x.short, icon: x.icon }))} />

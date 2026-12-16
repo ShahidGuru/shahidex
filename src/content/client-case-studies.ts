@@ -54,8 +54,8 @@ export const clientCaseStudies: ClientCaseStudy[] = [
       "Joanne hired Shahidex again for a second Jira project, which is in progress.",
     ],
     related: [
+      { href: "/services/jira-setup", label: "Jira setup and automation" },
       { href: "/services/workflow-automation", label: "Workflow automation" },
-      { href: "/services/business-process-automation", label: "Business process automation" },
     ],
   },
   {
@@ -91,6 +91,7 @@ export const clientCaseStudies: ClientCaseStudy[] = [
     },
     related: [
       { href: "/integrations/hubspot", label: "HubSpot automation" },
+      { href: "/services/typeform-setup", label: "Typeform setup" },
       { href: "/services/crm-integration", label: "CRM integration" },
     ],
   },
@@ -123,8 +124,10 @@ export const clientCaseStudies: ClientCaseStudy[] = [
       "The Jotform survey and the PandaDoc template were each rated 5.0 on Upwork.",
     ],
     related: [
+      { href: "/services/jotform-setup", label: "Jotform setup" },
+      { href: "/services/pandadoc-setup", label: "PandaDoc setup" },
+      { href: "/services/fillable-pdf-forms", label: "Fillable PDF forms" },
       { href: "/services/document-form-automation", label: "Document and form automation" },
-      { href: "/solutions/document-processing", label: "Document processing" },
     ],
   },
 ];

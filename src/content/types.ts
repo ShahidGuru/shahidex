@@ -28,7 +28,7 @@ export type Service = {
   faqs: FAQ[];
   /** Direct 40–80 word answer shown near the top (AEO). */
   answer?: FAQ;
-  pillar: "automation" | "chatbots" | "crm" | "web";
+  pillar: "automation" | "chatbots" | "crm" | "web" | "software" | "education";
   /** "Is it right for you?" — who it suits, what we need to start, honest limits. */
   fit?: { suitableFor: string[]; requirements: string[]; limitations: string[] };
   /** Optional free template that matches this service. */

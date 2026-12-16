@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { AnswerBlock, PageHero, Section } from "@/components/inner/page-parts";
 import { ButtonLink } from "@/components/ui/button";
@@ -17,10 +18,10 @@ export const metadata: Metadata = pageMetadata({
 const path = "/industries/education";
 
 const paths = [
-  { title: "Tutors and tutoring centres", price: "From $299", text: "One system for enquiries, booking, payment and parent updates." },
-  { title: "Schools and colleges", price: "From $249", text: "Online admission and consent forms with e-signature, plus accessible PDFs." },
-  { title: "Course creators and trainers", price: "From $399", text: "Course platform setup with payment, welcome emails, quizzes and certificates." },
-  { title: "Students", price: "Templates and training", text: "Study planners, revision trackers and thesis planners, plus live training in Excel, Notion and AI tools." },
+  { href: "/services/tutoring-business-automation", title: "Tutors and tutoring centres", price: "From $299", text: "One system for enquiries, booking, payment and parent updates." },
+  { href: "/services/school-admissions-consent-forms", title: "Schools and colleges", price: "From $249", text: "Online admission and consent forms with e-signature, plus accessible PDFs." },
+  { href: "/services/online-course-setup", title: "Course creators and trainers", price: "From $399", text: "Course platform setup with payment, welcome emails, quizzes and certificates." },
+  { href: "/services/student-planners-and-tool-training", title: "Students", price: "Templates and training", text: "Study planners, revision trackers and thesis planners, plus live training in Excel, Notion and AI tools." },
 ];
 
 const faqs = [
@@ -47,7 +48,7 @@ export default function EducationPage() {
 
       <AnswerBlock
         q="What can education businesses automate?"
-        a="Tutors can automate booking, payments, reminders and parent updates. Schools can automate admissions, consent forms and report documents. Course creators can automate enrolment, quizzes, certificates and emails. Most small projects connect tools you already use, such as Google Forms, Google Sheets, Jotform, Stripe and Gmail."
+        a="Tutors can automate booking, payments, reminders and parent updates. Schools can automate admissions, consent forms and report documents. Course creators can automate enrolment, quizzes, certificates and emails. Most projects start with the tools you already use."
       />
 
       <section id="paths" className="scroll-mt-24">
@@ -55,11 +56,14 @@ export default function EducationPage() {
           <Stagger className="grid gap-5 sm:grid-cols-2">
             {paths.map((p) => (
               <StaggerItem key={p.title}>
+                <Link href={p.href} className="group block h-full">
                 <SpotlightCard tilt={false} className="h-full p-6">
                   <p className="text-xs font-semibold uppercase tracking-wider text-sky">{p.price}</p>
                   <h3 className="mt-2 text-lg font-semibold text-ink">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+                  <span className="mt-3 inline-block text-sm font-semibold text-sky group-hover:underline">See the service →</span>
                 </SpotlightCard>
+                </Link>
               </StaggerItem>
             ))}
           </Stagger>
