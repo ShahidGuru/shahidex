@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/attribution";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -78,6 +79,7 @@ export function SearchDialog() {
   }, [q]);
 
   const go = (href: string) => {
+    track("search", { search_term: q.trim().toLowerCase(), result_url: href, results: results.length });
     setOpen(false);
     setQ("");
     router.push(href);
@@ -86,8 +88,9 @@ export function SearchDialog() {
   return (
     <>
       <button
-        onClick={() => setOpen(true)}
+        onClick={() => { setOpen(true); track("search_open"); }}
         aria-label="Search the site"
+        data-track="off"
         title="Search (Ctrl/⌘ K)"
         className="grid size-10 place-items-center rounded-full border border-line bg-navy-800/60 sm:size-11 text-muted transition hover:border-sky/60 hover:text-ink"
       >

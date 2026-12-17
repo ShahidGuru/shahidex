@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/attribution";
 
 import { motion } from "motion/react";
 import { Plus } from "lucide-react";
@@ -19,7 +20,7 @@ export function Accordion({ items }: { items: FAQ[] }) {
                 id={`${id}-b${i}`}
                 aria-controls={`${id}-p${i}`}
                 aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : i)}
+                onClick={() => { if (!isOpen) track("faq_open", { question: f.q }); setOpen(isOpen ? null : i); }}
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[0.95rem] font-semibold text-ink"
               >
                 {f.q}

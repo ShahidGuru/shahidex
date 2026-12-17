@@ -43,7 +43,7 @@ export function GatedDownload({ file, fileName, source }: { file: string; fileNa
   }
 
   return (
-    <form onSubmit={submit} className="space-y-2">
+    <form onSubmit={submit} className="space-y-2" aria-label={`Download form: ${source}`} data-form={`download_${source}`}>
       <div className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
         <input

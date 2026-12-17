@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/attribution";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FileText, Loader2, Paperclip, Send, X, Download, Smile } from "lucide-react";
@@ -137,6 +138,7 @@ export function Thread({ conversationId, role, userId, peerName, compact = false
     const body = (override ?? text).trim();
     const sendFiles = override ? [] : files;
     if (!body && sendFiles.length === 0) return;
+    track("live_chat_message", { attachments: sendFiles.length });
     setSending(true);
     setError(null);
     try {
@@ -207,7 +209,7 @@ export function Thread({ conversationId, role, userId, peerName, compact = false
         <div ref={endRef} />
       </div>
 
-      <form onSubmit={send} className={`border-t border-line bg-navy-900/60 ${compact ? "p-2.5" : "p-3 md:p-4"}`}>
+      <form onSubmit={send} aria-label="Live chat message" data-form="live_chat" className={`border-t border-line bg-navy-900/60 ${compact ? "p-2.5" : "p-3 md:p-4"}`}>
         <QuickOptions role={role} onSend={(t) => send(undefined, t)} onInsert={insert} />
         {files.length > 0 && (
           <div className="mb-2 flex flex-wrap gap-2">

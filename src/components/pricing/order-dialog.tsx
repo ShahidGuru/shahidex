@@ -170,7 +170,7 @@ export function OrderDialog({ target, onClose }: { target: OrderTarget | null; o
               <button onClick={onClose} className="mt-3 block w-full text-sm text-muted hover:text-ink">Close</button>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate>
+            <form onSubmit={submit} noValidate aria-label="Order form" data-form="order">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky">Order</p>
               <h2 id="order-title" className="mt-1 pr-8 text-xl font-bold">{target.serviceTitle} — {target.pkg.name}</h2>
               <p className="mt-1 text-sm text-muted">

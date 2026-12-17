@@ -38,7 +38,7 @@ export function NewsletterForm({ source = "website", compact = false }: { source
           You&apos;re subscribed. Thanks!
         </motion.p>
       ) : (
-        <motion.form key="form" exit={{ opacity: 0 }} onSubmit={submit} className="space-y-2">
+        <motion.form key="form" exit={{ opacity: 0 }} onSubmit={submit} className="space-y-2" aria-label={`Newsletter form: ${source}`} data-form={`newsletter_${source}`}>
           <div className="flex gap-2">
             <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
             <input

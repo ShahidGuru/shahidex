@@ -43,11 +43,27 @@ export function getAttribution(): Partial<Attribution> {
 }
 
 type Gtag = (...args: unknown[]) => void;
-/** Conversion event → GA4 + Clarity, only if those scripts were loaded (i.e. after analytics consent). */
-export function track(event: string, params: Record<string, string | number | undefined> = {}) {
+
+/** Broad page type, sent with every event so reports can be grouped (services, blog, pricing...). */
+export function pageType(path = typeof location !== "undefined" ? location.pathname : "/"): string {
+  const seg = path.split("/").filter(Boolean);
+  const langs = ["de", "fr", "it"];
+  const first = langs.includes(seg[0] ?? "") ? seg[1] : seg[0];
+  if (!first) return "home";
+  const map: Record<string, string> = { services: "service", industries: "industry", solutions: "solution", integrations: "integration", blog: "article", "case-studies": "case_study", resources: "resource", pricing: "pricing", contact: "contact", "book-a-call": "booking", about: "about", account: "account" };
+  return map[first] ?? "other";
+}
+
+/**
+ * Sends an event to GA4 and Microsoft Clarity, only if those scripts were loaded
+ * (i.e. after the visitor accepted analytics cookies). Never send personal data in params.
+ */
+export function track(event: string, params: Record<string, string | number | boolean | undefined> = {}) {
   const w = window as unknown as { gtag?: Gtag; clarity?: Gtag };
   try {
-    w.gtag?.("event", event, params);
+    const clean: Record<string, string | number | boolean> = { page_path: location.pathname, page_type: pageType() };
+    for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") clean[k] = typeof v === "string" ? v.slice(0, 100) : v;
+    w.gtag?.("event", event, clean);
     w.clarity?.("event", event);
   } catch {}
 }

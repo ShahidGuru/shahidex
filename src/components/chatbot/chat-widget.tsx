@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/attribution";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -197,6 +198,7 @@ export function ChatWidget() {
       setMsgs(next);
       setInput("");
       setBusy(true);
+      track("ai_chat_message", { message_number: next.filter((m) => m.role === "user").length });
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -297,7 +299,9 @@ export function ChatWidget() {
           )}
         </AnimatePresence>
         <motion.button
+          data-track="off"
           onClick={() => {
+            if (!open) track("ai_chat_open");
             setOpen((o) => !o);
             setTeaser(false);
             setIncoming(null);
@@ -536,7 +540,7 @@ export function ChatWidget() {
                   )}
                 </div>
 
-                <form onSubmit={onSubmit} className="border-t border-line p-3">
+                <form onSubmit={onSubmit} aria-label="AI assistant message" data-form="ai_chat" className="border-t border-line p-3">
                   <div className="flex items-center gap-2 rounded-2xl border border-line bg-navy-900/70 px-3 focus-within:border-sky">
                     <label htmlFor="chat-input" className="sr-only">
                       Message
